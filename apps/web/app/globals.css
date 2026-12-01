@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* Editor/product chrome only. The portfolio renderer has its own stylesheet
+   in @pf/renderer (plan rule R3) and must not consume these tokens. */
+@theme {
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #7c5cff;
+  --color-brand-600: #6d28d9;
+  --color-ink-950: #0a0a0f;
+  --color-ink-900: #121218;
+  --color-ink-800: #1c1c26;
+  --color-ink-700: #2a2a38;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink-950);
+}

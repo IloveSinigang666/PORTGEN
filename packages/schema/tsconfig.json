@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // DOM lib already types `crypto`; this package also runs under vitest/Node.
+    "types": []
+  },
+  "include": ["src", "test"]
+}

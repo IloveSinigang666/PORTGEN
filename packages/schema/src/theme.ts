@@ -1,0 +1,180 @@
+import { z } from "zod";
+import { FONT_KEYS, FONTS, type FontKey } from "./fonts";
+
+/** Hex colours only: keeps contrast checks and exported CSS predictable. */
+export const HexColorSchema = z
+  .string()
+  .regex(
+    /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/,
+    "Expected a hex colour such as #0b0b0f",
+  );
+
+export const ColorTokensSchema = z.object({
+  bg: HexColorSchema,
+  fg: HexColorSchema,
+  muted: HexColorSchema,
+  surface: HexColorSchema,
+  border: HexColorSchema,
+  accent: HexColorSchema,
+  accent2: HexColorSchema,
+});
+
+export type ColorTokens = z.infer<typeof ColorTokensSchema>;
+
+export const ThemeSchema = z.object({
+  mode: z.enum(["light", "dark", "auto"]).default("dark"),
+  colors: ColorTokensSchema,
+  fonts: z.object({
+    display: z.enum(FONT_KEYS),
+    body: z.enum(FONT_KEYS),
+    mono: z.enum(FONT_KEYS),
+  }),
+  radius: z.number().min(0).max(32).default(12),
+  space: z.enum(["compact", "normal", "airy"]).default("normal"),
+  maxWidth: z.number().min(720).max(1440).default(1120),
+  headingScale: z.number().min(0.9).max(1.4).default(1),
+});
+
+export type Theme = z.infer<typeof ThemeSchema>;
+
+export const SPACE_SCALE = {
+  compact: 0.85,
+  normal: 1,
+  airy: 1.18,
+} as const;
+
+export interface PalettePreset {
+  id: string;
+  label: string;
+  mode: Theme["mode"];
+  colors: ColorTokens;
+}
+
+export const PALETTES: readonly PalettePreset[] = [
+  {
+    id: "midnight",
+    label: "Midnight",
+    mode: "dark",
+    colors: {
+      bg: "#0b0b0f",
+      fg: "#f5f5f7",
+      muted: "#9b9ba8",
+      surface: "#15151d",
+      border: "#26262f",
+      accent: "#7c5cff",
+      accent2: "#22d3ee",
+    },
+  },
+  {
+    id: "paper",
+    label: "Paper",
+    mode: "light",
+    colors: {
+      bg: "#faf8f4",
+      fg: "#1a1a1a",
+      muted: "#6b6b6b",
+      surface: "#ffffff",
+      border: "#e4e0d8",
+      accent: "#c2410c",
+      accent2: "#0f766e",
+    },
+  },
+  {
+    id: "graphite",
+    label: "Graphite",
+    mode: "dark",
+    colors: {
+      bg: "#141414",
+      fg: "#ededed",
+      muted: "#8a8a8a",
+      surface: "#1c1c1c",
+      border: "#2a2a2a",
+      accent: "#e5e5e5",
+      accent2: "#a3a3a3",
+    },
+  },
+  {
+    id: "mint",
+    label: "Mint",
+    mode: "light",
+    colors: {
+      bg: "#f4fbf7",
+      fg: "#0f2a22",
+      muted: "#5c7a70",
+      surface: "#ffffff",
+      border: "#d3e8df",
+      accent: "#0d9488",
+      accent2: "#84cc16",
+    },
+  },
+  {
+    id: "sunset",
+    label: "Sunset",
+    mode: "dark",
+    colors: {
+      bg: "#170f14",
+      fg: "#fff1f2",
+      muted: "#c09aa4",
+      surface: "#22151c",
+      border: "#3a2330",
+      accent: "#fb7185",
+      accent2: "#fbbf24",
+    },
+  },
+  {
+    id: "ocean",
+    label: "Ocean",
+    mode: "dark",
+    colors: {
+      bg: "#08131f",
+      fg: "#e6f1ff",
+      muted: "#7d95ad",
+      surface: "#0f1e2e",
+      border: "#1d3146",
+      accent: "#38bdf8",
+      accent2: "#818cf8",
+    },
+  },
+];
+
+/**
+ * Maps a theme to CSS custom properties (R6). This is the single source of
+ * truth for token names: the renderer stylesheet, the editor preview and the
+ * exported HTML all consume these exact keys.
+ */
+export function themeToCssVars(theme: Theme): Record<string, string> {
+  return {
+    "--pf-color-bg": theme.colors.bg,
+    "--pf-color-fg": theme.colors.fg,
+    "--pf-color-muted": theme.colors.muted,
+    "--pf-color-surface": theme.colors.surface,
+    "--pf-color-border": theme.colors.border,
+    "--pf-color-accent": theme.colors.accent,
+    "--pf-color-accent-2": theme.colors.accent2,
+
+    "--pf-font-display": FONTS[theme.fonts.display].stack,
+    "--pf-font-body": FONTS[theme.fonts.body].stack,
+    "--pf-font-mono": FONTS[theme.fonts.mono].stack,
+
+    "--pf-radius": `${theme.radius}px`,
+    "--pf-radius-sm": `${Math.round(theme.radius * 0.5)}px`,
+    "--pf-radius-lg": `${Math.round(theme.radius * 1.75)}px`,
+    "--pf-space-scale": String(SPACE_SCALE[theme.space]),
+    "--pf-max-width": `${theme.maxWidth}px`,
+    "--pf-heading-scale": String(theme.headingScale),
+  };
+}
+
+/** Serialises a theme to a `:root { … }` block. */
+export function themeToCss(theme: Theme): string {
+  const vars = themeToCssVars(theme);
+  const body = Object.entries(vars)
+    .map(([key, value]) => `  ${key}: ${value};`)
+    .join("\n");
+  return `:root {\n${body}\n}`;
+}
+
+/** Fonts actually referenced by a theme, for building the Google Fonts link. */
+export function themeFontKeys(theme: Theme): FontKey[] {
+  return [...new Set([theme.fonts.display, theme.fonts.body, theme.fonts.mono])];
+}

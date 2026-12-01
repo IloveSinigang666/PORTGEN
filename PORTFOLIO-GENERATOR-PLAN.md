@@ -93,7 +93,7 @@ These rules are non-negotiable; violating them breaks the dual-export promise.
 | Framework | `next` | 16.4.6 | App Router; server components for export routes |
 | UI runtime | `react` / `react-dom` | 19.3.1 | |
 | Editor styling | `tailwindcss` | 4.3.5 | CSS-first config, no `tailwind.config.js` needed |
-| Language | `typescript` | 7.0.2 | Native compiler |
+| Language | `typescript` | 5.9.3 | Pinned to the 5.x line: the TS 7 native port sits outside `typescript-eslint`'s supported range (<6.1) |
 | Validation | `zod` | 4.6.7 | Document schema + API boundaries |
 | Editor state | `zustand` | 5.1.0 | With `temporal`-style snapshot undo (hand-rolled, see §11.3) |
 | Editor motion | `motion` | 14.14.0 | Editor chrome only (R5) |
@@ -139,12 +139,12 @@ portfolio-generator/
 │       │   ├── ExportDialog.tsx
 │       │   └── ReplayButton.tsx
 │       ├── lib/
-│       │   ├── supabase/{client,server,middleware}.ts
+│       │   ├── supabase/{client,server,auth}.ts
 │       │   ├── store/editor.ts              # zustand
 │       │   ├── store/history.ts
 │       │   └── autosave.ts
 │       ├── styles/editor.css
-│       ├── middleware.ts
+│       ├── proxy.ts
 │       └── package.json
 │
 ├── packages/
@@ -964,8 +964,10 @@ trigger owns it. The client sends `.eq("version", knownVersion)` only as a WHERE
 
 - Email magic link (`signInWithOtp`, `redirectTo = /auth/callback?next=/dashboard`).
 - OAuth: GitHub, Google.
-- `@supabase/ssr` with cookie-based sessions; `middleware.ts` refreshes the token on every request and
-  redirects unauthenticated `/editor/*` and `/dashboard` to `/login`.
+- `@supabase/ssr` with cookie-based sessions; Next 16 renames middleware to **`proxy.ts`** (exported
+  function `proxy`), which refreshes the token on every request and redirects unauthenticated
+  `/editor/*` and `/dashboard` to `/login`. Identity checks use `auth.getClaims()` (verified), never
+  `auth.getSession()`.
 - `/auth/callback` exchanges the code, then upserts the profile row if missing (belt-and-braces
   alongside the trigger).
 
@@ -1109,11 +1111,11 @@ Estimates assume one developer working part-time (evenings), non-including desig
 - [ ] pnpm + Turborepo workspace, 4 packages, shared tsconfig/eslint
 - [ ] `@pf/schema` with the full document schema + `createEmptyDocument()` + `migrate()`
 - [ ] Supabase project, migrations 0001/0002, generated types
-- [ ] Next app shell, Tailwind 4, auth (magic link + GitHub), `middleware.ts`
+- [ ] Next app shell, Tailwind 4, auth (magic link + GitHub), `proxy.ts`
 - [ ] `/dashboard` listing an empty state
 
 **Done when:** log in with GitHub, land on `/dashboard`, see your profile row in Supabase.
-**Risk:** auth cookie handling with Next 16 — verify `@supabase/ssr` middleware pattern early.
+**Risk:** auth cookie handling with Next 16 — verify the `@supabase/ssr` proxy pattern early.
 
 ### Phase 1 — Renderer + tokens + first template (M, ~4 evenings)
 
@@ -1271,7 +1273,7 @@ numbers in the build cannot drift.
 | 7 | Export size creep | Medium | Budget module + CI assertion + tree-shaken effects bundle. |
 | 8 | Autosave clobbering across tabs | Medium | Optimistic concurrency on `version` + conflict modal + localStorage mirror. |
 | 9 | Markdown-lite becomes a security hole | Low | No HTML passthrough, URL scheme allow-list (`https`, `mailto`), unit tests. |
-| 10 | Next 16 / Supabase SSR cookie API drift | Medium | Phase 0 spike, follow official `@supabase/ssr` middleware example, pin versions. |
+| 10 | Next 16 / Supabase SSR cookie API drift | Medium | Phase 0 spike, follow official `@supabase/ssr` proxy example, pin versions. **Resolved in Phase 0:** Next 16 renames middleware → `proxy.ts`; TypeScript pinned to 5.9.3 because the TS 7 native port is outside `typescript-eslint`'s supported range (<6.1). |
 | 11 | Tailwind 4 leaks into renderer | Medium | Separate CSS build for renderer; ESLint `no-restricted-imports`; visual regression catches it. |
 | 12 | Scope: 30 presets + 9 intros + 6 effects + dual export | High | Feature flag `effects.quality`; ship Phases 0–4 first. |
 
