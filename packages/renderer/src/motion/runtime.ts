@@ -13,6 +13,8 @@
  *  - `window.__pf.replay()` for the editor's Replay button
  */
 
+import { initIntro, resetIntroSession } from "./intro";
+
 interface ThemeOverride {
   bg?: string;
   fg?: string;
@@ -326,6 +328,7 @@ export function initMotion(root: ParentNode = document): () => void {
   ).filter((el) => el.dataset.pfInit !== "1");
 
   const cleanups: Array<() => void> = [];
+  initIntro(root, cleanups);
   const reduced = isReduced();
   const scrollTargets: HTMLElement[] = [];
 
@@ -408,6 +411,7 @@ declare global {
     __pf?: {
       replay?: (root?: ParentNode) => void;
       toggleTheme?: (x?: number, y?: number) => void;
+      resetIntro?: () => void;
     };
   }
 }
@@ -435,6 +439,7 @@ if (typeof window !== "undefined") {
   window.__pf = window.__pf ?? {};
   window.__pf.replay = (target?: ParentNode) => replayMotion(target ?? document);
   window.__pf.toggleTheme = (x?: number, y?: number) => toggleTheme(x, y);
+  window.__pf.resetIntro = () => resetIntroSession();
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => initMotion());

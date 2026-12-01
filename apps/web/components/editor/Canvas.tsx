@@ -15,6 +15,7 @@ export function Canvas() {
   const selectedId = useEditorStore((state) => state.selectedSectionId);
   const selectSection = useEditorStore((state) => state.selectSection);
   const setCanvasMode = useEditorStore((state) => state.setCanvasMode);
+  const introReplayKey = useEditorStore((state) => state.introReplayKey);
 
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -101,7 +102,7 @@ export function Canvas() {
               transformOrigin: "top left",
             }}
           >
-            <Document doc={doc} mode="preview" />
+            <Document key={`preview-${introReplayKey}`} doc={doc} mode="preview" />
           </div>
         </div>
       </div>

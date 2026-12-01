@@ -30,12 +30,14 @@ interface EditorState {
   selectedSectionId: string | null;
   device: Device;
   canvasMode: CanvasMode;
-  activeTab: "content" | "style" | "motion";
+  activeTab: "content" | "style" | "motion" | "intro";
 
   saveState: SaveState;
   dirty: boolean;
   lastSavedAt: number | null;
   conflictBackup: PortfolioDocument | null;
+  /** Bumped to force the canvas preview (and its intro) to remount. */
+  introReplayKey: number;
 
   history: HistoryState;
   lastEdit: EditTag | null;
@@ -46,7 +48,7 @@ interface EditorState {
   selectSection: (id: string | null) => void;
   setDevice: (device: Device) => void;
   setCanvasMode: (mode: CanvasMode) => void;
-  setActiveTab: (tab: "content" | "style" | "motion") => void;
+  setActiveTab: (tab: "content" | "style" | "motion" | "intro") => void;
 
   addSection: (type: SectionType) => void;
   removeSection: (id: string) => void;
@@ -67,6 +69,7 @@ interface EditorState {
   markSaved: (serverVersion: number) => void;
   setConflict: (backup: PortfolioDocument) => void;
   clearConflict: () => void;
+  bumpIntroReplay: () => void;
 }
 
 /**
@@ -89,6 +92,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   dirty: false,
   lastSavedAt: null,
   conflictBackup: null,
+  introReplayKey: 0,
 
   history: { past: [], future: [] },
   lastEdit: null,
@@ -113,7 +117,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   selectSection: (id) =>
     set((state) => ({
       selectedSectionId: id,
-      activeTab: id ? "content" : state.activeTab,
+      activeTab: id ? (state.activeTab === "intro" ? "content" : state.activeTab) : state.activeTab,
     })),
   setDevice: (device) => set({ device }),
   setCanvasMode: (canvasMode) => set({ canvasMode }),
@@ -198,6 +202,12 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   markSaved: (serverVersion) => set({ serverVersion, dirty: false, saveState: "saved", lastSavedAt: Date.now() }),
   setConflict: (backup) => set({ saveState: "conflict", conflictBackup: backup }),
   clearConflict: () => set({ saveState: "idle", conflictBackup: null }),
+
+  bumpIntroReplay: () =>
+    set((state) => ({
+      introReplayKey: state.introReplayKey + 1,
+      doc: state.doc,
+    })),
 }));
 
 type Setter = (partial: Partial<EditorState>) => void;

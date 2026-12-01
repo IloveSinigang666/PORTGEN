@@ -4,11 +4,13 @@ import { useEditorStore } from "@/lib/store/editor";
 import { ContentTab } from "./tabs/content-tab";
 import { StyleTab } from "./tabs/style-tab";
 import { MotionTab } from "./tabs/motion-tab";
+import { IntroTab } from "./tabs/intro-tab";
 
 const TABS = [
   { id: "content", label: "Content" },
   { id: "style", label: "Style" },
   { id: "motion", label: "Motion" },
+  { id: "intro", label: "Intro" },
 ] as const;
 
 export function Inspector() {
@@ -49,6 +51,7 @@ export function Inspector() {
         {activeTab === "content" ? <ContentTab /> : null}
         {activeTab === "style" ? <StyleTab /> : null}
         {activeTab === "motion" ? <MotionTab /> : null}
+        {activeTab === "intro" ? <IntroTab /> : null}
       </div>
     </aside>
   );

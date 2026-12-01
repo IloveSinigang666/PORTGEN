@@ -1,5 +1,6 @@
 import { googleFontsHref, themeFontKeys, themeToCss } from "@pf/schema";
 import type { PortfolioDocument } from "@pf/schema";
+import { Intro } from "./intro/Intro";
 import { rendererCss, TOKEN_PROPERTIES_CSS } from "./styles";
 import { SectionSwitch } from "./SectionSwitch";
 import type { DocumentProps } from "./types";
@@ -19,15 +20,18 @@ export function Document({ doc, mode = "export" }: DocumentProps) {
 
       {/*
         No-JS guarantee (plan §8.1 / §9.3): motion CSS hides `[data-pf-motion]`
-        elements only when this class is present. If JavaScript never runs,
-        the selector `html:not(.pf-js) …` keeps everything visible.
+        elements only when this class is present, and the intro overlay only
+        shows for `html.pf-js`. The force-hide timeout is the independent
+        backstop — it must not depend on any other code path (§9.3.4).
       */}
       <script
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{
-          __html: "document.documentElement.classList.add('pf-js');",
+          __html: bootstrapScript(doc.intro.enabled ? doc.intro.maxDuration + 500 : 0),
         }}
       />
+
+      <Intro intro={doc.intro} doc={doc} />
 
       <main>
         {doc.sections
@@ -53,6 +57,23 @@ export function Document({ doc, mode = "export" }: DocumentProps) {
         </div>
       </footer>
     </div>
+  );
+}
+
+/**
+ * First inline script: claims `pf-js` (unhiding motion end-states and the
+ * intro) and arms the intro force-hide backstop. Deliberately tiny and
+ * dependency-free (§9.3).
+ */
+function bootstrapScript(forceHideAfterMs: number): string {
+  const claim = "document.documentElement.classList.add('pf-js');";
+  if (forceHideAfterMs <= 0) return claim;
+  return (
+    `${claim}` +
+    `setTimeout(function(){var i=document.getElementById("pf-intro");` +
+    `if(i){i.classList.add("pf-intro--hidden");i.classList.remove("pf-intro--revealing");}` +
+    `document.querySelector("main")&&document.querySelector("main").removeAttribute("inert");` +
+    `}, ${Math.round(forceHideAfterMs)});`
   );
 }
 

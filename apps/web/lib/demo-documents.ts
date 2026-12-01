@@ -2,12 +2,46 @@ import type { PortfolioDocument } from "@pf/schema";
 import { minimalTemplate } from "@pf/templates";
 
 /**
- * Hardcoded demo documents for the `/p/[slug]` route (Phase 1 — no DB yet).
- * Phase 2 replaces this with published portfolios from Supabase; the route
- * itself does not change (plan §12.5: /p/[slug] is the cheapest export test).
+ * Hardcoded demo documents for the `/p/[slug]` route.
+ * Phase 2+ replaces the source with published portfolios from Supabase; the
+ * route itself does not change (plan §12.5: /p/[slug] is the cheapest export
+ * test). `intro` exists to exercise the Phase-4 preloader.
  */
 export const DEMO_DOCS: Record<string, PortfolioDocument> = {
   demo: minimalTemplate,
+  intro: {
+    ...minimalTemplate,
+    meta: {
+      ...minimalTemplate.meta,
+      name: "Ada Okafor",
+      seo: {
+        title: "Intro demo — Ada Okafor",
+        description: "Demonstrates the portfolio intro sequence and scroll theme morph.",
+      },
+    },
+    intro: {
+      enabled: true,
+      preset: "typewriter-decode",
+      minDuration: 1600,
+      maxDuration: 3000,
+      waitForAssets: true,
+      show: "always",
+      skippable: true,
+      background: "theme",
+    },
+    sections: minimalTemplate.sections.map((section) =>
+      section.type === "about"
+        ? {
+            ...section,
+            themeOverride: {
+              accent: "#0d9488",
+              accent2: "#84cc16",
+              surface: "#eef7f2",
+            },
+          }
+        : section,
+    ),
+  },
 };
 
 export function getDemoDocument(slug: string): PortfolioDocument | null {
