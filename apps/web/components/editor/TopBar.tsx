@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { useEditorStore } from "@/lib/store/editor";
 import { flushSave } from "@/lib/autosave";
+import { ExportDialog } from "./ExportDialog";
 
 const SAVE_LABELS: Record<string, string> = {
   idle: "Unsaved changes",
@@ -19,6 +21,7 @@ export function TopBar() {
   const undo = useEditorStore((state) => state.undo);
   const redo = useEditorStore((state) => state.redo);
   const history = useEditorStore((state) => state.history);
+  const [exportOpen, setExportOpen] = useState(false);
 
   return (
     <header className="flex items-center gap-3 border-b border-ink-700 bg-ink-900 px-4 py-2.5">
@@ -81,11 +84,21 @@ export function TopBar() {
           type="button"
           onClick={() => void flushSave()}
           title="Save now (Ctrl+S)"
-          className="ml-2 rounded-md bg-brand-500 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-brand-600"
+          className="rounded-md border border-ink-700 px-3.5 py-1.5 text-xs font-medium text-neutral-200 transition hover:border-neutral-500"
         >
           Save
         </button>
+        <button
+          type="button"
+          onClick={() => setExportOpen(true)}
+          title="Export (Ctrl+E)"
+          className="ml-1 rounded-md bg-brand-500 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-brand-600"
+        >
+          Export
+        </button>
       </div>
+
+      {exportOpen ? <ExportDialog onClose={() => setExportOpen(false)} /> : null}
     </header>
   );
 }

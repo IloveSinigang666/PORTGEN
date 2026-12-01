@@ -1,9 +1,13 @@
-/**
- * @pf/export — placeholder for Phase 6.
- *
- * Consumes a validated PortfolioDocument and produces:
- *  - html.ts:  one self-contained HTML file (renderToStaticMarkup + inlined
- *              tokens/CSS/runtime/effects, plan §13.1)
- *  - react.ts: a Vite + React + TS project as a zip (plan §13.2)
- */
-export const EXPORT_PLACEHOLDER = true as const;
+export { exportHtml, type HtmlExport } from "./html";
+export { exportReact, type ReactExport } from "./react";
+export {
+  sizeReport,
+  collectWarnings,
+  gzipSize,
+  formatKb,
+  BUDGETS,
+  type SizeReport,
+  type ExportWarning,
+} from "./size";
+export { runtimeBundle, clearRuntimeBundleCache } from "./bundle";
+export { pathExists } from "./react";

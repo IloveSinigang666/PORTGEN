@@ -36,5 +36,7 @@ export {
   BASE_CSS,
   COMPONENTS_CSS,
   MOTION_CSS,
+  INTRO_CSS,
+  EFFECTS_CSS,
 } from "./styles";
 export type { DocumentProps, SectionProps, RenderMode } from "./types";
