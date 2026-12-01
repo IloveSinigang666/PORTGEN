@@ -19,6 +19,8 @@ export const HeroContentSchema = z.object({
     .default([]),
   avatar: ImageUrlSchema.optional(),
   background: z.enum(["none", "gradient", "grid", "noise", "image"]).default("gradient"),
+  /** Required when background === "image". */
+  backgroundImage: ImageUrlSchema.optional(),
 });
 
 export const HeroSectionSchema = z.object({
