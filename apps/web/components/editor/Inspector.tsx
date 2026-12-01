@@ -3,10 +3,12 @@
 import { useEditorStore } from "@/lib/store/editor";
 import { ContentTab } from "./tabs/content-tab";
 import { StyleTab } from "./tabs/style-tab";
+import { MotionTab } from "./tabs/motion-tab";
 
 const TABS = [
   { id: "content", label: "Content" },
   { id: "style", label: "Style" },
+  { id: "motion", label: "Motion" },
 ] as const;
 
 export function Inspector() {
@@ -44,7 +46,9 @@ export function Inspector() {
       </div>
 
       <div className="flex-1 overflow-y-auto p-3">
-        {activeTab === "content" ? <ContentTab /> : <StyleTab />}
+        {activeTab === "content" ? <ContentTab /> : null}
+        {activeTab === "style" ? <StyleTab /> : null}
+        {activeTab === "motion" ? <MotionTab /> : null}
       </div>
     </aside>
   );

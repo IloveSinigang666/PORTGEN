@@ -6,7 +6,7 @@
  */
 export const SLOTS = {
   hero: ["headline", "subhead", "cta", "avatar", "background"] as const,
-  about: ["heading", "body", "image"] as const,
+  about: ["heading", "body", "image", "stat"] as const,
   projects: ["heading", "card", "cardImage", "cardTitle", "cardTag"] as const,
   skills: ["heading", "group", "chip", "bar"] as const,
   experience: ["heading", "item", "company", "bullet"] as const,

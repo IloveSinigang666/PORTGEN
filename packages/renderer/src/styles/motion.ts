@@ -1,29 +1,48 @@
 /**
- * Motion layer — Phase 1 subset (entrance presets + one loop).
- * The full ~30-preset registry lands in Phase 3.
+ * Motion layer — full preset catalogue (plan §8.3).
  *
- * Entrances are transition-based, not keyframe-based: the hidden state comes
- * from the attribute selector, `.pf-in` (added by the runtime) is the end
- * state. This survives interruption and needs no JS to *render*.
+ * Model:
+ *  - Entrances are transition-based: the hidden state comes from the
+ *    attribute selector, `.pf-in` (added by the runtime) is the end state.
+ *  - Text-split presets animate per-character/word spans emitted at BUILD
+ *    time (`--pf-i` drives stagger) — no JS needed for the markup.
+ *  - Runtime-driven presets (typewriter, scramble, numbers, theme) carry
+ *    their parameters in `data-pf-*` attributes.
+ *  - `.pf-in` is the single "go" signal the editor's Replay button re-triggers.
  *
- * No-JS guarantee: `documentElement.pf-js` is added by an inline script. When
- * JavaScript never runs, everything below is inert and all content is visible.
+ * Guarantees: with JavaScript off (`html:not(.pf-js)`) or with
+ * `prefers-reduced-motion`, all content renders in its final state.
  */
 export const MOTION_CSS = /* css */ `
-html:not(.pf-js) [data-pf-motion] {
+/* ===================== safety nets ===================== */
+
+html:not(.pf-js) [data-pf-motion],
+html:not(.pf-js) [data-pf-motion] [data-pf-split-char],
+html:not(.pf-js) [data-pf-motion] [data-pf-split-word] {
   opacity: 1 !important;
   transform: none !important;
   filter: none !important;
   clip-path: none !important;
+  visibility: visible !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-pf-motion] {
+  [data-pf-motion],
+  [data-pf-motion] [data-pf-split-char],
+  [data-pf-motion] [data-pf-split-word] {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
+    animation: none !important;
+    visibility: visible !important;
+  }
+
+  [data-pf-motion~="typewriter"] {
+    width: auto !important;
   }
 }
+
+/* ===================== entrance / block ===================== */
 
 [data-pf-motion] {
   transition-delay: var(--pf-delay, 0ms);
@@ -87,6 +106,14 @@ html:not(.pf-js) [data-pf-motion] {
   transition: clip-path var(--pf-duration, 800ms) var(--pf-ease);
 }
 
+[data-pf-motion~="line-mask"] {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(0.35em);
+  transition:
+    clip-path var(--pf-duration, 800ms) var(--pf-ease),
+    transform var(--pf-duration, 800ms) var(--pf-ease);
+}
+
 [data-pf-motion].pf-in {
   opacity: 1;
   transform: none;
@@ -94,7 +121,102 @@ html:not(.pf-js) [data-pf-motion] {
   clip-path: inset(0 0 0 0);
 }
 
-/* --- loops --- */
+/* ===================== split text (build-time spans) ===================== */
+
+[data-pf-split-root] {
+  display: inline-block;
+}
+
+[data-pf-split-char],
+[data-pf-split-word] {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.6em) rotate(2deg);
+}
+
+[data-pf-split-word] {
+  white-space: pre-wrap;
+}
+
+[data-pf-motion~="blur-stagger"] [data-pf-split-char] {
+  filter: blur(8px);
+}
+
+[data-pf-motion~="wave"] [data-pf-split-char] {
+  animation: pf-wave 1.4s ease-in-out calc(var(--pf-i) * 90ms) infinite;
+  opacity: 1;
+  transform: none;
+}
+
+[data-pf-motion~="wave"].pf-in [data-pf-split-char] {
+  animation-play-state: running;
+}
+
+@keyframes pf-wave {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-0.22em);
+  }
+}
+
+/* the parent receiving .pf-in cascades to its spans */
+[data-pf-motion~="split-stagger"].pf-in [data-pf-split-char],
+[data-pf-motion~="word-stagger"].pf-in [data-pf-split-word],
+[data-pf-motion~="blur-stagger"].pf-in [data-pf-split-char],
+[data-pf-motion~="scramble"].pf-in [data-pf-split-char] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity var(--pf-duration, 700ms) var(--pf-ease),
+    transform var(--pf-duration, 700ms) var(--pf-ease),
+    filter var(--pf-duration, 700ms) var(--pf-ease);
+  transition-delay: calc(var(--pf-i, 0) * var(--pf-stagger, 24ms) + var(--pf-delay, 0ms));
+}
+
+[data-pf-motion~="scramble"] [data-pf-split-char] {
+  font-family: inherit;
+}
+
+/* ===================== typewriter ===================== */
+
+[data-pf-motion~="typewriter"] {
+  --pf-caret-width: 2px;
+}
+
+[data-pf-motion~="typewriter"] [data-pf-split-char] {
+  opacity: 1;
+  transform: none;
+  visibility: hidden;
+  transition: none;
+}
+
+[data-pf-motion~="typewriter"].pf-in [data-pf-split-char].pf-typed {
+  visibility: visible;
+  transition: none;
+}
+
+[data-pf-motion~="typewriter"].pf-in::after {
+  content: "";
+  display: inline-block;
+  width: 0.08em;
+  height: 1em;
+  margin-inline-start: 0.06em;
+  background: currentcolor;
+  vertical-align: -0.12em;
+  animation: pf-caret 900ms steps(1) infinite;
+}
+
+@keyframes pf-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ===================== emphasis / loops ===================== */
 
 [data-pf-motion~="gradient-shimmer"].pf-in {
   background: linear-gradient(
@@ -120,11 +242,321 @@ html:not(.pf-js) [data-pf-motion] {
   }
 }
 
+[data-pf-motion~="shine-sweep"].pf-in {
+  background: linear-gradient(
+    110deg,
+    currentcolor 40%,
+    var(--pf-color-accent) 50%,
+    currentcolor 60%
+  );
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: pf-shine 1.6s var(--pf-ease) 1 both;
+}
+
+@keyframes pf-shine {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+[data-pf-motion~="underline-draw"] {
+  background-image: linear-gradient(currentcolor, currentcolor);
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  padding-block-end: 3px;
+  transition: background-size var(--pf-duration, 700ms) var(--pf-ease);
+}
+
+[data-pf-motion~="underline-draw"].pf-in {
+  background-size: 100% 2px;
+}
+
+[data-pf-motion~="glow-pulse"].pf-in {
+  animation: pf-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes pf-glow {
+  0%,
+  100% {
+    text-shadow: 0 0 0 transparent;
+  }
+  50% {
+    text-shadow:
+      0 0 18px color-mix(in oklab, var(--pf-color-accent) 65%, transparent),
+      0 0 42px color-mix(in oklab, var(--pf-color-accent-2) 35%, transparent);
+  }
+}
+
+[data-pf-motion~="hue-cycle"].pf-in {
+  animation: pf-hue 8s linear infinite;
+}
+
+@keyframes pf-hue {
+  from {
+    filter: hue-rotate(0deg);
+  }
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+[data-pf-motion~="glitch-rgb"].pf-in {
+  position: relative;
+  animation: pf-glitch 2.8s steps(1) infinite;
+}
+
+[data-pf-motion~="glitch-rgb"].pf-in::before,
+[data-pf-motion~="glitch-rgb"].pf-in::after {
+  content: attr(data-pf-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+[data-pf-motion~="glitch-rgb"].pf-in::before {
+  color: var(--pf-color-accent);
+  animation: pf-glitch-a 2.8s steps(1) infinite;
+}
+
+[data-pf-motion~="glitch-rgb"].pf-in::after {
+  color: var(--pf-color-accent-2);
+  animation: pf-glitch-b 2.8s steps(1) infinite;
+}
+
+@keyframes pf-glitch-a {
+  0%,
+  92%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+  93%,
+  96% {
+    transform: translate(-2px, 1px);
+    opacity: 0.8;
+  }
+}
+
+@keyframes pf-glitch-b {
+  0%,
+  92%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+  94%,
+  97% {
+    transform: translate(2px, -1px);
+    opacity: 0.8;
+  }
+}
+
+@keyframes pf-glitch {
+  0%,
+  92%,
+  100% {
+    transform: none;
+  }
+  95% {
+    transform: translateX(1px);
+  }
+}
+
+/* ===================== marquee ===================== */
+
+[data-pf-motion~="marquee"] {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+[data-pf-motion~="marquee"] .pf-marquee__track {
+  display: inline-block;
+  padding-inline-end: 2em;
+  /* loops are wall-clock, not tied to the transition duration scale */
+  animation: pf-marquee 18s linear infinite;
+}
+
+@keyframes pf-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===================== numbers ===================== */
+
+[data-pf-count] {
+  font-variant-numeric: tabular-nums;
+}
+
+[data-pf-motion~="progress-ring"] .pf-ring__value {
+  transition: stroke-dashoffset var(--pf-duration, 1400ms) var(--pf-ease);
+}
+
+.pf-ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 84px;
+  aspect-ratio: 1;
+}
+
+.pf-ring svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.pf-ring circle {
+  fill: none;
+  stroke-width: 3.5;
+}
+
+.pf-ring__track {
+  stroke: var(--pf-color-border);
+}
+
+.pf-ring__value {
+  stroke: var(--pf-color-accent);
+  stroke-linecap: round;
+}
+
+.pf-ring__num {
+  font-family: var(--pf-font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+[data-pf-motion~="bar-fill"] {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform var(--pf-duration, 1200ms) var(--pf-ease);
+}
+
+[data-pf-motion~="bar-fill"].pf-in {
+  transform: scaleX(1);
+}
+
+[data-pf-motion~="stats-stagger"] > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--pf-duration, 700ms) var(--pf-ease),
+    transform var(--pf-duration, 700ms) var(--pf-ease);
+}
+
+[data-pf-motion~="stats-stagger"].pf-in > * {
+  opacity: 1;
+  transform: none;
+}
+
+[data-pf-motion~="stats-stagger"].pf-in > *:nth-child(1) { transition-delay: calc(var(--pf-delay, 0ms) + 0ms); }
+[data-pf-motion~="stats-stagger"].pf-in > *:nth-child(2) { transition-delay: calc(var(--pf-delay, 0ms) + 120ms); }
+[data-pf-motion~="stats-stagger"].pf-in > *:nth-child(3) { transition-delay: calc(var(--pf-delay, 0ms) + 240ms); }
+[data-pf-motion~="stats-stagger"].pf-in > *:nth-child(4) { transition-delay: calc(var(--pf-delay, 0ms) + 360ms); }
+[data-pf-motion~="stats-stagger"].pf-in > *:nth-child(5) { transition-delay: calc(var(--pf-delay, 0ms) + 480ms); }
+[data-pf-motion~="stats-stagger"].pf-in > *:nth-child(6) { transition-delay: calc(var(--pf-delay, 0ms) + 600ms); }
+
+/* ===================== odometer / scramble digits ===================== */
+
+.pf-odometer {
+  display: inline-flex;
+  overflow: hidden;
+  height: 1em;
+  line-height: 1;
+  vertical-align: -0.08em;
+}
+
+.pf-odometer__reel {
+  display: inline-block;
+  transition: transform var(--pf-duration, 1400ms) var(--pf-ease);
+}
+
+.pf-odometer__reel span {
+  display: block;
+  height: 1em;
+}
+
+/* ===================== theme ===================== */
+
+[data-pf-motion~="theme-gradient-bg"].pf-in {
+  background-image: linear-gradient(
+    120deg,
+    var(--pf-color-bg),
+    color-mix(in oklab, var(--pf-color-accent) 18%, var(--pf-color-bg)),
+    color-mix(in oklab, var(--pf-color-accent-2) 14%, var(--pf-color-bg)),
+    var(--pf-color-bg)
+  );
+  background-size: 300% 300%;
+  animation: pf-theme-gradient 16s ease-in-out infinite;
+}
+
+@keyframes pf-theme-gradient {
+  0%,
+  100% {
+    background-position: 0% 40%;
+  }
+  50% {
+    background-position: 100% 60%;
+  }
+}
+
+/* tokens are @property-registered, so this transition actually interpolates */
+.pf-document,
+.pf-document .pf-section {
+  transition:
+    --pf-color-bg 800ms var(--pf-ease),
+    --pf-color-fg 800ms var(--pf-ease),
+    --pf-color-muted 800ms var(--pf-ease),
+    --pf-color-surface 800ms var(--pf-ease),
+    --pf-color-border 800ms var(--pf-ease),
+    --pf-color-accent 800ms var(--pf-ease),
+    --pf-color-accent-2 800ms var(--pf-ease);
+}
+
+[data-pf-motion~="theme-wipe"] {
+  --pf-wipe-x: 50%;
+  --pf-wipe-y: 50%;
+}
+
+::view-transition-old(pf-theme),
+::view-transition-new(pf-theme) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(pf-theme) {
+  animation: pf-theme-wipe 450ms var(--pf-ease) forwards;
+}
+
+@keyframes pf-theme-wipe {
+  from {
+    clip-path: circle(0% at var(--pf-wipe-x, 50%) var(--pf-wipe-y, 50%));
+  }
+  to {
+    clip-path: circle(140% at var(--pf-wipe-x, 50%) var(--pf-wipe-y, 50%));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  [data-pf-motion~="gradient-shimmer"].pf-in {
+  [data-pf-motion~="gradient-shimmer"].pf-in,
+  [data-pf-motion~="shine-sweep"].pf-in {
     animation: none;
     background: none;
     color: inherit;
+  }
+
+  [data-pf-motion~="marquee"] .pf-marquee__track {
+    animation: none;
   }
 }
 `;

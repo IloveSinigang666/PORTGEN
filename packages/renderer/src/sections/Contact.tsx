@@ -1,4 +1,5 @@
 import type { ContactSection } from "@pf/schema";
+import { AnimatedText } from "../motion/text";
 import { motionSlotProps } from "../motion/attrs";
 import type { SectionProps } from "../types";
 
@@ -10,11 +11,14 @@ export function Contact({ section, doc }: SectionProps<ContactSection>) {
     <section
       className={`pf-section pf-contact pf-contact--${layout}`}
       data-pf-section-id={section.id}
+      data-pf-theme-override={
+        section.themeOverride ? JSON.stringify(section.themeOverride) : undefined
+      }
     >
       <div className="pf-container pf-contact__inner">
         <div>
-          <h2 className="pf-heading" style={{ marginBlockEnd: 0 }} {...motion("heading")}>
-            {content.heading}
+          <h2 className="pf-heading" style={{ marginBlockEnd: 0 }}>
+            <AnimatedText text={content.heading} section={section} slot="heading" doc={doc} />
           </h2>
           {content.blurb ? (
             <p className="pf-contact__blurb" style={{ marginBlockStart: "1.2rem" }} {...motion("blurb")}>

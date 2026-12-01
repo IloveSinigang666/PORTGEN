@@ -75,6 +75,7 @@ export const minimalTemplate: PortfolioDocument = PortfolioDocument.parse({
       motions: [
         motion("fade-up", "heading"),
         motion("fade-in", "body", { delay: 120 }),
+        motion("stats-stagger", "stat"),
       ],
       content: {
         heading: "About",
@@ -83,6 +84,11 @@ export const minimalTemplate: PortfolioDocument = PortfolioDocument.parse({
           "6+ years shipping products",
           "Remote-friendly, overlapping EU hours",
           "Writes about interfaces occasionally",
+        ],
+        stats: [
+          { label: "Projects shipped", value: 40, prefix: "", suffix: "+", decimals: 0 },
+          { label: "Years building", value: 6, prefix: "", suffix: "", decimals: 0 },
+          { label: "p75 latency cut", value: 62, prefix: "", suffix: "%", decimals: 0 },
         ],
       },
     },

@@ -1,4 +1,5 @@
 import type { ProjectItem, ProjectsSection } from "@pf/schema";
+import { AnimatedText } from "../motion/text";
 import { motionSlotProps, type MotionSlotProps } from "../motion/attrs";
 import type { SectionProps } from "../types";
 
@@ -11,10 +12,13 @@ export function Projects({ section, doc }: SectionProps<ProjectsSection>) {
       id="projects"
       className={`pf-section pf-projects pf-projects--${layout}`}
       data-pf-section-id={section.id}
+      data-pf-theme-override={
+        section.themeOverride ? JSON.stringify(section.themeOverride) : undefined
+      }
     >
       <div className="pf-container">
-        <h2 className="pf-heading" {...motion("heading")}>
-          {content.heading}
+        <h2 className="pf-heading">
+          <AnimatedText text={content.heading} section={section} slot="heading" doc={doc} />
         </h2>
 
         <div className="pf-projects__grid">

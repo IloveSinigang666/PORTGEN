@@ -30,7 +30,7 @@ interface EditorState {
   selectedSectionId: string | null;
   device: Device;
   canvasMode: CanvasMode;
-  activeTab: "content" | "style";
+  activeTab: "content" | "style" | "motion";
 
   saveState: SaveState;
   dirty: boolean;
@@ -46,7 +46,7 @@ interface EditorState {
   selectSection: (id: string | null) => void;
   setDevice: (device: Device) => void;
   setCanvasMode: (mode: CanvasMode) => void;
-  setActiveTab: (tab: "content" | "style") => void;
+  setActiveTab: (tab: "content" | "style" | "motion") => void;
 
   addSection: (type: SectionType) => void;
   removeSection: (id: string) => void;

@@ -1,4 +1,5 @@
 import type { HeroSection } from "@pf/schema";
+import { AnimatedText } from "../motion/text";
 import { motionSlotProps } from "../motion/attrs";
 import type { SectionProps } from "../types";
 
@@ -28,7 +29,13 @@ export function Hero({ section, doc }: SectionProps<HeroSection>) {
   const showImageBg = content.background === "image" && Boolean(content.backgroundImage);
 
   return (
-    <section className={`pf-section pf-hero pf-hero--${layout}`} data-pf-section-id={section.id}>
+    <section
+      className={`pf-section pf-hero pf-hero--${layout}`}
+      data-pf-section-id={section.id}
+      data-pf-theme-override={
+        section.themeOverride ? JSON.stringify(section.themeOverride) : undefined
+      }
+    >
       {bgClass !== null ? (
         <div
           aria-hidden="true"
@@ -48,11 +55,13 @@ export function Hero({ section, doc }: SectionProps<HeroSection>) {
             </p>
           ) : null}
 
-          <h1 {...motion("headline")}>{content.headline}</h1>
+          <h1>
+            <AnimatedText text={content.headline} section={section} slot="headline" doc={doc} />
+          </h1>
 
           {content.subhead ? (
-            <p className="pf-hero__subhead" {...motion("subhead")}>
-              {content.subhead}
+            <p className="pf-hero__subhead">
+              <AnimatedText text={content.subhead} section={section} slot="subhead" doc={doc} />
             </p>
           ) : null}
 

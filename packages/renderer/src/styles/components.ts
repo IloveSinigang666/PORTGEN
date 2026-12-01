@@ -243,6 +243,36 @@ export const COMPONENTS_CSS = /* css */ `
   transform: translateY(-2px);
 }
 
+/* ---- stats (about section, count-up etc.) ---- */
+
+.pf-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--pf-space-scale) * 2.5rem);
+  margin-block-start: 2.2rem;
+  padding-block-start: 1.8rem;
+  border-block-start: 1px solid var(--pf-color-border);
+}
+
+.pf-stat {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.pf-stat__value {
+  font-family: var(--pf-font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--pf-color-accent);
+}
+
+.pf-stat__label {
+  font-size: 0.82rem;
+  color: var(--pf-color-muted);
+}
+
 @media (max-width: 860px) {
   .pf-about--split .pf-about__inner {
     grid-template-columns: 1fr;

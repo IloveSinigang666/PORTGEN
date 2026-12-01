@@ -1,4 +1,5 @@
 import type { ExperienceSection } from "@pf/schema";
+import { AnimatedText } from "../motion/text";
 import { motionSlotProps } from "../motion/attrs";
 import type { SectionProps } from "../types";
 
@@ -15,10 +16,13 @@ export function Experience({ section, doc }: SectionProps<ExperienceSection>) {
     <section
       className={`pf-section pf-experience pf-experience--${layout}`}
       data-pf-section-id={section.id}
+      data-pf-theme-override={
+        section.themeOverride ? JSON.stringify(section.themeOverride) : undefined
+      }
     >
       <div className="pf-container">
-        <h2 className="pf-heading" {...motion("heading")}>
-          {content.heading}
+        <h2 className="pf-heading">
+          <AnimatedText text={content.heading} section={section} slot="heading" doc={doc} />
         </h2>
 
         <ol className="pf-experience__list" style={{ listStyle: "none" }}>
