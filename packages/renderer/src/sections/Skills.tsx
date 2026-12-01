@@ -20,7 +20,10 @@ export function Skills({ section, doc }: SectionProps<SkillsSection>) {
   const motion = (slot: string) => motionSlotProps(section, slot, doc);
 
   return (
-    <section className={`pf-section pf-skills pf-skills--${layout}`}>
+    <section
+      className={`pf-section pf-skills pf-skills--${layout}`}
+      data-pf-section-id={section.id}
+    >
       <div className="pf-container">
         <h2 className="pf-heading" {...motion("heading")}>
           {content.heading}

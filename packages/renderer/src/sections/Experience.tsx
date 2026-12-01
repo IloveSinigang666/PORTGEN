@@ -12,7 +12,10 @@ export function Experience({ section, doc }: SectionProps<ExperienceSection>) {
   const motion = (slot: string) => motionSlotProps(section, slot, doc);
 
   return (
-    <section className={`pf-section pf-experience pf-experience--${layout}`}>
+    <section
+      className={`pf-section pf-experience pf-experience--${layout}`}
+      data-pf-section-id={section.id}
+    >
       <div className="pf-container">
         <h2 className="pf-heading" {...motion("heading")}>
           {content.heading}

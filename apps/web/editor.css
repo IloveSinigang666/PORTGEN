@@ -1,0 +1,28 @@
+/* Editor chrome that is awkward in Tailwind: styles targeting the *rendered
+   portfolio* inside the canvas. The portfolio's own styles live in
+   @pf/renderer and must not know about the editor. */
+
+.pf-editor-canvas.edit [data-pf-section-id] {
+  outline: 1px dashed transparent;
+  outline-offset: -1px;
+  transition: outline-color 150ms ease;
+  cursor: default;
+}
+
+.pf-editor-canvas.edit [data-pf-section-id]:hover {
+  outline-color: color-mix(in oklab, #7c5cff 55%, transparent);
+}
+
+.pf-editor-canvas [data-pf-section-id].pf-editor-selected {
+  outline: 2px solid #7c5cff !important;
+  outline-offset: -2px;
+}
+
+.pf-editor-canvas.interact [data-pf-section-id] {
+  cursor: auto;
+}
+
+/* Keep the preview from scrolling the page itself */
+.pf-editor-scroll {
+  overscroll-behavior: contain;
+}

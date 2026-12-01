@@ -10,6 +10,7 @@ export function Projects({ section, doc }: SectionProps<ProjectsSection>) {
     <section
       id="projects"
       className={`pf-section pf-projects pf-projects--${layout}`}
+      data-pf-section-id={section.id}
     >
       <div className="pf-container">
         <h2 className="pf-heading" {...motion("heading")}>

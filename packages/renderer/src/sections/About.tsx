@@ -9,7 +9,10 @@ export function About({ section, doc }: SectionProps<AboutSection>) {
   const body = renderMarkdown(content.body);
 
   return (
-    <section className={`pf-section pf-section--about pf-about pf-about--${layout}`}>
+    <section
+      className={`pf-section pf-section--about pf-about pf-about--${layout}`}
+      data-pf-section-id={section.id}
+    >
       <div className="pf-container pf-about__inner">
         {content.image ? (
           <div {...motion("image")}>

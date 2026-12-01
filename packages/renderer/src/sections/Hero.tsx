@@ -28,7 +28,7 @@ export function Hero({ section, doc }: SectionProps<HeroSection>) {
   const showImageBg = content.background === "image" && Boolean(content.backgroundImage);
 
   return (
-    <section className={`pf-section pf-hero pf-hero--${layout}`}>
+    <section className={`pf-section pf-hero pf-hero--${layout}`} data-pf-section-id={section.id}>
       {bgClass !== null ? (
         <div
           aria-hidden="true"

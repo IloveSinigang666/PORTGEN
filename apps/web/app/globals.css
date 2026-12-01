@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../editor.css";
 
 /* Editor/product chrome only. The portfolio renderer has its own stylesheet
    in @pf/renderer (plan rule R3) and must not consume these tokens. */

@@ -7,7 +7,10 @@ export function Contact({ section, doc }: SectionProps<ContactSection>) {
   const motion = (slot: string) => motionSlotProps(section, slot, doc);
 
   return (
-    <section className={`pf-section pf-contact pf-contact--${layout}`}>
+    <section
+      className={`pf-section pf-contact pf-contact--${layout}`}
+      data-pf-section-id={section.id}
+    >
       <div className="pf-container pf-contact__inner">
         <div>
           <h2 className="pf-heading" style={{ marginBlockEnd: 0 }} {...motion("heading")}>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { NewPortfolioButton } from "@/components/dashboard/new-portfolio-button";
 import { getSessionUser } from "@/lib/supabase/auth";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
@@ -72,14 +73,7 @@ export default async function DashboardPage() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            disabled
-            title="The editor arrives in Phase 2"
-            className="cursor-not-allowed rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white opacity-50"
-          >
-            New portfolio
-          </button>
+          <NewPortfolioButton enabled={isSupabaseConfigured()} />
           <form action="/auth/signout" method="post">
             <button
               type="submit"
