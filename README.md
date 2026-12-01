@@ -9,10 +9,17 @@ The full implementation plan lives in [`PORTFOLIO-GENERATOR-PLAN.md`](./PORTFOLI
 
 ## Status
 
-**Phase 0 — Foundation (complete)**
-monorepo · document schema · Supabase migrations · auth scaffold · dashboard
+**All phases implemented (Phase 0–7).** Monorepo, document schema, Supabase
+migrations + auth, editor shell with autosave/undo/conflict handling, the full
+motion registry (32 presets), intro sequences with a hard safety net, six
+heavy effects with fallbacks, and both export targets (single HTML file and a
+Vite + React project zip).
 
-Next: Phase 1 — renderer, theme tokens, first template.
+Live demos (no auth needed): `/p/demo` (minimal template) and `/p/intro`
+(intro sequence + theme morph + effects).
+
+What still needs a human: create a Supabase project, run the migrations, and
+add the env vars — accounts, cloud saves and real exports unlock then.
 
 ## Structure
 

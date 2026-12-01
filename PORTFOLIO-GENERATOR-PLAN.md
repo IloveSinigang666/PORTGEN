@@ -1,7 +1,18 @@
 # Portfolio Generator — Implementation Plan
 
-**Status:** Draft v1 · **Date:** 2026-12-02 · **Scope:** MVP (Phases 0–7)
+**Status:** Implemented (Phases 0–7) · **Date:** 2026-12-02 · **Scope:** MVP
 **Working name:** Portfolio Generator (`pf` is the CSS namespace prefix throughout)
+
+**Implementation notes (deviations discovered while building — plan stays authoritative for rationale):**
+- Next 16 renames `middleware.ts` → `proxy.ts` (exported `proxy` function).
+- TypeScript pinned to 5.9.3: the TS 7 native port is outside `typescript-eslint`'s supported range.
+- Renderer CSS lives as TypeScript template literals (`renderer/src/styles/*.ts`), not `.css` files —
+  byte-identical CSS for preview and both exports with zero bundler magic.
+- The intro overlay is *hidden* after reveal, never removed from the DOM (React-safe in the editor).
+- `@pf/export` is prebuilt to CJS (`dist/index.cjs`) and loaded via `createRequire`
+  (`apps/web/lib/export-bridge.ts`) because Next forbids `react-dom/server` in its bundle.
+- Phase-5 intro presets `shader-reveal` / `particle-assemble` fall back to the minimal fade;
+  `noise-dissolve` (a Phase-5 effect) covers the shader path.
 
 ---
 

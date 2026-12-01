@@ -5,7 +5,7 @@ import { noiseDissolve } from "./noise-dissolve";
 import { particleConstellation } from "./particle-constellation";
 import { shaderGradient } from "./shader-gradient";
 import { tiltCards } from "./tilt-cards";
-import type { EffectContext, EffectModule, EffectHandle } from "./types";
+import type { EffectContext, EffectModule } from "./types";
 
 export const EFFECT_MODULES: readonly EffectModule[] = [
   shaderGradient,
@@ -68,17 +68,15 @@ export function initEffects(root: ParentNode, effects: Effects): () => void {
       if (heavyMounted >= effects.maxConcurrent) continue;
     }
 
-    let host: HTMLElement | null = null;
-    if (module.targets.has("viewport") && item.target === "viewport") {
-      host = document.body;
-    } else if (item.target === "intro") {
-      host = root.querySelector<HTMLElement>("#pf-intro");
-    } else {
-      host = root.querySelector<HTMLElement>(`[data-pf-section-id="${item.id}"]`);
-      if (!host && module.targets.has("cards")) {
-        host = root.querySelector<HTMLElement>(".pf-projects");
-      }
-    }
+    const host: HTMLElement | null =
+      module.targets.has("viewport") && item.target === "viewport"
+        ? document.body
+        : item.target === "intro"
+          ? root.querySelector<HTMLElement>("#pf-intro")
+          : (root.querySelector<HTMLElement>(`[data-pf-section-id="${item.id}"]`) ??
+            (module.targets.has("cards")
+              ? root.querySelector<HTMLElement>(".pf-projects")
+              : null));
     if (!host) continue;
 
     const ctx: EffectContext = {

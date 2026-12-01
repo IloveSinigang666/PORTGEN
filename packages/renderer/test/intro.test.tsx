@@ -6,7 +6,6 @@ import { INTRO_CSS, rendererCss } from "../src/styles";
 import { Intro, CSS_INTRO_PRESETS } from "../src/intro/Intro";
 
 declare global {
-  // eslint-disable-next-line no-var
   var __minimalDoc: () => PortfolioDocument;
 }
 

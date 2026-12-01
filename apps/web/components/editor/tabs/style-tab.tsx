@@ -6,7 +6,6 @@ import {
   PALETTES,
   SECTION_LAYOUTS,
   type FontKey,
-  type PortfolioDocument,
   type Section,
   type Theme,
 } from "@pf/schema";

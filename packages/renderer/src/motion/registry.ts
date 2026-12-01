@@ -50,7 +50,6 @@ const TEXT = ["text"] as const;
 const BLOCK = ["block"] as const;
 const NUMBER = ["number"] as const;
 const BACKGROUND = ["background"] as const;
-const TEXT_BLOCK = ["text", "block"] as const;
 const ANY: MotionSlotKind[] = ["text", "block", "number", "background"];
 
 export const MOTION_PRESETS: readonly MotionPresetMeta[] = [

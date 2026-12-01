@@ -106,7 +106,6 @@ export function MotionTab() {
           key={`${ref.target}:${ref.preset}:${index}`}
           ref_={ref}
           sectionType={section.type}
-          index={index}
           onPatch={(patch) => patchMotion(index, patch)}
           onRemove={() => removeMotion(index)}
         />
@@ -169,13 +168,11 @@ function SlotPicker({
 function MotionRow({
   ref_,
   sectionType,
-  index,
   onPatch,
   onRemove,
 }: {
   ref_: MotionRef;
   sectionType: Section["type"];
-  index: number;
   onPatch: (patch: Partial<MotionRef>) => void;
   onRemove: () => void;
 }) {

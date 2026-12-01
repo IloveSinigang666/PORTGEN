@@ -12,8 +12,6 @@ import type { DocumentProps } from "./types";
  * is no second styling path anywhere in the product.
  */
 export function Document({ doc, mode = "export" }: DocumentProps) {
-  const fontsHref = googleFontsHref(themeFontKeys(doc.theme));
-
   return (
     <div
       className="pf-document"
@@ -30,7 +28,6 @@ export function Document({ doc, mode = "export" }: DocumentProps) {
         backstop — it must not depend on any other code path (§9.3.4).
       */}
       <script
-        // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{
           __html: bootstrapScript(doc.intro.enabled ? doc.intro.maxDuration + 500 : 0),
         }}
@@ -102,7 +99,6 @@ export function DocumentStyles({ doc }: { doc: PortfolioDocument }) {
       ) : null}
       <style
         data-pf-styles
-        // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: css }}
       />
     </>

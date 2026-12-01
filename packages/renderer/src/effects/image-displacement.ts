@@ -1,5 +1,5 @@
 import { acquire, buildProgram, FULLSCREEN_VERTEX } from "./webgl/context";
-import { num, type EffectContext, type EffectModule, type EffectHandle } from "./types";
+import { type EffectContext, type EffectModule, type EffectHandle } from "./types";
 
 /**
  * Image displacement on hover (plan §10.3) — the riskiest effect in the

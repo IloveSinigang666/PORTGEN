@@ -9,7 +9,7 @@ export interface TickerSubscription {
   tick: (time: number) => void;
 }
 
-let subscribers = new Set<TickerSubscription>();
+const subscribers = new Set<TickerSubscription>();
 let running = false;
 let rafId = 0;
 let lastFrame = 0;

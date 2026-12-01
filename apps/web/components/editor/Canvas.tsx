@@ -29,7 +29,6 @@ export function Canvas() {
     if (!container) return;
     const cleanup = initMotion(container);
     return cleanup;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [structure]);
 
   // Selection outline lives in the DOM (the renderer owns those elements).

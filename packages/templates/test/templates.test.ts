@@ -18,6 +18,22 @@ describe("templates", () => {
     expect(b.meta.name).not.toBe("Mutated");
   });
 
+  it("editorial: dark theme, name-mask intro, tilt cards", () => {
+    const editorial = TEMPLATES.find((template) => template.id === "editorial")!.create();
+    expect(editorial.theme.mode).toBe("dark");
+    expect(editorial.intro.preset).toBe("name-mask");
+    expect(editorial.effects.items.some((item) => item.effect === "tilt-cards")).toBe(true);
+    expect(editorial.sections[0]!.type === "hero" && editorial.sections[0]!.layout).toBe("full-bleed");
+  });
+
+  it("playful: light theme, counter intro, shader + trail effects", () => {
+    const playful = TEMPLATES.find((template) => template.id === "playful")!.create();
+    expect(playful.theme.mode).toBe("light");
+    expect(playful.intro.preset).toBe("counter-curtain");
+    expect(playful.effects.items.some((item) => item.effect === "shader-gradient-mesh")).toBe(true);
+    expect(playful.effects.items.some((item) => item.effect === "cursor-trail")).toBe(true);
+  });
+
   it("minimal: light theme, no intro, effects off, realistic sections", () => {
     expect(minimalTemplate.theme.mode).toBe("light");
     expect(minimalTemplate.intro.enabled).toBe(false);

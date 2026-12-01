@@ -7,7 +7,8 @@ import { createClient } from "@/lib/supabase/client";
 
 export function NewPortfolioButton({ enabled }: { enabled: boolean }) {
   const router = useRouter();
-  const [creating, setCreating] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [creatingId, setCreatingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   if (!enabled) {
@@ -23,16 +24,16 @@ export function NewPortfolioButton({ enabled }: { enabled: boolean }) {
     );
   }
 
-  async function create() {
-    setCreating(true);
+  async function create(templateId: string, templateName: string): Promise<void> {
+    setCreatingId(templateId);
     setError(null);
     try {
-      const template = TEMPLATES[0]!;
+      const template = TEMPLATES.find((entry) => entry.id === templateId)!;
       const supabase = createClient();
       const { data, error: insertError } = await supabase
         .from("portfolios")
         .insert({
-          title: `${template.name} portfolio`,
+          title: `${templateName} portfolio`,
           document: template.create(),
         })
         .select("id")
@@ -40,27 +41,47 @@ export function NewPortfolioButton({ enabled }: { enabled: boolean }) {
 
       if (insertError) {
         setError(insertError.message);
-        setCreating(false);
+        setCreatingId(null);
         return;
       }
 
       router.push(`/editor/${data!.id}`);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Something went wrong.");
-      setCreating(false);
+      setCreatingId(null);
     }
   }
 
   return (
-    <div className="flex flex-col items-end gap-1">
+    <div className="relative flex flex-col items-end gap-2">
       <button
         type="button"
-        onClick={() => void create()}
-        disabled={creating}
-        className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600 disabled:opacity-60"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600"
       >
-        {creating ? "Creating…" : "New portfolio"}
+        New portfolio
       </button>
+
+      {open ? (
+        <div className="absolute right-0 top-12 z-20 w-80 rounded-xl border border-ink-700 bg-ink-900 p-2 shadow-2xl">
+          {TEMPLATES.map((template) => (
+            <button
+              key={template.id}
+              type="button"
+              disabled={creatingId !== null}
+              onClick={() => void create(template.id, template.name)}
+              className="block w-full rounded-lg p-3 text-left transition hover:bg-ink-800 disabled:opacity-60"
+            >
+              <span className="block text-sm font-medium text-neutral-100">
+                {creatingId === template.id ? "Creating…" : template.name}
+              </span>
+              <span className="mt-0.5 block text-xs text-neutral-400">{template.description}</span>
+            </button>
+          ))}
+        </div>
+      ) : null}
+
       {error ? (
         <span role="alert" className="text-xs text-red-400">
           {error}

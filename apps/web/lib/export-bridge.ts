@@ -10,6 +10,7 @@ import { createRequire } from "node:module";
  * same code the tests exercise.
  */
 
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports -- dynamic-import type is the only way to type a runtime require
 type ExportModule = typeof import("@pf/export");
 
 let cached: ExportModule | null = null;

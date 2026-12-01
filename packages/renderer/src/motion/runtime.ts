@@ -144,9 +144,9 @@ function writeCount(el: HTMLElement, value: number, decimals: number, prefix: st
 }
 
 function runCounter(el: HTMLElement): void {
-  const { value, prefix, suffix, decimals, direction } = countParts(el);
+  const { value, prefix, suffix, direction } = countParts(el);
+  const decimals = Number.parseInt(el.dataset.pfDecimals ?? "0", 10) || 0;
   const from = direction === "down" ? value + Math.max(10, Math.abs(value)) : 0;
-  const target = direction === "down" ? value : value;
   const duration = durationOf(el, 1400);
   const ease = easingOf(el);
   const start = performance.now();
@@ -156,16 +156,16 @@ function runCounter(el: HTMLElement): void {
   function frame(now: number): void {
     const t = Math.min(1, (now - start) / duration);
     const eased = ease(t);
-    const current = from + (target - from) * eased;
+    const current = from + (value - from) * eased;
     writeCount(el, current, decimals, prefix, suffix);
     if (t < 1) window.requestAnimationFrame(frame);
-    else writeCount(el, target, decimals, prefix, suffix);
+    else writeCount(el, value, decimals, prefix, suffix);
   }
   window.requestAnimationFrame(frame);
 }
 
 function runOdometer(el: HTMLElement): void {
-  const { prefix, suffix, decimals } = countParts(el);
+  const { prefix, suffix } = countParts(el);
   const finalText = el.dataset.pfFinal ?? el.textContent ?? "";
   const digitsPortion = finalText.slice(prefix.length, finalText.length - suffix.length);
 
