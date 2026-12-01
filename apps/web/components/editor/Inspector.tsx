@@ -5,12 +5,14 @@ import { ContentTab } from "./tabs/content-tab";
 import { StyleTab } from "./tabs/style-tab";
 import { MotionTab } from "./tabs/motion-tab";
 import { IntroTab } from "./tabs/intro-tab";
+import { EffectsTab } from "./tabs/effects-tab";
 
 const TABS = [
   { id: "content", label: "Content" },
   { id: "style", label: "Style" },
   { id: "motion", label: "Motion" },
   { id: "intro", label: "Intro" },
+  { id: "effects", label: "FX" },
 ] as const;
 
 export function Inspector() {
@@ -52,6 +54,7 @@ export function Inspector() {
         {activeTab === "style" ? <StyleTab /> : null}
         {activeTab === "motion" ? <MotionTab /> : null}
         {activeTab === "intro" ? <IntroTab /> : null}
+        {activeTab === "effects" ? <EffectsTab /> : null}
       </div>
     </aside>
   );

@@ -1,6 +1,13 @@
 export { Document, DocumentStyles } from "./Document";
 export { SectionSwitch } from "./SectionSwitch";
 export { Intro, CSS_INTRO_PRESETS } from "./intro/Intro";
+export {
+  EFFECT_MODULES,
+  initEffects,
+  moduleFor,
+  type EffectModule,
+} from "./effects";
+export { resetIntroSession } from "./motion/intro";
 export { renderMarkdown, isSafeHref } from "./markdown";
 export { motionSlotProps, type MotionSlotProps } from "./motion/attrs";
 export { AnimatedText } from "./motion/text";

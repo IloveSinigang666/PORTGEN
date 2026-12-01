@@ -41,6 +41,37 @@ export const DEMO_DOCS: Record<string, PortfolioDocument> = {
           }
         : section,
     ),
+    effects: {
+      quality: "full",
+      maxConcurrent: 2,
+      respectReducedMotion: true,
+      items: [
+        {
+          id: minimalTemplate.sections[0]!.id,
+          effect: "shader-gradient-mesh",
+          target: "section",
+          options: { speed: 1 },
+        },
+        {
+          id: "document",
+          effect: "cursor-trail",
+          target: "viewport",
+          options: { length: 14 },
+        },
+        {
+          id: minimalTemplate.sections[2]!.id,
+          effect: "tilt-cards",
+          target: "cards",
+          options: { strength: 8 },
+        },
+        {
+          id: "intro",
+          effect: "noise-dissolve",
+          target: "intro",
+          options: {},
+        },
+      ],
+    },
   },
 };
 

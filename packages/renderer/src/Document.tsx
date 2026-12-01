@@ -15,7 +15,12 @@ export function Document({ doc, mode = "export" }: DocumentProps) {
   const fontsHref = googleFontsHref(themeFontKeys(doc.theme));
 
   return (
-    <div className="pf-document" data-pf-theme-mode={doc.theme.mode} data-pf-mode={mode}>
+    <div
+      className="pf-document"
+      data-pf-theme-mode={doc.theme.mode}
+      data-pf-mode={mode}
+      data-pf-effects={JSON.stringify(doc.effects)}
+    >
       <DocumentStyles doc={doc} />
 
       {/*

@@ -27,7 +27,7 @@ export default async function PortfolioPage({ params }: PageProps) {
   return (
     <>
       <Document doc={doc} mode="export" />
-      <MotionRuntime />
+      <MotionRuntime doc={doc} />
     </>
   );
 }
