@@ -15,6 +15,12 @@ const PRESET_META: Record<string, { label: string; hint: string }> = {
   gate: { label: "Enter gate", hint: "click-to-enter (+audio)" },
   "shader-reveal": { label: "Shader reveal", hint: "WebGL gradient dissolves away" },
   "particle-assemble": { label: "Particles", hint: "particles form your initial" },
+  terminal: { label: "Terminal", hint: "monospace boot lines type out" },
+  "ring-count": { label: "Ring count", hint: "circular progress around 0→100" },
+  "letter-cascade": { label: "Letter cascade", hint: "name letters drop in" },
+  blinds: { label: "Blinds", hint: "slats lift away on reveal" },
+  "barcode-scan": { label: "Scan line", hint: "light bar sweeps the overlay" },
+  "neon-sign": { label: "Neon sign", hint: "name glows like a tube" },
 };
 
 const SHOW_OPTIONS = [

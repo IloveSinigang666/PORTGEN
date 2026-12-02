@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { FONTS, type Intro, type PortfolioDocument } from "@pf/schema";
 
 /**
@@ -26,6 +27,12 @@ export const CSS_INTRO_PRESETS: ReadonlySet<string> = new Set([
   "typewriter-decode",
   "minimal-fade",
   "gate",
+  "terminal",
+  "ring-count",
+  "letter-cascade",
+  "blinds",
+  "barcode-scan",
+  "neon-sign",
 ]);
 
 export function Intro({ intro, doc }: IntroProps) {
@@ -101,6 +108,82 @@ function IntroContent({ intro, doc }: { intro: Intro & { preset: string }; doc: 
           <button type="button" className="pf-intro__enter" data-pf-intro-enter>
             {intro.gate?.label ?? "Enter"}
           </button>
+        </div>
+      );
+
+    case "terminal":
+      return (
+        <div className="pf-intro__terminal">
+          <span className="pf-intro__terminal-line">booting portfolio…</span>
+          <span className="pf-intro__terminal-line">loading assets…</span>
+          <span className="pf-intro__terminal-line">ready.</span>
+        </div>
+      );
+
+    case "ring-count":
+      return (
+        <div className="pf-intro__content pf-intro__ring-wrap">
+          <span className="pf-intro__ring">
+            <span
+              className="pf-intro__ring-num"
+              data-pf-intro-counter="100"
+              data-pf-intro-counter-start="0"
+            >
+              0
+            </span>
+          </span>
+          <span className="pf-intro__hint">{name}</span>
+        </div>
+      );
+
+    case "letter-cascade":
+      return (
+        <div className="pf-intro__content">
+          <span className="pf-intro__name pf-intro__cascade" aria-label={name}>
+            {name.split("").map((char, index) => (
+              <span
+                key={index}
+                aria-hidden="true"
+                className="pf-intro__cascade-char"
+                style={{ "--pf-ci": index } as CSSProperties}
+              >
+                {char === " " ? "\u00A0" : char}
+              </span>
+            ))}
+          </span>
+          <span className="pf-intro__hint">Loading</span>
+        </div>
+      );
+
+    case "blinds":
+      return (
+        <>
+          <div className="pf-intro__blinds" aria-hidden="true">
+            {Array.from({ length: 6 }, (_, index) => (
+              <span key={index} className="pf-intro__blind" style={{ "--pf-bi": index } as CSSProperties} />
+            ))}
+          </div>
+          <div className="pf-intro__content">
+            <span className="pf-intro__name">{name}</span>
+            <span className="pf-intro__hint">Loading</span>
+          </div>
+        </>
+      );
+
+    case "barcode-scan":
+      return (
+        <div className="pf-intro__content">
+          <span className="pf-intro__scanline" aria-hidden="true" />
+          <span className="pf-intro__name">{name}</span>
+          <span className="pf-intro__hint">Scanning</span>
+        </div>
+      );
+
+    case "neon-sign":
+      return (
+        <div className="pf-intro__content">
+          <span className="pf-intro__name pf-intro__neon">{name}</span>
+          <span className="pf-intro__hint">{doc.meta.role || "Loading"}</span>
         </div>
       );
 

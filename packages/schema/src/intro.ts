@@ -10,6 +10,12 @@ export const INTRO_PRESET_IDS = [
   "gate",
   "shader-reveal",
   "particle-assemble",
+  "terminal",
+  "ring-count",
+  "letter-cascade",
+  "blinds",
+  "barcode-scan",
+  "neon-sign",
 ] as const;
 
 export type IntroPresetId = (typeof INTRO_PRESET_IDS)[number];

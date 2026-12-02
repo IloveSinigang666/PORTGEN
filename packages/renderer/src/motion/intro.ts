@@ -187,6 +187,8 @@ function runCounter(overlay: HTMLElement, durationMs: number): Promise<void> | n
       const t = Math.min(1, (now - start) / Math.max(1, durationMs));
       const eased = 1 - Math.pow(1 - t, 3);
       counter!.textContent = String(Math.round(eased * target));
+      // Progress as a CSS var so presets can visualize it (ring-count).
+      overlay.style.setProperty("--pf-intro-progress", eased.toFixed(4));
       if (t < 1) window.requestAnimationFrame(frame);
       else resolve();
     }

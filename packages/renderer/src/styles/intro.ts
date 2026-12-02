@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Intro / preloader styles (plan §9).
  *
  * The overlay is `position:fixed` with `contain:strict` — zero layout impact,
@@ -230,5 +230,181 @@ html:not(.pf-js) #pf-intro {
   border-color: var(--pf-color-accent);
   color: var(--pf-color-accent);
   transform: translateY(-1px);
+}
+
+/* ---- expansion presets (9.2b): terminal, ring-count, letter-cascade,
+   blinds, barcode-scan, neon-sign ---- */
+
+/* terminal: monospace lines typing out, blinking cursor */
+#pf-intro .pf-intro__terminal {
+  display: grid;
+  gap: 0.4em;
+  font-family: var(--pf-font-mono);
+  font-size: clamp(0.9rem, 2.6vw, 1.15rem);
+  color: var(--pf-color-fg);
+  text-align: left;
+}
+
+#pf-intro .pf-intro__terminal-line {
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: pf-intro-type 900ms steps(24) forwards;
+}
+
+#pf-intro .pf-intro__terminal-line:nth-child(2) { animation-delay: 700ms; }
+#pf-intro .pf-intro__terminal-line:nth-child(3) { animation-delay: 1400ms; }
+
+#pf-intro .pf-intro__terminal-line::after {
+  content: "_";
+  animation: pf-intro-caret 900ms steps(1) infinite;
+}
+
+@keyframes pf-intro-type {
+  to { width: 100%; }
+}
+
+@keyframes pf-intro-caret {
+  50% { opacity: 0; }
+}
+
+#pf-intro[data-pf-intro-preset="terminal"].pf-intro--revealing .pf-intro__terminal {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+/* ring-count: conic progress ring driven by --pf-intro-progress */
+#pf-intro .pf-intro__ring {
+  display: grid;
+  place-items: center;
+  width: clamp(96px, 18vw, 140px);
+  height: clamp(96px, 18vw, 140px);
+  border-radius: 50%;
+  background:
+    conic-gradient(var(--pf-color-accent) calc(var(--pf-intro-progress, 0) * 360deg), transparent 0);
+  font-family: var(--pf-font-display);
+}
+
+#pf-intro .pf-intro__ring-num {
+  display: grid;
+  place-items: center;
+  width: 86%;
+  height: 86%;
+  border-radius: 50%;
+  background: var(--pf-color-bg);
+  font-size: clamp(1.2rem, 3.4vw, 1.7rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#pf-intro .pf-intro__ring-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+
+#pf-intro[data-pf-intro-preset="ring-count"].pf-intro--revealing .pf-intro__ring,
+#pf-intro[data-pf-intro-preset="ring-count"].pf-intro--revealing .pf-intro__hint {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 350ms ease, transform 350ms ease;
+}
+
+/* letter-cascade: name letters drop in, scatter out on reveal */
+#pf-intro .pf-intro__cascade-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-1.1em);
+  animation: pf-intro-drop 480ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: calc(var(--pf-ci, 0) * 55ms + 150ms);
+}
+
+@keyframes pf-intro-drop {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#pf-intro[data-pf-intro-preset="letter-cascade"].pf-intro--revealing .pf-intro__cascade-char {
+  opacity: 0;
+  transform: translateY(0.7em) scale(0.9);
+  transition:
+    opacity 350ms ease,
+    transform 350ms ease;
+  transition-delay: calc(var(--pf-ci, 0) * 24ms);
+}
+
+/* blinds: six horizontal slats lift away on reveal */
+#pf-intro .pf-intro__blinds {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+}
+
+#pf-intro .pf-intro__blind {
+  background: var(--pf-color-bg);
+  transform: translateY(0);
+  transition: transform 500ms ease;
+  transition-delay: calc(var(--pf-bi, 0) * 60ms);
+}
+
+#pf-intro[data-pf-intro-preset="blinds"].pf-intro--revealing .pf-intro__blind {
+  transform: translateY(-101%);
+}
+
+#pf-intro[data-pf-intro-preset="blinds"] .pf-intro__content {
+  z-index: 1;
+}
+
+/* barcode-scan: a light bar sweeping the overlay */
+#pf-intro .pf-intro__scanline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklab, var(--pf-color-accent) 22%, transparent) 46%,
+    color-mix(in oklab, var(--pf-color-accent) 55%, transparent) 50%,
+    color-mix(in oklab, var(--pf-color-accent) 22%, transparent) 54%,
+    transparent 100%
+  );
+  background-size: 22% 100%;
+  background-repeat: no-repeat;
+  animation: pf-intro-scan 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes pf-intro-scan {
+  from { background-position-x: 0%; }
+  to { background-position-x: 100%; }
+}
+
+#pf-intro[data-pf-intro-preset="barcode-scan"].pf-intro--revealing .pf-intro__scanline {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+/* neon-sign: the name glows like a tube, then buzzes off on reveal */
+#pf-intro .pf-intro__neon {
+  color: var(--pf-color-accent);
+  animation: pf-intro-neon 2.6s ease-in-out infinite;
+}
+
+@keyframes pf-intro-neon {
+  0%, 100% { text-shadow: 0 0 0.08em currentColor, 0 0 0.4em currentColor; }
+  42% { text-shadow: none; opacity: 0.8; }
+  47% { text-shadow: 0 0 0.08em currentColor, 0 0 0.4em currentColor; }
+  52% { text-shadow: none; opacity: 0.65; }
+  57% { text-shadow: 0 0 0.08em currentColor, 0 0 0.4em currentColor; }
+}
+
+#pf-intro[data-pf-intro-preset="neon-sign"].pf-intro--revealing .pf-intro__neon {
+  animation: pf-intro-neon-off 420ms steps(1) forwards;
+}
+
+@keyframes pf-intro-neon-off {
+  0% { opacity: 1; }
+  30% { opacity: 0.4; }
+  45% { opacity: 1; }
+  100% { opacity: 0; }
 }
 `;
