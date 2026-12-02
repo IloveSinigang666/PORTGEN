@@ -59,7 +59,7 @@ export function Inspector() {
         <div
           role="tablist"
           aria-label="Inspector panels"
-          className="flex flex-1 justify-between overflow-x-auto"
+          className="flex flex-1 justify-between"
         >
           {TABS.map((tab) => {
             const active = activeTab === tab.id;
@@ -69,17 +69,18 @@ export function Inspector() {
                 type="button"
                 role="tab"
                 aria-selected={active}
+                aria-label={`${tab.label} panel`}
+                title={`${tab.label} panel`}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative flex shrink-0 items-center gap-1.5 px-2.5 py-3 text-xs font-medium transition ${
-                  active ? "text-fg" : "text-fg-faint hover:text-fg-muted"
+                className={`relative flex shrink-0 items-center justify-center px-2 py-3 transition ${
+                  active ? "text-brand-500" : "text-fg-faint hover:text-fg-muted"
                 }`}
               >
                 {TAB_ICONS[tab.id]}
-                {tab.label}
                 {active ? (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-brand-500"
+                    className="absolute inset-x-1.5 bottom-0 h-0.5 rounded-full bg-brand-500"
                   />
                 ) : null}
               </button>
