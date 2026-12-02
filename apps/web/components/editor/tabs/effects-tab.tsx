@@ -1,8 +1,11 @@
 "use client";
 
-import { EFFECT_IDS, type EffectId, type EffectItem, type Section } from "@pf/schema";
+import { type EffectId, type EffectItem, type Section } from "@pf/schema";
 import { useEditorStore } from "@/lib/store/editor";
-import { Field, Select, Slider } from "../fields";
+import type { ReactElement } from "react";
+import { Field, Select } from "../fields";
+import { Slider } from "@/components/ui/Slider";
+import { EmptyState } from "@/components/ui/EmptyState";
 
 const EFFECT_META: Record<EffectId, { label: string; hint: string; target: EffectItem["target"] }> = {
   "shader-gradient-mesh": {
@@ -37,13 +40,19 @@ const EFFECT_META: Record<EffectId, { label: string; hint: string; target: Effec
   },
 };
 
-const EFFECT_OPTIONS: readonly (keyof typeof EFFECT_META)[] = EFFECT_IDS;
-
 const QUALITY_OPTIONS = [
   { value: "full", label: "Full" },
-  { value: "eco", label: "Eco (30fps, low-end devices)" },
+  { value: "eco", label: "Eco" },
   { value: "off", label: "Off" },
 ] as const;
+
+/** Effects that can attach to a section host. */
+const SECTION_EFFECTS: readonly EffectId[] = [
+  "shader-gradient-mesh",
+  "particle-constellation",
+  "tilt-cards",
+  "image-displacement",
+];
 
 export function EffectsTab() {
   const doc = useEditorStore((state) => state.doc);
@@ -61,6 +70,9 @@ export function EffectsTab() {
 
   const heavy = doc.effects.items.filter((item) => item.effect !== "tilt-cards" && item.effect !== "cursor-trail");
   const overBudget = heavy.length > doc.effects.maxConcurrent;
+
+  const cursor = doc.effects.items.find((item) => item.effect === "cursor-trail");
+  const introFx = doc.effects.items.find((item) => item.effect === "noise-dissolve");
 
   function addItem(effect: EffectId, sectionId: string): void {
     const meta = EFFECT_META[effect];
@@ -80,6 +92,99 @@ export function EffectsTab() {
     });
   }
 
+  function removeItem(id: string): void {
+    update((effects) => void (effects.items = effects.items.filter((item) => item.id !== id)));
+  }
+
+  function effectChip(item: EffectItem, onRemove: () => void): ReactElement {
+    const meta = EFFECT_META[item.effect];
+    return (
+      <span
+        key={`${item.id}:${item.effect}`}
+        className="inline-flex items-center gap-1 rounded-lg border border-brand-500/40 bg-accent-soft px-2 py-1 text-[11px] font-medium text-fg"
+      >
+        {meta.label}
+        <button
+          type="button"
+          aria-label={`Remove ${meta.label}`}
+          onClick={onRemove}
+          className="text-fg-faint transition hover:text-red-400"
+        >
+          ×
+        </button>
+      </span>
+    );
+  }
+
+  function sectionOptionsEditor(item: EffectItem, sectionId: string): ReactElement | null {
+    if (item.effect === "shader-gradient-mesh") {
+      return (
+        <div className="mt-2 pl-1">
+          <Field label="Gradient speed">
+            <Slider
+              ariaLabel="Gradient speed"
+              value={Number(item.options.speed ?? 1)}
+              min={0.2}
+              max={3}
+              step={0.1}
+              onChange={(value) =>
+                update((effects) => {
+                  const target = effects.items.find((entry) => entry.id === sectionId && entry.effect === "shader-gradient-mesh");
+                  if (target) target.options.speed = value;
+                })
+              }
+              format={(value) => `×${value.toFixed(1)}`}
+            />
+          </Field>
+        </div>
+      );
+    }
+    if (item.effect === "particle-constellation") {
+      return (
+        <div className="mt-2 pl-1">
+          <Field label="Density">
+            <Slider
+              ariaLabel="Particle density"
+              value={Number(item.options.density ?? 1)}
+              min={0.2}
+              max={2}
+              step={0.1}
+              onChange={(value) =>
+                update((effects) => {
+                  const target = effects.items.find((entry) => entry.id === sectionId && entry.effect === "particle-constellation");
+                  if (target) target.options.density = value;
+                })
+              }
+              format={(value) => `×${value.toFixed(1)}`}
+            />
+          </Field>
+        </div>
+      );
+    }
+    if (item.effect === "tilt-cards") {
+      return (
+        <div className="mt-2 pl-1">
+          <Field label="Tilt strength">
+            <Slider
+              ariaLabel="Tilt strength"
+              value={Number(item.options.strength ?? 8)}
+              min={2}
+              max={16}
+              onChange={(value) =>
+                update((effects) => {
+                  const target = effects.items.find((entry) => entry.id === sectionId && entry.effect === "tilt-cards");
+                  if (target) target.options.strength = value;
+                })
+              }
+              format={(value) => `${value}°`}
+            />
+          </Field>
+        </div>
+      );
+    }
+    return null;
+  }
+
   return (
     <div className="space-y-4">
       <Field label="Quality" hint="auto-downgrades to eco on low-end devices">
@@ -92,6 +197,7 @@ export function EffectsTab() {
 
       <Field label="Max heavy effects per page" hint="the rest fall back to CSS">
         <Slider
+          ariaLabel="Max heavy effects"
           value={doc.effects.maxConcurrent}
           min={1}
           max={3}
@@ -106,132 +212,94 @@ export function EffectsTab() {
         </p>
       ) : null}
 
+      {/* ---- page-wide slots ---- */}
       <div className="space-y-2">
-        {doc.effects.items.map((item, index) => {
-          const meta = EFFECT_META[item.effect];
-          const section = sections.find((entry) => entry.id === item.id);
+        <p className="text-[11px] font-semibold tracking-wide text-fg-faint uppercase">Page-wide</p>
+
+        <div className="rounded-xl border border-line bg-card/40 p-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[13px] font-medium text-fg">Cursor trail</span>
+            {cursor ? (
+              effectChip(cursor, () => removeItem(cursor.id))
+            ) : (
+              <button
+                type="button"
+                onClick={() => addItem("cursor-trail", "")}
+                className="rounded-lg border border-dashed border-line px-2.5 py-1 text-[11px] text-fg-muted transition hover:border-brand-500 hover:text-brand-500"
+              >
+                + Add
+              </button>
+            )}
+          </div>
+          <p className="mt-1 text-[11px] text-fg-faint">{EFFECT_META["cursor-trail"].hint}</p>
+        </div>
+
+        <div className="rounded-xl border border-line bg-card/40 p-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[13px] font-medium text-fg">Intro overlay</span>
+            {introFx ? (
+              effectChip(introFx, () => removeItem(introFx.id))
+            ) : (
+              <button
+                type="button"
+                onClick={() => addItem("noise-dissolve", "")}
+                className="rounded-lg border border-dashed border-line px-2.5 py-1 text-[11px] text-fg-muted transition hover:border-brand-500 hover:text-brand-500"
+              >
+                + Add
+              </button>
+            )}
+          </div>
+          <p className="mt-1 text-[11px] text-fg-faint">{EFFECT_META["noise-dissolve"].hint}</p>
+        </div>
+      </div>
+
+      {/* ---- per-section slots ---- */}
+      <div className="space-y-2">
+        <p className="text-[11px] font-semibold tracking-wide text-fg-faint uppercase">Sections</p>
+        {sections.map((section: Section) => {
+          const mounted = doc.effects.items.filter((item) => item.id === section.id);
           return (
-            <div key={`${item.id}:${item.effect}`} className="rounded-lg border border-brand-500/40 bg-brand-500/5 p-3">
+            <div key={section.id} className="rounded-xl border border-line bg-card/40 p-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-neutral-200">{meta.label}</span>
-                <button
-                  type="button"
-                  aria-label="Remove effect"
-                  onClick={() => update((effects) => void (effects.items = effects.items.filter((_, i) => i !== index)))}
-                  className="h-6 w-6 rounded border border-ink-700 text-xs text-red-400 transition hover:border-red-500"
-                >
-                  ×
-                </button>
+                <span className="text-[13px] font-medium capitalize text-fg">{section.type}</span>
+                <span className="text-[10px] text-fg-faint">{section.layout}</span>
               </div>
-              <p className="mt-1 text-[10px] text-neutral-500">
-                {item.target === "viewport"
-                  ? "whole page"
-                  : item.target === "intro"
-                    ? "intro overlay"
-                    : `section: ${section ? (section as Section).type : item.id.slice(0, 8)}`}
-              </p>
 
-              {item.effect === "shader-gradient-mesh" ? (
-                <div className="mt-2">
-                  <Field label="Speed">
-                    <Slider
-                      value={Number(item.options.speed ?? 1)}
-                      min={0.2}
-                      max={3}
-                      step={0.1}
-                      onChange={(value) =>
-                        update((effects) => void (effects.items[index]!.options.speed = value))
-                      }
-                      format={(value) => `×${value.toFixed(1)}`}
-                    />
-                  </Field>
+              {mounted.length > 0 ? (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {mounted.map((item) => effectChip(item, () => removeItem(item.id)))}
                 </div>
-              ) : null}
+              ) : (
+                <p className="mt-1 text-[11px] text-fg-faint">No effects on this section.</p>
+              )}
 
-              {item.effect === "particle-constellation" ? (
-                <div className="mt-2">
-                  <Field label="Density">
-                    <Slider
-                      value={Number(item.options.density ?? 1)}
-                      min={0.2}
-                      max={2}
-                      step={0.1}
-                      onChange={(value) =>
-                        update((effects) => void (effects.items[index]!.options.density = value))
-                      }
-                      format={(value) => `×${value.toFixed(1)}`}
-                    />
-                  </Field>
-                </div>
-              ) : null}
+              {mounted.map((item) => sectionOptionsEditor(item, section.id))}
 
-              {item.effect === "tilt-cards" ? (
-                <div className="mt-2">
-                  <Field label="Strength">
-                    <Slider
-                      value={Number(item.options.strength ?? 8)}
-                      min={2}
-                      max={16}
-                      onChange={(value) =>
-                        update((effects) => void (effects.items[index]!.options.strength = value))
-                      }
-                      format={(value) => `${value}°`}
-                    />
-                  </Field>
-                </div>
-              ) : null}
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                {SECTION_EFFECTS.filter(
+                  (effect) => !mounted.some((item) => item.effect === effect),
+                ).map((effect) => (
+                  <button
+                    key={effect}
+                    type="button"
+                    title={EFFECT_META[effect].hint}
+                    onClick={() => addItem(effect, section.id)}
+                    className="rounded-lg border border-dashed border-line px-2 py-1 text-[11px] text-fg-muted transition hover:border-brand-500 hover:text-brand-500"
+                  >
+                    + {EFFECT_META[effect].label}
+                  </button>
+                ))}
+              </div>
             </div>
           );
         })}
       </div>
 
-      {doc.effects.items.length < 6 ? (
-        <div className="border-t border-ink-700 pt-3">
-          <p className="mb-2 text-xs font-semibold tracking-wide text-neutral-500 uppercase">
-            Add effect
-          </p>
-          <div className="space-y-3">
-            {EFFECT_OPTIONS.map((effect) => (
-              <div key={effect} className="rounded-lg border border-ink-700 bg-ink-900/40 p-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div>
-                    <span className="block text-xs font-medium text-neutral-200">
-                      {EFFECT_META[effect].label}
-                    </span>
-                    <span className="block text-[10px] text-neutral-500">
-                      {EFFECT_META[effect].hint}
-                    </span>
-                  </div>
-                </div>
-                {EFFECT_META[effect].target === "section" || EFFECT_META[effect].target === "cards" || EFFECT_META[effect].target === "images" ? (
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    {sections.map((section) => (
-                      <button
-                        key={section.id}
-                        type="button"
-                        onClick={() => addItem(effect, section.id)}
-                        className="rounded-md border border-ink-700 px-2 py-1 text-[10px] text-neutral-300 transition hover:border-brand-500 hover:text-brand-400"
-                      >
-                        + {section.type}
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => addItem(effect, "")}
-                    className="mt-2 rounded-md border border-ink-700 px-2 py-1 text-[10px] text-neutral-300 transition hover:border-brand-500 hover:text-brand-400"
-                  >
-                    + {EFFECT_META[effect].target === "viewport" ? "whole page" : "intro"}
-                  </button>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
+      {sections.length === 0 ? (
+        <EmptyState title="No sections yet" hint="Add a section first, then give it effects." />
       ) : null}
 
-      <p className="rounded-lg border border-ink-700 bg-ink-900/60 p-3 text-[11px] leading-relaxed text-neutral-500">
+      <p className="rounded-lg border border-line bg-card/60 p-3 text-[11px] leading-relaxed text-fg-faint">
         Effects degrade gracefully: no WebGL, a low-end device, reduced motion or
         a CORS-locked image each fall back to a CSS treatment. Exports report
         any downgrades.

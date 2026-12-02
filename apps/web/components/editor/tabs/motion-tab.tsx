@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, type CSSProperties } from "react";
 import {
   SLOTS,
   type MotionPresetId,
@@ -9,6 +10,7 @@ import {
 } from "@pf/schema";
 import { MOTION_PRESETS, presetsForSlot, presetById } from "@pf/renderer";
 import { useEditorStore } from "@/lib/store/editor";
+import { PresetCard } from "@/components/ui/PresetCard";
 import { Field, IconBtn, Select, Slider } from "../fields";
 
 const TRIGGER_OPTIONS = [
@@ -123,6 +125,51 @@ export function MotionTab() {
   );
 }
 
+const SPLIT_PRESETS = new Set(["split-stagger", "word-stagger", "wave", "blur-stagger", "typewriter", "scramble"]);
+
+/**
+ * Live preset preview: a real element carrying the preset's data attributes.
+ * Hover replays it through the actual motion runtime — the tile demonstrates
+ * the exact CSS the visitor gets (plan §11.6).
+ */
+function MotionDemo({ presetId, category }: { presetId: string; category: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isNumber = category === "number";
+  const isSplit = SPLIT_PRESETS.has(presetId);
+  const text = isNumber ? "42" : "Aa";
+
+  function replay(): void {
+    window.__pf?.replay?.(ref.current ?? undefined);
+  }
+
+  return (
+    <span
+      ref={ref}
+      onMouseEnter={replay}
+      data-pf-motion={presetId}
+      data-pf-trigger="load"
+      data-pf-duration="700"
+      className="pf-in block cursor-pointer py-1 text-sm font-semibold text-fg"
+    >
+      {isSplit ? (
+        <span data-pf-split-root aria-hidden="true">
+          <span aria-hidden="true">
+            {text.split("").map((char, index) => (
+              <span key={index} data-pf-split-char="char" style={{ "--pf-i": index } as CSSProperties}>
+                {char}
+              </span>
+            ))}
+          </span>
+        </span>
+      ) : isNumber ? (
+        <span data-pf-count="42">{text}</span>
+      ) : (
+        text
+      )}
+    </span>
+  );
+}
+
 function SlotPicker({
   slot,
   owner,
@@ -140,25 +187,24 @@ function SlotPicker({
   });
 
   return (
-    <details className="mb-2 rounded-lg border border-ink-700 bg-ink-900/40">
-      <summary className="flex cursor-pointer items-center justify-between px-3 py-2 text-xs text-neutral-300">
+    <details className="rounded-xl border border-line bg-card/40">
+      <summary className="flex cursor-pointer items-center justify-between px-3 py-2.5 text-[13px] text-fg">
         <span className="font-mono">{slot}</span>
-        <span className={taken ? "text-brand-400" : "text-neutral-600"}>
+        <span className={taken ? "text-brand-500" : "text-fg-faint"}>
           {taken ? "animated" : `${presets.length} presets`}
         </span>
       </summary>
-      <div className="grid grid-cols-2 gap-1.5 p-2 pt-0">
+      <div className="grid grid-cols-2 gap-2 p-2.5 pt-0">
         {presets.map((preset) => (
-          <button
+          <PresetCard
             key={preset.id}
-            type="button"
+            label={preset.label}
+            selected={false}
+            badge={preset.requiresJs ? "JS" : undefined}
+            hint={preset.requiresJs ? "Needs JavaScript" : "Works without JS"}
             onClick={() => onPick(preset.id, slot)}
-            title={preset.requiresJs ? "Needs JavaScript" : "Works without JavaScript"}
-            className="rounded-md border border-ink-700 px-2 py-1.5 text-left text-[11px] text-neutral-300 transition hover:border-brand-500 hover:text-brand-400"
-          >
-            {preset.label}
-            {preset.requiresJs ? <span className="float-right text-[9px] text-neutral-600">JS</span> : null}
-          </button>
+            preview={<MotionDemo presetId={preset.id} category={preset.category} />}
+          />
         ))}
       </div>
     </details>
