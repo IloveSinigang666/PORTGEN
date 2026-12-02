@@ -1,11 +1,15 @@
 import type { Effects } from "@pf/schema";
+import { confetti } from "./confetti";
 import { cursorTrail } from "./cursor-trail";
+import { grain } from "./grain";
 import { imageDisplacement } from "./image-displacement";
 import { noiseDissolve } from "./noise-dissolve";
 import { particleConstellation } from "./particle-constellation";
 import { shaderGradient } from "./shader-gradient";
+import { spotlight } from "./spotlight";
 import { tiltCards } from "./tilt-cards";
 import type { EffectContext, EffectModule } from "./types";
+import { rain, snow } from "./weather";
 
 export const EFFECT_MODULES: readonly EffectModule[] = [
   shaderGradient,
@@ -14,6 +18,11 @@ export const EFFECT_MODULES: readonly EffectModule[] = [
   tiltCards,
   imageDisplacement,
   noiseDissolve,
+  spotlight,
+  grain,
+  confetti,
+  rain,
+  snow,
 ];
 
 export function moduleFor(effectId: string): EffectModule | undefined {

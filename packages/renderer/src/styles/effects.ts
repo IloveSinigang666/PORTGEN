@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Effect host styles (plan §10.5). Canvases are positioned overlays inside
  * section hosts (`.pf-section` is `position:relative`); pointer-events stay
  * off so the editor's click-to-select and the page's own links keep working.
@@ -36,6 +36,45 @@ export const EFFECTS_CSS = /* css */ `
   transition: opacity 220ms var(--pf-ease);
 }
 
+
+/* ---- expansion overlays (10.3b): spotlight, grain ---- */
+
+.pf-fx-spotlight {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background: radial-gradient(
+    var(--pf-spot-size, 40vw) circle at var(--pf-spot-x, 50vw) var(--pf-spot-y, 40vh),
+    color-mix(in oklab, var(--pf-color-accent) calc(var(--pf-spot-intensity, 0.16) * 100%), transparent),
+    transparent 70%
+  );
+}
+
+.pf-fx-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 55;
+  opacity: var(--pf-grain-opacity, 0.07);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: pf-fx-grain-jitter 0.7s steps(6) infinite;
+}
+
+@keyframes pf-fx-grain-jitter {
+  0% { background-position: 0 0; }
+  20% { background-position: -30px 10px; }
+  40% { background-position: 20px -25px; }
+  60% { background-position: -15px -20px; }
+  80% { background-position: 25px 15px; }
+  100% { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-fx-grain {
+    animation: none;
+  }
+}
 /* ---- fallbacks: every effect renders something in every branch ---- */
 
 .pf-fx-gradient {

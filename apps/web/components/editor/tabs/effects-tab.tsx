@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { type EffectId, type EffectItem, type Section } from "@pf/schema";
 import { useEditorStore } from "@/lib/store/editor";
@@ -38,6 +38,31 @@ const EFFECT_META: Record<EffectId, { label: string; hint: string; target: Effec
     hint: "Warp on hover — needs CORS images",
     target: "images",
   },
+  spotlight: {
+    label: "Spotlight",
+    hint: "Soft light follows the cursor",
+    target: "viewport",
+  },
+  grain: {
+    label: "Film grain",
+    hint: "Subtle animated noise overlay",
+    target: "viewport",
+  },
+  confetti: {
+    label: "Confetti burst",
+    hint: "One-shot celebration on load",
+    target: "viewport",
+  },
+  rain: {
+    label: "Rain",
+    hint: "Falling streaks with wind",
+    target: "viewport",
+  },
+  snow: {
+    label: "Snow",
+    hint: "Slow drifting flakes",
+    target: "viewport",
+  },
 };
 
 const QUALITY_OPTIONS = [
@@ -54,6 +79,24 @@ const SECTION_EFFECTS: readonly EffectId[] = [
   "image-displacement",
 ];
 
+/** Page-wide (viewport) effects, shown as individual slot rows. */
+const VIEWPORT_EFFECTS: readonly EffectId[] = [
+  "cursor-trail",
+  "spotlight",
+  "grain",
+  "confetti",
+  "rain",
+  "snow",
+];
+
+/** Cheap overlays that never count against the heavy budget. */
+const LIGHT_EFFECTS: ReadonlySet<string> = new Set([
+  "tilt-cards",
+  "cursor-trail",
+  "spotlight",
+  "grain",
+]);
+
 export function EffectsTab() {
   const doc = useEditorStore((state) => state.doc);
   const sections = doc.sections;
@@ -68,15 +111,23 @@ export function EffectsTab() {
     setEffects(draft);
   }
 
-  const heavy = doc.effects.items.filter((item) => item.effect !== "tilt-cards" && item.effect !== "cursor-trail");
+  const heavy = doc.effects.items.filter((item) => !LIGHT_EFFECTS.has(item.effect));
   const overBudget = heavy.length > doc.effects.maxConcurrent;
 
-  const cursor = doc.effects.items.find((item) => item.effect === "cursor-trail");
   const introFx = doc.effects.items.find((item) => item.effect === "noise-dissolve");
 
   function addItem(effect: EffectId, sectionId: string): void {
     const meta = EFFECT_META[effect];
-    const id = effect === "noise-dissolve" ? "intro" : effect === "cursor-trail" ? "document" : sectionId;
+    // Host id: dedicated slots keep their legacy ids; page-wide effects use
+    // their effect id so several can coexist; section effects use the section.
+    const id =
+      effect === "noise-dissolve"
+        ? "intro"
+        : effect === "cursor-trail"
+          ? "document"
+          : SECTION_EFFECTS.includes(effect)
+            ? sectionId
+            : effect;
     update((effects) => {
       // One effect slot per host: re-adding to the same target replaces the
       // previous effect instead of stacking duplicates.
@@ -218,24 +269,6 @@ export function EffectsTab() {
 
         <div className="rounded-xl border border-line bg-card/40 p-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[13px] font-medium text-fg">Cursor trail</span>
-            {cursor ? (
-              effectChip(cursor, () => removeItem(cursor.id))
-            ) : (
-              <button
-                type="button"
-                onClick={() => addItem("cursor-trail", "")}
-                className="rounded-lg border border-dashed border-line px-2.5 py-1 text-[11px] text-fg-muted transition hover:border-brand-500 hover:text-brand-500"
-              >
-                + Add
-              </button>
-            )}
-          </div>
-          <p className="mt-1 text-[11px] text-fg-faint">{EFFECT_META["cursor-trail"].hint}</p>
-        </div>
-
-        <div className="rounded-xl border border-line bg-card/40 p-3">
-          <div className="flex items-center justify-between gap-2">
             <span className="text-[13px] font-medium text-fg">Intro overlay</span>
             {introFx ? (
               effectChip(introFx, () => removeItem(introFx.id))
@@ -251,8 +284,31 @@ export function EffectsTab() {
           </div>
           <p className="mt-1 text-[11px] text-fg-faint">{EFFECT_META["noise-dissolve"].hint}</p>
         </div>
-      </div>
 
+        {VIEWPORT_EFFECTS.map((effect) => {
+          const item = doc.effects.items.find((entry) => entry.effect === effect);
+          const meta = EFFECT_META[effect];
+          return (
+            <div key={effect} className="rounded-xl border border-line bg-card/40 p-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[13px] font-medium text-fg">{meta.label}</span>
+                {item ? (
+                  effectChip(item, () => removeItem(item.id))
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => addItem(effect, "")}
+                    className="rounded-lg border border-dashed border-line px-2.5 py-1 text-[11px] text-fg-muted transition hover:border-brand-500 hover:text-brand-500"
+                  >
+                    + Add
+                  </button>
+                )}
+              </div>
+              <p className="mt-1 text-[11px] text-fg-faint">{meta.hint}</p>
+            </div>
+          );
+        })}
+      </div>
       {/* ---- per-section slots ---- */}
       <div className="space-y-2">
         <p className="text-[11px] font-semibold tracking-wide text-fg-faint uppercase">Sections</p>

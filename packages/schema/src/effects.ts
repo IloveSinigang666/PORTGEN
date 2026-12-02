@@ -7,6 +7,11 @@ export const EFFECT_IDS = [
   "cursor-trail",
   "tilt-cards",
   "image-displacement",
+  "spotlight",
+  "grain",
+  "confetti",
+  "rain",
+  "snow",
 ] as const;
 
 export type EffectId = (typeof EFFECT_IDS)[number];
@@ -27,7 +32,7 @@ const EffectsConfigSchema = z.object({
   /** Hard cap on simultaneously mounted WebGL/canvas effects. */
   maxConcurrent: z.number().min(1).max(3).default(2),
   respectReducedMotion: z.boolean().default(true),
-  items: z.array(EffectItemSchema).max(6).default([]),
+  items: z.array(EffectItemSchema).max(10).default([]),
 });
 
 export const EffectsSchema = EffectsConfigSchema;
