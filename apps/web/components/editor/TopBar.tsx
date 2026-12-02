@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useEditorStore } from "@/lib/store/editor";
 import { flushSave } from "@/lib/autosave";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { ExportDialog } from "./ExportDialog";
 
 const SAVE_LABELS: Record<string, string> = {
@@ -96,6 +97,9 @@ export function TopBar() {
         >
           Export
         </button>
+        <span className="ml-1">
+          <ThemeToggle />
+        </span>
       </div>
 
       {exportOpen ? <ExportDialog onClose={() => setExportOpen(false)} /> : null}

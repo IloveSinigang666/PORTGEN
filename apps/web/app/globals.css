@@ -3,7 +3,56 @@
 
 /* Editor/product chrome only. The portfolio renderer has its own stylesheet
    in @pf/renderer (plan rule R3) and must not consume these tokens. */
-@theme {
+
+/* ---------------------------------------------------------------------------
+   Semantic theme tokens (Playful Pro redesign, Phase A).
+   Dark is the default; `[data-theme="light"]` swaps the values at runtime.
+   Components consume them through the Tailwind mapping below — never raw
+   ink-* colors — so the editor theme toggle works everywhere for free.
+--------------------------------------------------------------------------- */
+:root,
+[data-theme="dark"] {
+  --pf-surface: #0a0a0f;
+  --pf-panel: #121218;
+  --pf-card: #1c1c26;
+  --pf-card-hover: #23232f;
+  --pf-border: #2a2a38;
+  --pf-border-strong: #3d3d4d;
+  --pf-fg: #f4f4f6;
+  --pf-fg-muted: #a1a1ad;
+  --pf-fg-faint: #6f6f7d;
+  --pf-accent: #7c5cff;
+  --pf-accent-hover: #8d72ff;
+  --pf-accent-soft: rgb(124 92 255 / 0.14);
+  --pf-accent-2: #22d3ee;
+  --pf-accent-grad: linear-gradient(135deg, #7c5cff 0%, #22d3ee 100%);
+  --pf-danger: #f87171;
+  --pf-warn: #fbbf24;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --pf-surface: #eef0f6;
+  --pf-panel: #ffffff;
+  --pf-card: #ffffff;
+  --pf-card-hover: #f5f3ff;
+  --pf-border: #e3e3ee;
+  --pf-border-strong: #c9c9da;
+  --pf-fg: #191922;
+  --pf-fg-muted: #5b5b68;
+  --pf-fg-faint: #8f8f9d;
+  --pf-accent: #6b4aff;
+  --pf-accent-hover: #5c3bf2;
+  --pf-accent-soft: rgb(107 74 255 / 0.1);
+  --pf-accent-2: #0891b2;
+  --pf-accent-grad: linear-gradient(135deg, #6b4aff 0%, #0891b2 100%);
+  --pf-danger: #dc2626;
+  --pf-warn: #d97706;
+  color-scheme: light;
+}
+
+@theme inline {
+  /* brand + ink stay for existing classes during the migration */
   --color-brand-400: #a78bfa;
   --color-brand-500: #7c5cff;
   --color-brand-600: #6d28d9;
@@ -11,6 +60,20 @@
   --color-ink-900: #121218;
   --color-ink-800: #1c1c26;
   --color-ink-700: #2a2a38;
+
+  /* semantic tokens — utilities: bg-surface, bg-panel, bg-card,
+     bg-card-hover, border-line, border-line-strong, text-fg,
+     text-fg-muted, text-fg-faint, bg-accent-soft */
+  --color-surface: var(--pf-surface);
+  --color-panel: var(--pf-panel);
+  --color-card: var(--pf-card);
+  --color-card-hover: var(--pf-card-hover);
+  --color-line: var(--pf-border);
+  --color-line-strong: var(--pf-border-strong);
+  --color-fg: var(--pf-fg);
+  --color-fg-muted: var(--pf-fg-muted);
+  --color-fg-faint: var(--pf-fg-faint);
+  --color-accent-soft: var(--pf-accent-soft);
 }
 
 html {
@@ -18,5 +81,27 @@ html {
 }
 
 body {
-  background: var(--color-ink-950);
+  background: var(--pf-surface);
+}
+
+/* Shared control styling for the new primitives (components/ui). */
+.pf-ui-range {
+  accent-color: var(--pf-accent);
+}
+
+.pf-ui-num {
+  width: 4.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--pf-border);
+  background: var(--pf-card);
+  color: var(--pf-fg);
+  padding: 0.25rem 0.5rem;
+  font-size: 13px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-ui-num:focus-visible {
+  outline: 2px solid var(--pf-accent);
+  outline-offset: 1px;
 }
