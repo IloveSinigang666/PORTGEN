@@ -2,6 +2,7 @@
 
 import { INTRO_PRESET_IDS, type Intro } from "@pf/schema";
 import { useEditorStore } from "@/lib/store/editor";
+import { PresetCard } from "@/components/ui/PresetCard";
 import { Field, Select, Slider, TextInput, Toggle } from "../fields";
 
 const PRESET_META: Record<string, { label: string; hint: string }> = {
@@ -56,33 +57,21 @@ export function IntroTab() {
 
       {intro.enabled ? (
         <>
-          <div className="grid grid-cols-3 gap-1.5">
+          <div className="grid grid-cols-2 gap-2">
             {INTRO_PRESET_IDS.map((preset) => {
-              const active = intro.preset === preset;
               const meta = PRESET_META[preset]!;
               return (
-                <button
+                <PresetCard
                   key={preset}
-                  type="button"
-                  title={meta.hint}
+                  label={meta.label}
+                  hint={meta.hint}
+                  selected={intro.preset === preset}
                   onClick={() => {
                     const next: Partial<Intro> = { preset };
                     if (preset === "gate" && !intro.gate) next.gate = { label: "Enter" };
                     patch(next, `intro:preset:${preset}`);
                   }}
-                  className={`rounded-lg border p-2 text-left transition ${
-                    active
-                      ? "border-brand-500 bg-brand-500/10"
-                      : "border-ink-700 hover:border-neutral-600"
-                  }`}
-                >
-                  <span className="block text-[11px] font-medium text-neutral-200">
-                    {meta.label}
-                  </span>
-                  <span className="mt-0.5 block text-[9px] leading-tight text-neutral-500">
-                    {meta.hint}
-                  </span>
-                </button>
+                />
               );
             })}
           </div>

@@ -15,7 +15,7 @@ export const BASE_CSS = /* css */ `
   background: var(--pf-color-bg);
   color: var(--pf-color-fg);
   font-family: var(--pf-font-body);
-  font-size: 1.0625rem;
+  font-size: calc(1.0625rem * var(--pf-body-scale, 1));
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -87,7 +87,7 @@ export const BASE_CSS = /* css */ `
    inside the section follow --pf-section-body-scale; explicit-size elements
    (chips, buttons, stats) are unaffected. */
 .pf-section {
-  font-size: calc(1.0625rem * var(--pf-section-body-scale, 1));
+  font-size: calc(1.0625rem * var(--pf-body-scale, 1) * var(--pf-section-body-scale, 1));
 }
 
 .pf-document p {

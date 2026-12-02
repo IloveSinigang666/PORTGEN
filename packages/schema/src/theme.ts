@@ -33,6 +33,7 @@ export const ThemeSchema = z.object({
   space: z.enum(["compact", "normal", "airy"]).default("normal"),
   maxWidth: z.number().min(720).max(1440).default(1120),
   headingScale: z.number().min(0.9).max(1.4).default(1),
+  bodyScale: z.number().min(0.9).max(1.3).default(1),
 });
 
 export type Theme = z.infer<typeof ThemeSchema>;
@@ -162,6 +163,7 @@ export function themeToCssVars(theme: Theme): Record<string, string> {
     "--pf-space-scale": String(SPACE_SCALE[theme.space]),
     "--pf-max-width": `${theme.maxWidth}px`,
     "--pf-heading-scale": String(theme.headingScale),
+    "--pf-body-scale": String(theme.bodyScale),
   };
 }
 
