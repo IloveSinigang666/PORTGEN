@@ -20,6 +20,23 @@ export const DEVICE_WIDTHS: Record<Device, number> = {
   desktop: 1440,
 };
 
+/**
+ * Single effect slot per host: older documents may hold duplicates (e.g.
+ * cursor-trail added twice) — keep the first and drop the rest. Applied on
+ * every document entry point (init / replace) so lists and React keys stay
+ * unique.
+ */
+function sanitizeDocument(doc: PortfolioDocument): PortfolioDocument {
+  const next = structuredClone(doc);
+  const seen = new Set<string>();
+  next.effects.items = next.effects.items.filter((item) => {
+    if (seen.has(item.id)) return false;
+    seen.add(item.id);
+    return true;
+  });
+  return next;
+}
+
 interface EditorState {
   portfolioId: string;
   title: string;
@@ -101,7 +118,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
     set({
       portfolioId,
       title,
-      doc,
+      doc: sanitizeDocument(doc),
       serverVersion,
       title_touched: false,
       selectedSectionId: null,
@@ -181,18 +198,8 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   patchIntro: (patch, coalesceKey) =>
     commit(set, get, (draft) => patch(draft.intro), coalesceKey ? `intro:${coalesceKey}` : undefined),
 
-  replaceDocument: (doc) => {
-    const next = structuredClone(doc);
-    // Single effect slot per host: older documents may hold duplicates
-    // (e.g. cursor-trail added twice) — keep the first and drop the rest.
-    const seen = new Set<string>();
-    next.effects.items = next.effects.items.filter((item) => {
-      if (seen.has(item.id)) return false;
-      seen.add(item.id);
-      return true;
-    });
-    set({ doc: next, dirty: true, saveState: "idle", selectedSectionId: null });
-  },
+  replaceDocument: (doc) =>
+    set({ doc: sanitizeDocument(doc), dirty: true, saveState: "idle", selectedSectionId: null }),
 
   undo: () => {
     const { history, doc } = get();
