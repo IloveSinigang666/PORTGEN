@@ -92,12 +92,18 @@ export default async function DashboardPage() {
       ) : null}
 
       {!error && portfolios.length === 0 ? (
-        <div className="mt-12 rounded-2xl border border-dashed border-ink-700 p-12 text-center">
-          <p className="text-lg font-medium">No portfolios yet</p>
-          <p className="mx-auto mt-2 max-w-sm text-sm text-neutral-400">
-            Create your first one from a starter template, then edit sections, theme and
-            animation. &ldquo;New portfolio&rdquo; unlocks in Phase 2.
-          </p>
+        <div className="mt-12">
+          <div className="rounded-2xl border border-dashed border-line bg-panel/60 p-12 text-center">
+            <span
+              aria-hidden="true"
+              className="mx-auto mb-4 block h-14 w-14 rounded-2xl bg-accent-soft"
+            />
+            <p className="text-lg font-medium text-fg">No portfolios yet</p>
+            <p className="mx-auto mt-2 max-w-sm text-sm text-fg-muted">
+              Create your first one from a starter template, then edit sections, theme and
+              animation — and export a finished site.
+            </p>
+          </div>
         </div>
       ) : null}
 
@@ -106,7 +112,7 @@ export default async function DashboardPage() {
           {portfolios.map((portfolio) => (
             <li
               key={portfolio.id}
-              className="rounded-xl border border-ink-700 bg-ink-900 transition hover:border-neutral-600"
+              className="rounded-xl border border-line bg-panel transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lg"
             >
               <Link
                 href={`/editor/${portfolio.id}`}
@@ -114,12 +120,20 @@ export default async function DashboardPage() {
                 aria-label={`Open ${portfolio.title} in the editor`}
               >
                 <div className="flex items-start justify-between gap-3">
-                  <h2 className="font-medium">{portfolio.title}</h2>
-                  <span className="rounded-full border border-ink-700 px-2 py-0.5 text-xs text-neutral-400">
+                  <div className="flex items-center gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-sm font-bold text-brand-500"
+                    >
+                      {(portfolio.title.trim()[0] ?? "P").toUpperCase()}
+                    </span>
+                    <h2 className="font-medium text-fg">{portfolio.title}</h2>
+                  </div>
+                  <span className="rounded-full border border-line px-2 py-0.5 text-xs text-fg-muted">
                     {portfolio.visibility}
                   </span>
                 </div>
-                <p className="mt-2 text-xs text-neutral-500">
+                <p className="mt-3 text-xs text-fg-faint">
                   Updated {formatDate(portfolio.updated_at)}
                 </p>
               </Link>

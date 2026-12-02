@@ -2,8 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { TEMPLATES } from "@pf/templates";
+import type { TemplateSummary } from "@pf/templates";
 import { createClient } from "@/lib/supabase/client";
+import { TemplateGallery } from "./template-gallery";
 
 export function NewPortfolioButton({ enabled }: { enabled: boolean }) {
   const router = useRouter();
@@ -24,13 +25,11 @@ export function NewPortfolioButton({ enabled }: { enabled: boolean }) {
     );
   }
 
-  async function create(templateId: string, templateName: string): Promise<void> {
-    setCreatingId(templateId);
+  async function create(template: TemplateSummary): Promise<void> {
+    setCreatingId(template.id);
     setError(null);
     try {
-      const template = TEMPLATES.find((entry) => entry.id === templateId)!;
       const supabase = createClient();
-
       const {
         data: { user },
       } = await supabase.auth.getUser();
@@ -43,7 +42,7 @@ export function NewPortfolioButton({ enabled }: { enabled: boolean }) {
       const { data, error: insertError } = await supabase
         .from("portfolios")
         .insert({
-          title: `${templateName} portfolio`,
+          title: `${template.name} portfolio`,
           document: template.create(),
           owner_id: user.id,
         })
@@ -64,34 +63,21 @@ export function NewPortfolioButton({ enabled }: { enabled: boolean }) {
   }
 
   return (
-    <div className="relative flex flex-col items-end gap-2">
+    <div className="flex flex-col items-end gap-2">
       <button
         type="button"
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
+        onClick={() => setOpen(true)}
         className="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600"
       >
         New portfolio
       </button>
 
-      {open ? (
-        <div className="absolute right-0 top-12 z-20 w-80 rounded-xl border border-ink-700 bg-ink-900 p-2 shadow-2xl">
-          {TEMPLATES.map((template) => (
-            <button
-              key={template.id}
-              type="button"
-              disabled={creatingId !== null}
-              onClick={() => void create(template.id, template.name)}
-              className="block w-full rounded-lg p-3 text-left transition hover:bg-ink-800 disabled:opacity-60"
-            >
-              <span className="block text-sm font-medium text-neutral-100">
-                {creatingId === template.id ? "Creating…" : template.name}
-              </span>
-              <span className="mt-0.5 block text-xs text-neutral-400">{template.description}</span>
-            </button>
-          ))}
-        </div>
-      ) : null}
+      <TemplateGallery
+        open={open}
+        onClose={() => setOpen(false)}
+        onSelect={(template) => void create(template)}
+        busyId={creatingId}
+      />
 
       {error ? (
         <span role="alert" className="text-xs text-red-400">
