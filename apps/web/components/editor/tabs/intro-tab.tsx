@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { INTRO_PRESET_IDS, type Intro } from "@pf/schema";
 import { useEditorStore } from "@/lib/store/editor";
@@ -6,7 +6,7 @@ import { PresetCard } from "@/components/ui/PresetCard";
 import { Field, Select, Slider, TextInput, Toggle } from "../fields";
 
 const PRESET_META: Record<string, { label: string; hint: string }> = {
-  "counter-curtain": { label: "Counter curtain", hint: "0→100 then panels part" },
+  "counter-curtain": { label: "Counter curtain", hint: "0â†’100 then panels part" },
   "name-mask": { label: "Name mask", hint: "clip-path reveal" },
   "split-shutter": { label: "Split shutter", hint: "panels split apart" },
   "circle-wipe": { label: "Circle wipe", hint: "circle collapses" },
@@ -49,9 +49,9 @@ export function IntroTab() {
           type="button"
           onClick={replay}
           disabled={!intro.enabled}
-          className="rounded-md border border-ink-700 px-2.5 py-1 text-xs text-neutral-300 transition hover:border-brand-500 hover:text-brand-400 disabled:opacity-40"
+          className="rounded-md border border-line px-2.5 py-1 text-xs text-fg-muted transition hover:border-brand-500 hover:text-brand-400 disabled:opacity-40"
         >
-          ▶ Replay intro
+          â–¶ Replay intro
         </button>
       </div>
 
@@ -130,12 +130,12 @@ export function IntroTab() {
             </Field>
           ) : null}
 
-          <p className="rounded-lg border border-ink-700 bg-ink-900/60 p-3 text-[11px] leading-relaxed text-neutral-500">
+          <p className="rounded-lg border border-line bg-card/60 p-3 text-[11px] leading-relaxed text-fg-faint">
             Safety net: with JavaScript off or reduced-motion enabled the intro is
             skipped entirely, a hard timeout reveals the page no matter what, and
             the real content is always rendered underneath for search engines.
           </p>
-          <p className="text-[10px] text-neutral-600">
+          <p className="text-[10px] text-fg-faint">
             Previewing as <span className="font-mono">{docName || "your name"}</span>
           </p>
         </>

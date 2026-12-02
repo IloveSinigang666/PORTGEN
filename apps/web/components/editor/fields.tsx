@@ -15,9 +15,9 @@ export function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 flex items-baseline justify-between text-xs font-medium text-neutral-400">
+      <span className="mb-1.5 flex items-baseline justify-between text-xs font-medium text-fg-muted">
         {label}
-        {hint ? <span className="text-[10px] text-neutral-600">{hint}</span> : null}
+        {hint ? <span className="text-[10px] text-fg-faint">{hint}</span> : null}
       </span>
       {children}
     </label>
@@ -25,7 +25,7 @@ export function Field({
 }
 
 const inputClass =
-  "w-full rounded-lg border border-ink-700 bg-ink-900 px-3 py-2 text-sm text-neutral-100 outline-none placeholder:text-neutral-600 focus:border-brand-500";
+  "w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-fg outline-none placeholder:text-fg-faint focus:border-brand-500";
 
 export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={`${inputClass} ${props.className ?? ""}`} />;
@@ -83,9 +83,9 @@ export function Slider({
         step={step}
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
-        className="h-1 flex-1 cursor-pointer appearance-none rounded-full bg-ink-700 accent-brand-500"
+        className="pf-ui-range h-1 flex-1 cursor-pointer appearance-none rounded-full bg-line accent-brand-500"
       />
-      <span className="w-14 text-right font-mono text-xs text-neutral-400">
+      <span className="w-14 text-right font-mono text-xs text-fg-muted">
         {format ? format(value) : value}
       </span>
     </div>
@@ -106,7 +106,7 @@ export function ColorInput({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         aria-label="Pick colour"
-        className="h-8 w-8 cursor-pointer rounded border border-ink-700 bg-ink-900"
+        className="h-8 w-8 cursor-pointer rounded border border-line bg-card"
       />
       <TextInput
         value={value}
@@ -128,7 +128,7 @@ export function Toggle({
   label: string;
 }) {
   return (
-    <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-300">
+    <label className="flex cursor-pointer items-center gap-2 text-sm text-fg">
       <input
         type="checkbox"
         checked={checked}
@@ -157,14 +157,14 @@ export function ListShell({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-neutral-400">
-          {label} <span className="text-neutral-600">({count}/{max})</span>
+        <span className="text-xs font-medium text-fg-muted">
+          {label} <span className="text-fg-faint">({count}/{max})</span>
         </span>
         <button
           type="button"
           onClick={onAdd}
           disabled={count >= max}
-          className="rounded-md border border-ink-700 px-2 py-1 text-xs text-neutral-300 transition hover:border-brand-500 disabled:opacity-40"
+          className="rounded-md border border-line px-2 py-1 text-xs text-fg transition hover:border-brand-500 disabled:opacity-40"
         >
           + Add
         </button>
@@ -188,9 +188,9 @@ export function ItemCard({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-ink-700 bg-ink-900/60 p-3">
+    <div className="rounded-lg border border-line bg-card/60 p-3">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <span className="truncate text-xs font-medium text-neutral-300">{title}</span>
+        <span className="truncate text-xs font-medium text-fg">{title}</span>
         <div className="flex shrink-0 items-center gap-1">
           {onMoveUp ? (
             <IconBtn label="Move up" onClick={onMoveUp}>
@@ -229,8 +229,8 @@ export function IconBtn({
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={`h-6 w-6 rounded border border-ink-700 text-xs leading-none transition hover:border-neutral-500 ${
-        danger ? "text-red-400 hover:border-red-500" : "text-neutral-400"
+      className={`h-6 w-6 rounded border border-line text-xs leading-none transition hover:border-line-strong ${
+        danger ? "text-red-400 hover:border-red-500" : "text-fg-muted"
       }`}
     >
       {children}

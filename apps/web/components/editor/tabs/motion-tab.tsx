@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, type CSSProperties } from "react";
 import {
@@ -42,7 +42,7 @@ export function MotionTab() {
 
   if (!section) {
     return (
-      <p className="rounded-lg border border-dashed border-ink-700 p-4 text-center text-sm text-neutral-500">
+      <p className="rounded-lg border border-dashed border-line p-4 text-center text-sm text-fg-faint">
         Select a section to attach animation to its parts.
       </p>
     );
@@ -91,15 +91,15 @@ export function MotionTab() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <span className="text-xs text-neutral-500">
+        <span className="text-xs text-fg-faint">
           {section.motions.length}/6 animations on this section
         </span>
         <button
           type="button"
           onClick={replay}
-          className="rounded-md border border-ink-700 px-2.5 py-1 text-xs text-neutral-300 transition hover:border-brand-500 hover:text-brand-400"
+          className="rounded-md border border-line px-2.5 py-1 text-xs text-fg-muted transition hover:border-brand-500 hover:text-brand-400"
         >
-          ▶ Replay section
+          â–¶ Replay section
         </button>
       </div>
 
@@ -113,8 +113,8 @@ export function MotionTab() {
         />
       ))}
 
-      <div className="border-t border-ink-700 pt-3">
-        <p className="mb-2 text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+      <div className="border-t border-line pt-3">
+        <p className="mb-2 text-xs font-semibold tracking-wide text-fg-faint uppercase">
           Add animation
         </p>
         {slots.map((slot) => (
@@ -129,8 +129,8 @@ const SPLIT_PRESETS = new Set(["split-stagger", "word-stagger", "wave", "blur-st
 
 /**
  * Live preset preview: a real element carrying the preset's data attributes.
- * Hover replays it through the actual motion runtime — the tile demonstrates
- * the exact CSS the visitor gets (plan §11.6).
+ * Hover replays it through the actual motion runtime â€” the tile demonstrates
+ * the exact CSS the visitor gets (plan Â§11.6).
  */
 function MotionDemo({ presetId, category }: { presetId: string; category: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -232,12 +232,12 @@ function MotionRow({
   return (
     <div className="rounded-lg border border-brand-500/40 bg-brand-500/5 p-3">
       <div className="mb-2.5 flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-neutral-200">
+        <span className="text-xs font-medium text-fg">
           {preset?.label ?? ref_.preset}
-          <span className="ml-2 font-mono text-[10px] text-neutral-500">{ref_.target}</span>
+          <span className="ml-2 font-mono text-[10px] text-fg-faint">{ref_.target}</span>
         </span>
         <IconBtn label="Remove animation" onClick={onRemove} danger>
-          ×
+          Ã—
         </IconBtn>
       </div>
 

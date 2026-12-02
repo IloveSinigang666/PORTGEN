@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useEditorStore } from "@/lib/store/editor";
@@ -80,25 +80,25 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-lg rounded-2xl border border-ink-700 bg-ink-900 p-6">
+      <div className="w-full max-w-lg rounded-2xl border border-line bg-panel p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-lg font-semibold">Get your code</h2>
-            <p className="mt-1 text-sm text-neutral-400">
-              Everything is inlined — download, upload anywhere, done.
+            <p className="mt-1 text-sm text-fg-muted">
+              Everything is inlined â€” download, upload anywhere, done.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-md border border-ink-700 px-2 py-1 text-sm text-neutral-400 transition hover:text-neutral-200"
+            className="rounded-md border border-line px-2 py-1 text-sm text-fg-muted transition hover:text-fg"
           >
-            ×
+            Ã—
           </button>
         </div>
 
-        <div className="mt-4 flex gap-1 rounded-lg border border-ink-700 p-1">
+        <div className="mt-4 flex gap-1 rounded-lg border border-line p-1">
           {(["html", "react"] as const).map((option) => (
             <button
               key={option}
@@ -108,7 +108,7 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
                 setResult(null);
               }}
               className={`flex-1 rounded-md px-3 py-1.5 text-xs font-medium transition ${
-                target === option ? "bg-brand-500/15 text-brand-400" : "text-neutral-400 hover:text-neutral-200"
+                target === option ? "bg-brand-500/15 text-brand-400" : "text-fg-muted hover:text-fg"
               }`}
             >
               {option === "html" ? "Single HTML file" : "Vite + React project"}
@@ -116,9 +116,9 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
           ))}
         </div>
 
-        <p className="mt-3 text-xs leading-relaxed text-neutral-500">
+        <p className="mt-3 text-xs leading-relaxed text-fg-faint">
           {target === "html"
-            ? "One self-contained index.html with the stylesheet, theme tokens and runtime inlined. Host it anywhere — Netlify drop, GitHub Pages, a USB stick."
+            ? "One self-contained index.html with the stylesheet, theme tokens and runtime inlined. Host it anywhere â€” Netlify drop, GitHub Pages, a USB stick."
             : "A full Vite + React + TypeScript project with the renderer source and your document as JSON. Edit it in code; deploy the build output."}
         </p>
 
@@ -129,7 +129,7 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
             onClick={() => void run(target)}
             className="flex-1 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600 disabled:opacity-60"
           >
-            {busy ? "Building…" : target === "html" ? "Build HTML" : "Build project"}
+            {busy ? "Buildingâ€¦" : target === "html" ? "Build HTML" : "Build project"}
           </button>
           {result ? (
             <button
@@ -150,9 +150,9 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
 
         {result ? (
           <div className="mt-4 space-y-2">
-            <p className="text-xs text-neutral-400">
+            <p className="text-xs text-fg-muted">
               {result.summary}
-              {result.fileCount ? ` · ${result.fileCount} files` : ""}
+              {result.fileCount ? ` Â· ${result.fileCount} files` : ""}
             </p>
             {result.warnings.map((warning) => (
               <p
@@ -160,10 +160,10 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
                 className={`rounded-lg border p-2.5 text-xs ${
                   warning.level === "warn"
                     ? "border-amber-500/40 bg-amber-500/10 text-amber-300"
-                    : "border-ink-700 bg-ink-900 text-neutral-400"
+                    : "border-line bg-panel text-fg-muted"
                 }`}
               >
-                {warning.level === "warn" ? "⚠ " : "ℹ "}
+                {warning.level === "warn" ? "âš  " : "â„¹ "}
                 {warning.message}
               </p>
             ))}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { migrateDocument, type PortfolioDocument } from "@pf/schema";
@@ -19,7 +19,7 @@ export interface EditorShellProps {
 let initializedFor: string | null = null;
 
 export function EditorShell({ portfolioId, title, serverVersion, initialDoc }: EditorShellProps) {
-  // Idempotent store bootstrap during first render — avoids a stub flash
+  // Idempotent store bootstrap during first render â€” avoids a stub flash
   // that a useEffect-based init would cause.
   if (initializedFor !== portfolioId) {
     useEditorStore.getState().init({ portfolioId, title, doc: initialDoc, serverVersion });
@@ -38,7 +38,7 @@ export function EditorShell({ portfolioId, title, serverVersion, initialDoc }: E
   const doc = useEditorStore((state) => state.doc);
 
   return (
-    <div className="flex h-dvh flex-col bg-surface">
+    <div className="flex h-dvh flex-col overflow-hidden bg-surface">
       <TopBar />
 
       {/* The three-pane editor targets desktop; small screens get a pointer
@@ -63,8 +63,8 @@ export function EditorShell({ portfolioId, title, serverVersion, initialDoc }: E
       </div>
 
       {mirrorAvailable ? (
-        <div className="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-xl border border-ink-700 bg-ink-900 px-4 py-2.5 shadow-2xl">
-          <span className="text-xs text-neutral-300">
+        <div className="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-xl border border-line bg-panel px-4 py-2.5 shadow-2xl">
+          <span className="text-xs text-fg-muted">
             A newer local draft from a previous session was found.
           </span>
           <button
@@ -86,7 +86,7 @@ export function EditorShell({ portfolioId, title, serverVersion, initialDoc }: E
               clearMirror(portfolioId);
               setMirrorAvailable(false);
             }}
-            className="rounded-md border border-ink-700 px-3 py-1.5 text-xs text-neutral-300 transition hover:border-neutral-500"
+            className="rounded-md border border-line px-3 py-1.5 text-xs text-fg-muted transition hover:border-line-strong"
           >
             Discard
           </button>
@@ -108,11 +108,11 @@ function ConflictModal() {
       aria-label="Portfolio changed elsewhere"
       className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4"
     >
-      <div className="w-full max-w-md rounded-2xl border border-ink-700 bg-ink-900 p-6">
+      <div className="w-full max-w-md rounded-2xl border border-line bg-panel p-6">
         <h2 className="text-lg font-semibold">Changed in another tab</h2>
-        <p className="mt-2 text-sm text-neutral-400">
+        <p className="mt-2 text-sm text-fg-muted">
           This portfolio was saved elsewhere before your latest change could be
-          written. Choose which version to keep — the losing version can still be
+          written. Choose which version to keep â€” the losing version can still be
           recovered via undo in its tab.
         </p>
         <div className="mt-5 flex flex-col gap-2">
@@ -126,7 +126,7 @@ function ConflictModal() {
           <button
             type="button"
             onClick={() => void reloadServerVersion()}
-            className="rounded-lg border border-ink-700 px-4 py-2.5 text-sm text-neutral-200 transition hover:border-neutral-500"
+            className="rounded-lg border border-line px-4 py-2.5 text-sm text-fg transition hover:border-line-strong"
           >
             Load the other version
           </button>
