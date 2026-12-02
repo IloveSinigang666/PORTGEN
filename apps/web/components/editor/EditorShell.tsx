@@ -19,7 +19,7 @@ export interface EditorShellProps {
 let initializedFor: string | null = null;
 
 export function EditorShell({ portfolioId, title, serverVersion, initialDoc }: EditorShellProps) {
-  // Idempotent store bootstrap during first render â€” avoids a stub flash
+  // Idempotent store bootstrap during first render — avoids a stub flash
   // that a useEffect-based init would cause.
   if (initializedFor !== portfolioId) {
     useEditorStore.getState().init({ portfolioId, title, doc: initialDoc, serverVersion });
@@ -112,7 +112,7 @@ function ConflictModal() {
         <h2 className="text-lg font-semibold">Changed in another tab</h2>
         <p className="mt-2 text-sm text-fg-muted">
           This portfolio was saved elsewhere before your latest change could be
-          written. Choose which version to keep â€” the losing version can still be
+          written. Choose which version to keep — the losing version can still be
           recovered via undo in its tab.
         </p>
         <div className="mt-5 flex flex-col gap-2">

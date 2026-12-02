@@ -99,7 +99,7 @@ export function MotionTab() {
           onClick={replay}
           className="rounded-md border border-line px-2.5 py-1 text-xs text-fg-muted transition hover:border-brand-500 hover:text-brand-400"
         >
-          â–¶ Replay section
+          ▶ Replay section
         </button>
       </div>
 
@@ -129,8 +129,8 @@ const SPLIT_PRESETS = new Set(["split-stagger", "word-stagger", "wave", "blur-st
 
 /**
  * Live preset preview: a real element carrying the preset's data attributes.
- * Hover replays it through the actual motion runtime â€” the tile demonstrates
- * the exact CSS the visitor gets (plan Â§11.6).
+ * Hover replays it through the actual motion runtime — the tile demonstrates
+ * the exact CSS the visitor gets (plan §11.6).
  */
 function MotionDemo({ presetId, category }: { presetId: string; category: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -237,7 +237,7 @@ function MotionRow({
           <span className="ml-2 font-mono text-[10px] text-fg-faint">{ref_.target}</span>
         </span>
         <IconBtn label="Remove animation" onClick={onRemove} danger>
-          Ã—
+          ×
         </IconBtn>
       </div>
 

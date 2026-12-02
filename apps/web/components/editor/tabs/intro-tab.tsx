@@ -6,7 +6,7 @@ import { PresetCard } from "@/components/ui/PresetCard";
 import { Field, Select, Slider, TextInput, Toggle } from "../fields";
 
 const PRESET_META: Record<string, { label: string; hint: string }> = {
-  "counter-curtain": { label: "Counter curtain", hint: "0â†’100 then panels part" },
+  "counter-curtain": { label: "Counter curtain", hint: "0→100 then panels part" },
   "name-mask": { label: "Name mask", hint: "clip-path reveal" },
   "split-shutter": { label: "Split shutter", hint: "panels split apart" },
   "circle-wipe": { label: "Circle wipe", hint: "circle collapses" },
@@ -51,7 +51,7 @@ export function IntroTab() {
           disabled={!intro.enabled}
           className="rounded-md border border-line px-2.5 py-1 text-xs text-fg-muted transition hover:border-brand-500 hover:text-brand-400 disabled:opacity-40"
         >
-          â–¶ Replay intro
+          ▶ Replay intro
         </button>
       </div>
 

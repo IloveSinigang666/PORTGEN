@@ -85,7 +85,7 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
           <div>
             <h2 className="text-lg font-semibold">Get your code</h2>
             <p className="mt-1 text-sm text-fg-muted">
-              Everything is inlined â€” download, upload anywhere, done.
+              Everything is inlined — download, upload anywhere, done.
             </p>
           </div>
           <button
@@ -94,7 +94,7 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
             aria-label="Close"
             className="rounded-md border border-line px-2 py-1 text-sm text-fg-muted transition hover:text-fg"
           >
-            Ã—
+            ×
           </button>
         </div>
 
@@ -118,7 +118,7 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
 
         <p className="mt-3 text-xs leading-relaxed text-fg-faint">
           {target === "html"
-            ? "One self-contained index.html with the stylesheet, theme tokens and runtime inlined. Host it anywhere â€” Netlify drop, GitHub Pages, a USB stick."
+            ? "One self-contained index.html with the stylesheet, theme tokens and runtime inlined. Host it anywhere — Netlify drop, GitHub Pages, a USB stick."
             : "A full Vite + React + TypeScript project with the renderer source and your document as JSON. Edit it in code; deploy the build output."}
         </p>
 
@@ -129,7 +129,7 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
             onClick={() => void run(target)}
             className="flex-1 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600 disabled:opacity-60"
           >
-            {busy ? "Buildingâ€¦" : target === "html" ? "Build HTML" : "Build project"}
+            {busy ? "Building…" : target === "html" ? "Build HTML" : "Build project"}
           </button>
           {result ? (
             <button
@@ -152,7 +152,7 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
           <div className="mt-4 space-y-2">
             <p className="text-xs text-fg-muted">
               {result.summary}
-              {result.fileCount ? ` Â· ${result.fileCount} files` : ""}
+              {result.fileCount ? ` · ${result.fileCount} files` : ""}
             </p>
             {result.warnings.map((warning) => (
               <p
@@ -163,7 +163,7 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
                     : "border-line bg-panel text-fg-muted"
                 }`}
               >
-                {warning.level === "warn" ? "âš  " : "â„¹ "}
+                {warning.level === "warn" ? "⚠  " : "ℹ "}
                 {warning.message}
               </p>
             ))}

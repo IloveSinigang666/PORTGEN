@@ -40,7 +40,7 @@ const SIZE_MIN = 75;
 const SIZE_MAX = 150;
 
 /**
- * Per-section text sizing (plan Â§7.6): multipliers over the theme's type
+ * Per-section text sizing (plan §7.6): multipliers over the theme's type
  * scale, applied by the renderer as CSS custom properties on the section.
  * 100% = template default; exact values typable in the numeric inputs.
  */
@@ -252,7 +252,7 @@ function HeroEditor({
                 onChange={(event) => patch((draft) => void (draft.content.ctas[index]!.label = event.target.value), `hero:cta${index}:label`)}
               />
             </Field>
-            <Field label="Link" hint="#section, https://â€¦ or mailto:">
+            <Field label="Link" hint="#section, https://… or mailto:">
               <TextInput
                 value={cta.href}
                 onChange={(event) => patch((draft) => void (draft.content.ctas[index]!.href = event.target.value), `hero:cta${index}:href`)}
@@ -274,16 +274,16 @@ function HeroEditor({
         <Field label="Background image URL">
           <TextInput
             value={content.backgroundImage ?? ""}
-            placeholder="https://â€¦"
+            placeholder="https://…"
             onChange={(event) => patch((draft) => { const value = event.target.value; draft.content.backgroundImage = value || undefined; }, "hero:bg-image")}
           />
         </Field>
       ) : null}
 
-      <Field label="Photo URL" hint={`falls back to "${doc.meta.name ? initialsOf(doc.meta.name) : "â€¢"}" initials`}>
+      <Field label="Photo URL" hint={`falls back to "${doc.meta.name ? initialsOf(doc.meta.name) : "•"}" initials`}>
         <TextInput
           value={content.avatar ?? ""}
-          placeholder="https://â€¦"
+          placeholder="https://…"
           onChange={(event) => patch((draft) => { const value = event.target.value; draft.content.avatar = value || undefined; }, "hero:avatar")}
         />
       </Field>
@@ -316,7 +316,7 @@ function AboutEditor({
         />
       </Field>
 
-      <Field label="Body" hint="**bold** *italic* `code` [links](https://â€¦) - lists">
+      <Field label="Body" hint="**bold** *italic* `code` [links](https://…) - lists">
         <TextArea
           rows={8}
           value={content.body}
@@ -343,7 +343,7 @@ function AboutEditor({
               onClick={() => patch((draft) => void draft.content.highlights.splice(index, 1), "about:highlights-remove")}
               className="h-8 w-8 shrink-0 rounded border border-line text-xs text-red-400 transition hover:border-red-500"
             >
-              Ã—
+              ×
             </button>
           </div>
         ))}
@@ -352,7 +352,7 @@ function AboutEditor({
       <Field label="Image URL" hint="optional">
         <TextInput
           value={content.image ?? ""}
-          placeholder="https://â€¦"
+          placeholder="https://…"
           onChange={(event) => patch((draft) => { const value = event.target.value; draft.content.image = value || undefined; }, "about:image")}
         />
       </Field>
@@ -429,10 +429,10 @@ function ProjectsEditor({
                 onChange={(event) => patch((draft) => void (draft.content.items[index]!.tags = csv.split(event.target.value)), `projects:p${index}:tags`)}
               />
             </Field>
-            <Field label="Image URL" hint="optional â€” gradient placeholder otherwise">
+            <Field label="Image URL" hint="optional — gradient placeholder otherwise">
               <TextInput
                 value={item.image ?? ""}
-                placeholder="https://â€¦"
+                placeholder="https://…"
                 onChange={(event) => patch((draft) => { const value = event.target.value; draft.content.items[index]!.image = value || undefined; }, `projects:p${index}:image`)}
               />
             </Field>
@@ -461,7 +461,7 @@ function ProjectsEditor({
                     onClick={() => patch((draft) => void draft.content.items[index]!.links.splice(linkIndex, 1), `projects:p${index}:links-remove`)}
                     className="h-8 w-8 shrink-0 rounded border border-line text-xs text-red-400 transition hover:border-red-500"
                   >
-                    Ã—
+                    ×
                   </button>
                 </div>
               ))}

@@ -55,8 +55,12 @@ export function Inspector() {
 
   return (
     <aside className="flex w-80 shrink-0 flex-col border-l border-line bg-panel">
-      <div className="flex items-center justify-between border-b border-line pr-3">
-        <div role="tablist" aria-label="Inspector panels" className="flex">
+      <div className="flex items-center border-b border-line">
+        <div
+          role="tablist"
+          aria-label="Inspector panels"
+          className="flex flex-1 justify-between overflow-x-auto"
+        >
           {TABS.map((tab) => {
             const active = activeTab === tab.id;
             return (
@@ -66,7 +70,7 @@ export function Inspector() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative flex items-center gap-1.5 px-2.5 py-3 text-xs font-medium transition ${
+                className={`relative flex shrink-0 items-center gap-1.5 px-2.5 py-3 text-xs font-medium transition ${
                   active ? "text-fg" : "text-fg-faint hover:text-fg-muted"
                 }`}
               >
@@ -82,15 +86,10 @@ export function Inspector() {
             );
           })}
         </div>
-        {selectedId ? (
-          <span
-            className="font-mono text-[10px] text-fg-faint"
-            title={selectedId}
-          >
-            {selectedId.slice(0, 8)}
-          </span>
-        ) : null}
       </div>
+      {selectedId ? (
+        <span className="sr-only">{selectedId}</span>
+      ) : null}
 
       <div className="flex-1 overflow-y-auto p-3.5">
         {activeTab === "content" ? <ContentTab /> : null}
