@@ -31,18 +31,21 @@ export const CSS_INTRO_PRESETS: ReadonlySet<string> = new Set([
 export function Intro({ intro, doc }: IntroProps) {
   if (!intro.enabled) return null;
 
-  const preset = CSS_INTRO_PRESETS.has(intro.preset) ? intro.preset : "minimal-fade";
-  const config = JSON.stringify({ ...intro, preset });
+  // FX presets (shader-reveal / particle-assemble) keep their ORIGINAL id in
+  // the runtime config — the intro runtime mounts their WebGL/canvas layer.
+  // Content markup falls back to the minimal-fade stage.
+  const renderPreset = CSS_INTRO_PRESETS.has(intro.preset) ? intro.preset : "minimal-fade";
+  const config = JSON.stringify({ ...intro, preset: intro.preset });
 
   return (
     <div
       id="pf-intro"
       data-pf-intro={config}
-      data-pf-intro-preset={preset}
+      data-pf-intro-preset={intro.preset}
       role="presentation"
       aria-hidden="true"
     >
-      <IntroContent intro={{ ...intro, preset }} doc={doc} />
+      <IntroContent intro={{ ...intro, preset: renderPreset }} doc={doc} />
     </div>
   );
 }

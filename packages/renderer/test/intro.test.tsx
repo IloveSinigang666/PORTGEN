@@ -1,9 +1,11 @@
-import { beforeAll, describe, expect, it } from "vitest";
+// @vitest-environment jsdom
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createEmptyDocument, INTRO_PRESET_IDS, type PortfolioDocument } from "@pf/schema";
 import { Document } from "../src/Document";
 import { INTRO_CSS, rendererCss } from "../src/styles";
 import { Intro, CSS_INTRO_PRESETS } from "../src/intro/Intro";
+import { initIntro } from "../src/motion/intro";
 
 declare global {
   var __minimalDoc: () => PortfolioDocument;
@@ -64,6 +66,18 @@ describe("intro rendering", () => {
     expect(out).toContain('role="presentation"');
   });
 
+  it("FX presets keep their original id and fall back to minimal-fade content", () => {
+    for (const preset of ["shader-reveal", "particle-assemble"] as const) {
+      const out = renderToStaticMarkup(<Document doc={docWithIntro(preset)} />);
+      // original preset reaches the runtime config AND the preset attribute
+      expect(out).toContain(`data-pf-intro-preset="${preset}"`);
+      expect(out).toContain(`&quot;preset&quot;:&quot;${preset}&quot;`);
+      // content stage is the minimal-fade markup; the FX canvas mounts at runtime
+      expect(out).toContain("pf-intro__name");
+      expect(out).not.toContain('class="pf-intro-fx-canvas"');
+    }
+  });
+
   it("bootstrap script arms the force-hide timeout when enabled", () => {
     const out = renderToStaticMarkup(<Document doc={docWithIntro("minimal-fade")} />);
     expect(out).toContain("setTimeout");
@@ -93,6 +107,58 @@ describe("intro css invariants", () => {
   it("every schema preset id has editor metadata", () => {
     for (const preset of INTRO_PRESET_IDS) {
       expect(typeof preset).toBe("string");
+    }
+  });
+
+  it("ships the FX canvas layering and particle name treatment", () => {
+    expect(INTRO_CSS).toContain("pf-intro-fx-canvas");
+    expect(INTRO_CSS).toContain('particle-assemble"] .pf-intro__name');
+  });
+});
+
+describe("intro runtime", () => {
+  it("FX preset degrades to the fade path and completes without WebGL", async () => {
+    vi.useFakeTimers();
+    try {
+      const host = document.createElement("div");
+      const overlay = document.createElement("div");
+      overlay.id = "pf-intro";
+      overlay.setAttribute(
+        "data-pf-intro",
+        JSON.stringify({
+          enabled: true,
+          preset: "shader-reveal",
+          minDuration: 100,
+          maxDuration: 800,
+          waitForAssets: false,
+          show: "always",
+          skippable: false,
+        }),
+      );
+      const name = document.createElement("span");
+      name.className = "pf-intro__name";
+      name.textContent = "Ada";
+      overlay.appendChild(name);
+      host.appendChild(overlay);
+      document.body.appendChild(host);
+
+      const cleanups: Array<() => void> = [];
+      initIntro(host, cleanups);
+
+      expect(overlay.classList.contains("pf-intro--revealing")).toBe(false);
+
+      // 100ms min duration fires, 750ms exit timer hasn't → revealing window
+      await vi.advanceTimersByTimeAsync(300);
+      expect(overlay.classList.contains("pf-intro--revealing")).toBe(true);
+      expect(overlay.classList.contains("pf-intro--hidden")).toBe(false);
+
+      // exit timer (reveal + 750ms) → fully hidden
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(overlay.classList.contains("pf-intro--hidden")).toBe(true);
+      expect(cleanups.length).toBe(0);
+    } finally {
+      vi.useRealTimers();
+      document.body.innerHTML = "";
     }
   });
 });

@@ -13,6 +13,8 @@
  * `display:none`, so exports behave identically.
  */
 
+import { isIntroFxPreset, mountIntroFx } from "./intro-fx";
+
 interface IntroConfig {
   preset: string;
   minDuration: number;
@@ -89,11 +91,16 @@ export function initIntro(root: ParentNode, cleanups: Array<() => void>): void {
     }
   }
 
+  // FX presets (shader-reveal / particle-assemble) mount into the overlay.
+  // Any capability failure returns null and the plain CSS fade continues.
+  const fx = isIntroFxPreset(config.preset)
+    ? mountIntroFx(overlay, config.preset, cleanups)
+    : null;
+
   let done = false;
 
-  function reveal(): void {
-    if (done) return;
-    done = true;
+  function finishReveal(): void {
+    // Drop listeners + FX last: the outro needs its canvas alive.
     cleanups.forEach((cleanup) => cleanup());
     cleanups.length = 0;
 
@@ -105,6 +112,18 @@ export function initIntro(root: ParentNode, cleanups: Array<() => void>): void {
       document.querySelector("main")?.removeAttribute("inert");
       window.dispatchEvent(new CustomEvent("pf:intro-done"));
     }, exitMs);
+  }
+
+  function reveal(): void {
+    if (done) return;
+    done = true;
+    if (fx) {
+      // FX presets play their exit first; a wedged frame can never hold the
+      // page (§9.3) — the outro races a hard cap.
+      void Promise.race([fx.outro(), wait(900)]).then(finishReveal, finishReveal);
+    } else {
+      finishReveal();
+    }
   }
 
   // --- skip affordances ---

@@ -39,6 +39,22 @@ html:not(.pf-js) #pf-intro {
   background: var(--pf-color-bg);
 }
 
+/* FX presets (shader-reveal / particle-assemble): the WebGL/canvas layer
+   sits under the content (§9.2). Mounted at runtime, removed after reveal. */
+#pf-intro .pf-intro-fx-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+/* particle-assemble: the particles DRAW the initial — the DOM name steps
+   aside so the letter doesn't render twice. */
+#pf-intro[data-pf-intro-preset="particle-assemble"] .pf-intro__name {
+  visibility: hidden;
+}
+
 #pf-intro .pf-intro__content {
   position: relative;
   z-index: 1;

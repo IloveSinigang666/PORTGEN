@@ -4,9 +4,6 @@ import { INTRO_PRESET_IDS, type Intro } from "@pf/schema";
 import { useEditorStore } from "@/lib/store/editor";
 import { Field, Select, Slider, TextInput, Toggle } from "../fields";
 
-/** Phase-5 presets render a minimal fade until their effects land. */
-const PHASE_5_PRESETS: ReadonlySet<string> = new Set(["shader-reveal", "particle-assemble"]);
-
 const PRESET_META: Record<string, { label: string; hint: string }> = {
   "counter-curtain": { label: "Counter curtain", hint: "0→100 then panels part" },
   "name-mask": { label: "Name mask", hint: "clip-path reveal" },
@@ -15,8 +12,8 @@ const PRESET_META: Record<string, { label: string; hint: string }> = {
   "typewriter-decode": { label: "Decode", hint: "scramble resolves" },
   "minimal-fade": { label: "Minimal fade", hint: "quiet 300ms" },
   gate: { label: "Enter gate", hint: "click-to-enter (+audio)" },
-  "shader-reveal": { label: "Shader reveal", hint: "Phase 5 — falls back to fade" },
-  "particle-assemble": { label: "Particles", hint: "Phase 5 — falls back to fade" },
+  "shader-reveal": { label: "Shader reveal", hint: "WebGL gradient dissolves away" },
+  "particle-assemble": { label: "Particles", hint: "particles form your initial" },
 };
 
 const SHOW_OPTIONS = [
@@ -85,11 +82,6 @@ export function IntroTab() {
                   <span className="mt-0.5 block text-[9px] leading-tight text-neutral-500">
                     {meta.hint}
                   </span>
-                  {PHASE_5_PRESETS.has(preset) ? (
-                    <span className="mt-1 inline-block rounded-full bg-amber-500/15 px-1.5 text-[8px] text-amber-400">
-                      Phase 5
-                    </span>
-                  ) : null}
                 </button>
               );
             })}

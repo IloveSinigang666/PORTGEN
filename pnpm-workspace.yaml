@@ -4,6 +4,5 @@ packages:
 
 # pnpm >= 10 blocks lifecycle scripts by default. These are the only packages
 # in this workspace that legitimately need one.
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
+allowBuilds:
+  esbuild: true
