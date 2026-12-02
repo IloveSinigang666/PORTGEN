@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Section internals. Every layout variant referenced by SECTION_LAYOUTS in
  * @pf/schema must exist here — a layout id without CSS silently renders
  * unstyled (guard: test/layout-coverage.test.ts).
@@ -625,5 +625,78 @@ export const COMPONENTS_CSS = /* css */ `
   .pf-contact--split .pf-contact__inner {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---- poster (Section 7.9): free-form canvas sections ---- */
+
+.pf-poster--canvas {
+  padding-block: calc(var(--pf-space-scale) * 2.5rem);
+}
+
+.pf-poster__canvas {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--pf-radius-lg);
+  border: 1px solid var(--pf-color-border);
+}
+
+.pf-poster__canvas[data-pf-aspect="21/9"] { aspect-ratio: 21 / 9; }
+.pf-poster__canvas[data-pf-aspect="4/3"] { aspect-ratio: 4 / 3; }
+.pf-poster__canvas[data-pf-aspect="1/1"] { aspect-ratio: 1 / 1; }
+.pf-poster__canvas[data-pf-aspect="full"] { aspect-ratio: auto; height: min(80vh, 56vw); }
+
+.pf-poster--bg-surface { background: var(--pf-color-surface); }
+.pf-poster--bg-accent { background: var(--pf-color-accent); }
+.pf-poster--bg-gradient {
+  background: linear-gradient(135deg,
+    color-mix(in oklab, var(--pf-color-accent) 85%, var(--pf-color-surface)),
+    var(--pf-color-accent-2));
+}
+
+.pf-poster__el {
+  position: absolute;
+  overflow: hidden;
+  white-space: pre-wrap;
+}
+
+.pf-poster__el--text { line-height: 1.15; }
+
+.pf-poster__el--image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pf-poster__el--button {
+  display: grid;
+  place-items: center;
+  background: var(--pf-color-accent);
+  color: var(--pf-color-bg);
+}
+
+.pf-poster__el--button a {
+  color: inherit;
+  text-decoration: none;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.pf-poster-el__handle {
+  display: none;
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #22d3ee;
+  border: 2px solid var(--pf-color-bg);
+  cursor: nwse-resize;
+  z-index: 30;
 }
 `;

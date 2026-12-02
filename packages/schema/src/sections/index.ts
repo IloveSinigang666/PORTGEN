@@ -5,6 +5,7 @@ import { ProjectsSectionSchema, PROJECTS_LAYOUTS } from "./projects";
 import { SkillsSectionSchema, SKILLS_LAYOUTS } from "./skills";
 import { ExperienceSectionSchema, EXPERIENCE_LAYOUTS } from "./experience";
 import { ContactSectionSchema, CONTACT_LAYOUTS } from "./contact";
+import { PosterSectionSchema, POSTER_LAYOUTS } from "./poster";
 
 export const SectionSchema = z.discriminatedUnion("type", [
   HeroSectionSchema,
@@ -13,6 +14,7 @@ export const SectionSchema = z.discriminatedUnion("type", [
   SkillsSectionSchema,
   ExperienceSectionSchema,
   ContactSectionSchema,
+  PosterSectionSchema,
 ]);
 
 export type Section = z.infer<typeof SectionSchema>;
@@ -24,9 +26,11 @@ export const SECTION_LAYOUTS = {
   skills: SKILLS_LAYOUTS,
   experience: EXPERIENCE_LAYOUTS,
   contact: CONTACT_LAYOUTS,
+  poster: POSTER_LAYOUTS,
 } as const;
 
 export * from "./common";
+export * from "./poster";
 export * from "./hero";
 export * from "./about";
 export * from "./projects";

@@ -9,6 +9,7 @@ export const SECTION_TYPES = [
   "skills",
   "experience",
   "contact",
+  "poster",
 ] as const;
 
 export type SectionType = (typeof SECTION_TYPES)[number];

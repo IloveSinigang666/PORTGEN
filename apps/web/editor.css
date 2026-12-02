@@ -34,6 +34,20 @@
   outline-color: color-mix(in oklab, #22d3ee 45%, transparent);
 }
 
+/* Poster elements (plan §7.9): grabbable + resize handle on selection. */
+.pf-editor-canvas.edit .pf-poster__el {
+  cursor: move;
+}
+
+.pf-editor-canvas.edit .pf-poster__el.pf-editor-el-selected {
+  outline: 2px solid #22d3ee !important;
+  outline-offset: 0;
+}
+
+.pf-editor-canvas.edit .pf-poster__el.pf-editor-el-selected .pf-poster-el__handle {
+  display: block;
+}
+
 .pf-editor-canvas.interact [data-pf-section-id] {
   cursor: auto;
 }

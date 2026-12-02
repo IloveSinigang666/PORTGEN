@@ -43,6 +43,8 @@ export const SLOT_KINDS: Record<SlotOwner, Record<string, MotionSlotKind>> = {
   skills: { heading: "text", group: "block", chip: "block", bar: "number" },
   experience: { heading: "text", item: "block", company: "text", bullet: "block" },
   contact: { heading: "text", blurb: "block", email: "block", social: "block" },
+  // Poster elements position freely (§7.9) — no flow motion slots yet.
+  poster: {},
   document: { intro: "block", nav: "block", footer: "block" },
 };
 

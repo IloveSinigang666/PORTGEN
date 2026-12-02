@@ -104,6 +104,21 @@ export function createSection(type: SectionType): Section {
           ],
         },
       });
+
+    case "poster":
+      return SectionSchema.parse({
+        ...base,
+        layout: "canvas",
+        content: {
+          aspect: "16/9",
+          background: "gradient",
+          elements: [
+            { id: newId(), kind: "text", x: 8, y: 22, w: 60, h: 30, fontSize: 5, bold: true, text: "Your headline here." },
+            { id: newId(), kind: "text", x: 8, y: 58, w: 46, h: 14, fontSize: 2, text: "A poster section — drag anything anywhere." },
+            { id: newId(), kind: "button", x: 8, y: 76, w: 22, h: 12, text: "See more", href: "#projects" },
+          ],
+        },
+      });
   }
 }
 

@@ -11,6 +11,8 @@ export const SLOTS = {
   skills: ["heading", "group", "chip", "bar"] as const,
   experience: ["heading", "item", "company", "bullet"] as const,
   contact: ["heading", "blurb", "email", "social"] as const,
+  // Poster elements position themselves freely (§7.9) — no flow slots.
+  poster: [] as const,
   document: ["intro", "nav", "footer"] as const,
 } as const;
 

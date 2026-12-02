@@ -7,12 +7,15 @@ import {
   type ExperienceSection,
   type HeroSection,
   type PortfolioDocument,
+  type PosterElement,
+  type PosterSection,
   type ProjectsSection,
   type Section,
   type SkillsSection,
 } from "@pf/schema";
 import { useEditorStore } from "@/lib/store/editor";
 import { Slider } from "@/components/ui/Slider";
+import { SwatchField } from "@/components/ui/SwatchField";
 import {
   Field,
   ItemCard,
@@ -347,6 +350,12 @@ export function ContentTab() {
       return (
         <ContentStack nudgeBar={nudgeBar}>
           <ContactEditor section={section} patch={makePatch(patchSection, section)} />
+        </ContentStack>
+      );
+    case "poster":
+      return (
+        <ContentStack nudgeBar={nudgeBar}>
+          <PosterEditor section={section} patch={makePatch(patchSection, section)} />
         </ContentStack>
       );
     default: {
@@ -809,6 +818,212 @@ function ExperienceEditor({
                 onChange={(event) => patch((draft) => void (draft.content.items[index]!.bullets = lines.split(event.target.value)), `experience:p${index}:bullets`)}
               />
             </Field>
+          </ItemCard>
+        ))}
+      </ListShell>
+    </div>
+  );
+}
+
+/* ---------------------------------- poster -------------------------------- */
+
+const POSTER_ASPECT_OPTIONS = [
+  { value: "16/9", label: "16:9" },
+  { value: "21/9", label: "21:9" },
+  { value: "4/3", label: "4:3" },
+  { value: "1/1", label: "1:1" },
+  { value: "full", label: "Full height" },
+] as const;
+
+const POSTER_BG_OPTIONS = [
+  { value: "surface", label: "Surface" },
+  { value: "accent", label: "Accent" },
+  { value: "gradient", label: "Gradient" },
+] as const;
+
+const POSTER_KIND_LABELS: Record<PosterElement["kind"], string> = {
+  text: "Text",
+  image: "Image",
+  button: "Button",
+  shape: "Shape",
+};
+
+function PosterEditor({
+  section,
+  patch,
+}: {
+  section: PosterSection;
+  patch: (mutate: (draft: PosterSection) => void, key: string) => void;
+}) {
+  const selectedElement = useEditorStore((state) => state.selectedElement);
+  const { content } = section;
+
+  function updateElement(elId: string, mutate: (el: PosterElement) => void, key: string): void {
+    patch((draft) => {
+      const el = draft.content.elements.find((entry) => entry.id === elId);
+      if (el) mutate(el);
+    }, key);
+  }
+
+  function addElement(kind: PosterElement["kind"]): void {
+    patch((draft) => {
+      const base = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, kind };
+      const defaults: Record<PosterElement["kind"], Partial<PosterElement>> = {
+        text: { text: "New text", w: 50, h: 14, fontSize: 3, y: 10 },
+        image: { src: "https://picsum.photos/seed/poster/900/600", w: 42, h: 46, y: 30 },
+        button: { text: "Click me", href: "#projects", w: 22, h: 12, y: 70 },
+        shape: { background: "#7c5cff", radius: 12, w: 26, h: 26, y: 45 },
+      };
+      draft.content.elements.push({ ...base, ...defaults[kind] } as PosterElement);
+    }, `poster:add:${kind}`);
+  }
+
+  function removeElement(elId: string): void {
+    patch((draft) => {
+      draft.content.elements = draft.content.elements.filter((entry) => entry.id !== elId);
+    }, "poster:remove");
+    if (selectedElement === elId) useEditorStore.getState().selectElement(null);
+  }
+
+  function reorder(elId: string, direction: -1 | 1): void {
+    patch((draft) => {
+      const el = draft.content.elements.find((entry) => entry.id === elId);
+      if (el) el.z = Math.max(0, Math.min(30, el.z + direction));
+    }, `poster:z:${elId}`);
+  }
+
+  const selected = content.elements.find((entry) => entry.id === selectedElement) ?? null;
+
+  return (
+    <div className="space-y-3.5">
+      <div className="grid grid-cols-2 gap-2">
+        <Field label="Aspect">
+          <Select
+            value={content.aspect}
+            options={POSTER_ASPECT_OPTIONS}
+            onChange={(value) => patch((draft) => void (draft.content.aspect = value), "poster:aspect")}
+          />
+        </Field>
+        <Field label="Backdrop">
+          <Select
+            value={content.background}
+            options={POSTER_BG_OPTIONS}
+            onChange={(value) => patch((draft) => void (draft.content.background = value), "poster:bg")}
+          />
+        </Field>
+      </div>
+
+      <p className="rounded-lg border border-line bg-card/60 p-2.5 text-[11px] leading-snug text-fg-faint">
+        Drag elements on the canvas to move them; use the handle to resize.
+        {selected ? " The selected element edits below." : ""}
+      </p>
+
+      <ListShell
+        label="Elements"
+        count={content.elements.length}
+        max={24}
+        onAdd={() => addElement("text")}
+      >
+        {content.elements.map((el) => (
+          <ItemCard
+            key={el.id}
+            title={`${POSTER_KIND_LABELS[el.kind]}${selected?.id === el.id ? " (selected)" : ""}`}
+            onRemove={() => removeElement(el.id)}
+          >
+            <div className="mb-2 flex gap-1.5">
+              {(["text", "image", "button", "shape"] as const).map((kind) => (
+                <button
+                  key={kind}
+                  type="button"
+                  onClick={() => addElement(kind)}
+                  className="rounded-md border border-line px-2 py-0.5 text-[10px] text-fg-muted transition hover:border-brand-500 hover:text-brand-500"
+                >
+                  + {POSTER_KIND_LABELS[kind]}
+                </button>
+              ))}
+            </div>
+
+            {el.kind === "text" || el.kind === "button" ? (
+              <Field label={el.kind === "button" ? "Label" : "Text"}>
+                <TextArea
+                  rows={2}
+                  value={el.text ?? ""}
+                  onChange={(event) => updateElement(el.id, (draft) => void (draft.text = event.target.value), `poster:${el.id}:text`)}
+                />
+              </Field>
+            ) : null}
+
+            {el.kind === "button" ? (
+              <Field label="Link" hint="#section, https://… or mailto:">
+                <TextInput
+                  value={el.href ?? ""}
+                  onChange={(event) => updateElement(el.id, (draft) => void (draft.href = event.target.value || undefined), `poster:${el.id}:href`)}
+                />
+              </Field>
+            ) : null}
+
+            {el.kind === "image" ? (
+              <Field label="Image URL">
+                <TextInput
+                  value={el.src ?? ""}
+                  placeholder="https://…"
+                  onChange={(event) => updateElement(el.id, (draft) => void (draft.src = event.target.value || undefined), `poster:${el.id}:src`)}
+                />
+              </Field>
+            ) : null}
+
+            {el.kind === "text" || el.kind === "button" ? (
+              <Field label="Font size" hint="scales with the poster">
+                <Slider
+                  ariaLabel="Font size"
+                  value={el.fontSize}
+                  min={0.5}
+                  max={12}
+                  step={0.1}
+                  onChange={(value) => updateElement(el.id, (draft) => void (draft.fontSize = value), `poster:${el.id}:fontSize`)}
+                  format={(value) => `${value.toFixed(1)}`}
+                />
+              </Field>
+            ) : null}
+
+            {el.kind === "shape" || el.kind === "button" ? (
+              <SwatchField
+                label="Fill"
+                value={el.background ?? "#7c5cff"}
+                onChange={(value) => updateElement(el.id, (draft) => void (draft.background = value), `poster:${el.id}:bg`)}
+              />
+            ) : null}
+
+            {el.kind === "text" ? (
+              <SwatchField
+                label="Text colour"
+                value={el.color ?? "#ffffff"}
+                onChange={(value) => updateElement(el.id, (draft) => void (draft.color = value), `poster:${el.id}:color`)}
+              />
+            ) : null}
+
+            <div className="flex items-center gap-1.5 text-[11px] text-fg-faint">
+              <span>Layer</span>
+              <button
+                type="button"
+                aria-label="Bring forward"
+                onClick={() => reorder(el.id, 1)}
+                className="rounded border border-line px-1.5 py-0.5 transition hover:border-line-strong"
+              >
+                ↑
+              </button>
+              <button
+                type="button"
+                aria-label="Send backward"
+                onClick={() => reorder(el.id, -1)}
+                className="rounded border border-line px-1.5 py-0.5 transition hover:border-line-strong"
+              >
+                ↓
+              </button>
+              <span className="ml-auto tabular-nums">
+                {Math.round(el.x)},{Math.round(el.y)} · {Math.round(el.w)}×{Math.round(el.h)}
+              </span>
+            </div>
           </ItemCard>
         ))}
       </ListShell>

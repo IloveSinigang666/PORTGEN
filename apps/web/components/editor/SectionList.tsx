@@ -27,6 +27,7 @@ const TYPE_LABELS: Record<SectionType, string> = {
   skills: "Skills",
   experience: "Experience",
   contact: "Contact",
+  poster: "Poster",
 };
 
 /** Per-type accent + tiny geometric icon (dependency-free). */
@@ -54,6 +55,10 @@ const TYPE_STYLE: Record<SectionType, { color: string; icon: ReactElement }> = {
   contact: {
     color: "#60a5fa",
     icon: <path d="M4 6h16v12H4V6Zm0 1l8 6 8-6" strokeLinecap="round" strokeLinejoin="round" />,
+  },
+  poster: {
+    color: "#f97316",
+    icon: <path d="M4 4h16v16H4V4Zm5 5h6M9 13h6M9 16h4" strokeLinecap="round" strokeLinejoin="round" />,
   },
 };
 
