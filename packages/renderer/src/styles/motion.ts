@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Motion layer — full preset catalogue (plan §8.3).
  *
  * Model:
@@ -25,6 +25,9 @@ html:not(.pf-js) [data-pf-motion] [data-pf-split-word] {
   clip-path: none !important;
   visibility: visible !important;
 }
+html:not(.pf-js) [data-pf-motion~="outline-fill"] {
+  -webkit-text-fill-color: currentColor !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
   [data-pf-motion],
@@ -39,6 +42,16 @@ html:not(.pf-js) [data-pf-motion] [data-pf-split-word] {
 
   [data-pf-motion~="typewriter"] {
     width: auto !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pf-motion~="outline-fill"] {
+    -webkit-text-fill-color: currentColor !important;
+  }
+  [data-pf-motion~="rainbow-cycle"] {
+    color: currentColor !important;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
   }
 }
 
@@ -563,5 +576,178 @@ html:not(.pf-js) [data-pf-motion] [data-pf-split-word] {
   [data-pf-motion~="marquee"] .pf-marquee__track {
     animation: none;
   }
+}
+
+/* ===================== expansion presets (8.3b) ===================== */
+
+/* entrances â€” hidden states; the universal .pf-in block is the end state */
+
+[data-pf-motion~="rotate-in"] {
+  opacity: 0;
+  transform: rotate(6deg) scale(0.96) translateY(10px);
+  transition:
+    opacity var(--pf-duration, 700ms) var(--pf-ease),
+    transform var(--pf-duration, 700ms) var(--pf-ease);
+}
+
+[data-pf-motion~="flip-in"] {
+  opacity: 0;
+  transform: perspective(600px) rotateX(55deg) translateY(12px);
+  transform-origin: center bottom;
+  transition:
+    opacity var(--pf-duration, 700ms) var(--pf-ease),
+    transform var(--pf-duration, 700ms) var(--pf-ease);
+}
+
+[data-pf-motion~="elastic-pop"] {
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--pf-duration, 700ms) var(--pf-ease),
+    transform var(--pf-duration, 700ms) cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-pf-motion~="diagonal-slide"] {
+  opacity: 0;
+  transform: translate(-1.4em, -1.4em);
+  transition:
+    opacity var(--pf-duration, 700ms) var(--pf-ease),
+    transform var(--pf-duration, 700ms) var(--pf-ease);
+}
+
+[data-pf-motion~="mask-wipe"] {
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path var(--pf-duration, 800ms) var(--pf-ease);
+}
+
+/* text expansion presets */
+
+[data-pf-motion~="outline-fill"] {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px var(--pf-color-fg);
+  transition: -webkit-text-fill-color var(--pf-duration, 700ms) var(--pf-ease);
+}
+
+[data-pf-motion~="outline-fill"].pf-in {
+  -webkit-text-fill-color: currentColor;
+}
+
+[data-pf-motion~="rainbow-cycle"] {
+  background: linear-gradient(90deg, #ff5f6d, #ffc371, #47e5bc, #38bdf8, #a78bfa, #ff5f6d);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-pf-motion~="rainbow-cycle"].pf-in {
+  animation: pf-rainbow 6s linear infinite;
+}
+
+@keyframes pf-rainbow {
+  to { background-position: 300% 0; }
+}
+
+[data-pf-motion~="neon-flicker"] {
+  color: var(--pf-color-accent);
+}
+
+[data-pf-motion~="neon-flicker"].pf-in {
+  animation: pf-neon 2.4s ease-in-out infinite;
+}
+
+@keyframes pf-neon {
+  0%, 100% { text-shadow: 0 0 0.08em currentColor, 0 0 0.35em currentColor; }
+  45% { text-shadow: none; opacity: 0.85; }
+  50% { text-shadow: 0 0 0.08em currentColor, 0 0 0.35em currentColor; }
+  55% { text-shadow: none; opacity: 0.7; }
+  60% { text-shadow: 0 0 0.08em currentColor, 0 0 0.35em currentColor; }
+}
+
+[data-pf-motion~="shadow-stretch"] {
+  opacity: 0;
+  letter-spacing: 0.04em;
+  text-shadow: 0.45em 0.45em 0 color-mix(in oklab, var(--pf-color-accent) 70%, transparent);
+  transition:
+    opacity var(--pf-duration, 700ms) var(--pf-ease),
+    text-shadow var(--pf-duration, 700ms) var(--pf-ease),
+    letter-spacing var(--pf-duration, 700ms) var(--pf-ease);
+}
+
+[data-pf-motion~="shadow-stretch"].pf-in {
+  opacity: 1;
+  letter-spacing: normal;
+  text-shadow: 0.12em 0.12em 0 color-mix(in oklab, var(--pf-color-accent) 70%, transparent);
+}
+
+/* word cascade: words drop from above, per-word stagger */
+[data-pf-motion~="word-cascade"] [data-pf-split-word] {
+  transform: translateY(-0.7em);
+  opacity: 0;
+}
+
+[data-pf-motion~="word-cascade"].pf-in [data-pf-split-word] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--pf-duration, 700ms) var(--pf-ease),
+    transform var(--pf-duration, 700ms) var(--pf-ease);
+  transition-delay: calc(var(--pf-i, 0) * var(--pf-stagger, 60ms) + var(--pf-delay, 0ms));
+}
+
+/* letter drop: chars fall in with a spring */
+[data-pf-motion~="letter-drop"] [data-pf-split-char] {
+  transform: translateY(-0.9em) scale(0.9);
+  opacity: 0;
+}
+
+[data-pf-motion~="letter-drop"].pf-in [data-pf-split-char] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--pf-duration, 700ms) var(--pf-ease),
+    transform var(--pf-duration, 700ms) cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--pf-i, 0) * var(--pf-stagger, 40ms) + var(--pf-delay, 0ms));
+}
+
+/* emphasis expansion presets */
+
+[data-pf-motion~="wiggle"].pf-in {
+  transform-origin: center;
+  animation: pf-wiggle 1.6s ease-in-out infinite;
+}
+
+@keyframes pf-wiggle {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+[data-pf-motion~="pulse-ring"] {
+  position: relative;
+}
+
+[data-pf-motion~="pulse-ring"].pf-in::after {
+  content: "";
+  position: absolute;
+  inset: -0.4em;
+  border: 2px solid var(--pf-color-accent);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: pf-pulse-ring 1.8s ease-out infinite;
+}
+
+@keyframes pf-pulse-ring {
+  0% { opacity: 0.8; transform: scale(0.92); }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+
+[data-pf-motion~="glow-border"].pf-in {
+  border-radius: var(--pf-radius, 12px);
+  animation: pf-glow-border 2.2s ease-in-out infinite;
+}
+
+@keyframes pf-glow-border {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 1.2em 0 color-mix(in oklab, var(--pf-color-accent) 60%, transparent); }
 }
 `;

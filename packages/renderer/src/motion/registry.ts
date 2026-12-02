@@ -65,6 +65,11 @@ export const MOTION_PRESETS: readonly MotionPresetMeta[] = [
   { id: "scale-in", label: "Scale in", category: "entrance", kinds: [...ANY], requiresJs: false },
   { id: "clip-wipe", label: "Wipe reveal", category: "entrance", kinds: [...ANY], requiresJs: false },
   { id: "line-mask", label: "Line mask", category: "entrance", kinds: [...ANY], requiresJs: false },
+  { id: "rotate-in", label: "Rotate in", category: "entrance", kinds: [...ANY], requiresJs: false },
+  { id: "flip-in", label: "Flip in", category: "entrance", kinds: [...ANY], requiresJs: false },
+  { id: "elastic-pop", label: "Elastic pop", category: "entrance", kinds: [...ANY], requiresJs: false },
+  { id: "diagonal-slide", label: "Diagonal slide", category: "entrance", kinds: [...ANY], requiresJs: false },
+  { id: "mask-wipe", label: "Mask wipe", category: "entrance", kinds: [...ANY], requiresJs: false },
 
   // text
   { id: "typewriter", label: "Typewriter", category: "text", kinds: [...TEXT], requiresJs: true },
@@ -80,6 +85,17 @@ export const MOTION_PRESETS: readonly MotionPresetMeta[] = [
   { id: "hue-cycle", label: "Hue cycle", category: "emphasis", kinds: [...TEXT, ...BLOCK], requiresJs: false },
   { id: "marquee", label: "Marquee", category: "emphasis", kinds: [...TEXT], requiresJs: false },
   { id: "glitch-rgb", label: "Glitch", category: "emphasis", kinds: [...TEXT], requiresJs: false },
+  { id: "outline-fill", label: "Outline fill", category: "text", kinds: [...TEXT], requiresJs: false },
+  { id: "rainbow-cycle", label: "Rainbow cycle", category: "text", kinds: [...TEXT], requiresJs: false },
+  { id: "neon-flicker", label: "Neon flicker", category: "text", kinds: [...TEXT], requiresJs: false },
+  { id: "shadow-stretch", label: "Shadow stretch", category: "text", kinds: [...TEXT], requiresJs: false },
+  { id: "word-cascade", label: "Word cascade", category: "text", kinds: [...TEXT], requiresJs: false },
+  { id: "letter-drop", label: "Letter drop", category: "text", kinds: [...TEXT], requiresJs: false },
+
+  // emphasis
+  { id: "wiggle", label: "Wiggle", category: "emphasis", kinds: [...TEXT, ...BLOCK], requiresJs: false },
+  { id: "pulse-ring", label: "Pulse ring", category: "emphasis", kinds: [...BLOCK], requiresJs: false },
+  { id: "glow-border", label: "Glow border", category: "emphasis", kinds: [...BLOCK], requiresJs: false },
 
   // numbers
   { id: "count-up", label: "Count up", category: "number", kinds: [...NUMBER], requiresJs: true },

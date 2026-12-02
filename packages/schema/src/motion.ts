@@ -16,6 +16,11 @@ export const MOTION_PRESET_IDS = [
   "scale-in",
   "clip-wipe",
   "line-mask",
+  "rotate-in",
+  "flip-in",
+  "elastic-pop",
+  "diagonal-slide",
+  "mask-wipe",
 
   // text
   "typewriter",
@@ -31,6 +36,17 @@ export const MOTION_PRESET_IDS = [
   "hue-cycle",
   "marquee",
   "glitch-rgb",
+  "outline-fill",
+  "rainbow-cycle",
+  "neon-flicker",
+  "shadow-stretch",
+  "word-cascade",
+  "letter-drop",
+
+  // emphasis
+  "wiggle",
+  "pulse-ring",
+  "glow-border",
 
   // numbers
   "count-up",

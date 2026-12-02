@@ -19,6 +19,7 @@ const CHAR_SPLIT: ReadonlySet<string> = new Set([
   "blur-stagger",
   "typewriter",
   "scramble",
+  "letter-drop",
 ]);
 
 export interface AnimatedTextProps {
@@ -74,7 +75,7 @@ export function AnimatedText({ text, section, slot, doc, className }: AnimatedTe
     );
   }
 
-  if (ref.preset === "word-stagger") {
+  if (ref.preset === "word-stagger" || ref.preset === "word-cascade") {
     return (
       <span className={className} aria-label={text} data-pf-split-root {...props}>
         <span aria-hidden="true">{renderWordSpans(text)}</span>
