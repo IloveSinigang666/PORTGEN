@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Document, initMotion } from "@pf/renderer";
+import { Document, initEffects, initMotion } from "@pf/renderer";
 import { DEVICE_WIDTHS, useEditorStore } from "@/lib/store/editor";
 
 /**
@@ -20,16 +20,35 @@ export function Canvas() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // Replay entrance motion only when the document's *structure* changes, not
-  // on every keystroke (plan §11.6).
+  // on every keystroke (plan §11.6). introReplayKey remounts the preview DOM
+  // (fresh nodes carry no pfInit markers), so the runtime MUST re-bind after
+  // a replay — otherwise the intro never starts and animations stay dead.
   const structure = JSON.stringify(
     doc.sections.map((section) => [section.id, section.type, section.layout, section.motions]),
   );
   useEffect(() => {
     const container = scrollRef.current;
     if (!container) return;
-    const cleanup = initMotion(container);
-    return cleanup;
-  }, [structure]);
+    // Elements that never activated (still below the fold) lost their
+    // observers when the previous run cleaned up — clear their marker so
+    // initMotion re-binds them. Activated elements keep their final state.
+    container
+      .querySelectorAll<HTMLElement>("[data-pf-motion][data-pf-init='1']")
+      .forEach((el) => {
+        if (el.dataset.pfActive !== "1") delete el.dataset.pfInit;
+      });
+    return initMotion(container);
+  }, [structure, introReplayKey]);
+
+  // Effects bind separately: re-running initMotion on an FX tweak would skip
+  // already-marked elements (pfInit=1) and permanently drop their scroll
+  // observers. effectsJson avoids tearing down WebGL on unrelated keystrokes.
+  const effectsJson = JSON.stringify(doc.effects);
+  useEffect(() => {
+    const container = scrollRef.current;
+    if (!container) return;
+    return initEffects(container, doc.effects);
+  }, [effectsJson, introReplayKey]);
 
   // Selection outline lives in the DOM (the renderer owns those elements).
   useEffect(() => {

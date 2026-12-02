@@ -385,6 +385,9 @@ export function replayMotion(root: ParentNode = document): void {
   root.querySelectorAll<HTMLElement>("[data-pf-motion]").forEach((el) => {
     el.classList.remove("pf-in");
     el.dataset.pfActive = "0";
+    // initMotion skips elements marked pf-init=1 — without clearing it the
+    // replay re-binds nothing and elements stay hidden forever.
+    delete el.dataset.pfInit;
     if (el.dataset.pfFinal !== undefined) el.textContent = el.dataset.pfFinal;
     el.querySelectorAll<HTMLElement>("[data-pf-split-char]").forEach((char) => {
       char.classList.remove("pf-typed");

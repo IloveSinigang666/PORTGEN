@@ -64,11 +64,14 @@ export function EffectsTab() {
 
   function addItem(effect: EffectId, sectionId: string): void {
     const meta = EFFECT_META[effect];
+    const id = effect === "noise-dissolve" ? "intro" : effect === "cursor-trail" ? "document" : sectionId;
     update((effects) => {
+      // One effect slot per host: re-adding to the same target replaces the
+      // previous effect instead of stacking duplicates.
       effects.items = [
-        ...effects.items,
+        ...effects.items.filter((item) => item.id !== id),
         {
-          id: effect === "noise-dissolve" ? "intro" : effect === "cursor-trail" ? "document" : sectionId,
+          id,
           effect,
           target: meta.target,
           options: effect === "tilt-cards" ? { strength: 8 } : effect === "shader-gradient-mesh" ? { speed: 1 } : { density: 1 },

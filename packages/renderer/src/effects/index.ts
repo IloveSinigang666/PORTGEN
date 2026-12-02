@@ -58,6 +58,9 @@ export function initEffects(root: ParentNode, effects: Effects): () => void {
   if (reduced) return () => undefined;
 
   const destroys: Array<() => void> = [];
+  // Single slot per host: a document that somehow holds two effects for the
+  // same target id mounts only the first (editor dedupes on save/load too).
+  const mountedHosts = new Set<string>();
   let heavyMounted = 0;
 
   for (const item of effects.items) {
@@ -78,6 +81,8 @@ export function initEffects(root: ParentNode, effects: Effects): () => void {
               ? root.querySelector<HTMLElement>(".pf-projects")
               : null));
     if (!host) continue;
+    if (mountedHosts.has(item.id)) continue;
+    mountedHosts.add(item.id);
 
     const ctx: EffectContext = {
       host,
