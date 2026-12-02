@@ -17,8 +17,7 @@ export function EmptyState({
     <div className="rounded-xl border border-dashed border-line bg-card/40 p-6 text-center">
       <span
         aria-hidden="true"
-        className="mx-auto mb-3 block h-12 w-12 rounded-2xl opacity-90"
-        style={{ background: "var(--pf-accent-grad)" }}
+        className="mx-auto mb-3 block h-12 w-12 rounded-2xl bg-accent-soft"
       />
       <p className="text-[13px] font-medium text-fg">{title}</p>
       {hint ? <p className="mx-auto mt-1 max-w-[26ch] text-xs leading-snug text-fg-faint">{hint}</p> : null}

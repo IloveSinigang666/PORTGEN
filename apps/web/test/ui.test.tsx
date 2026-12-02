@@ -86,11 +86,11 @@ describe("ui primitives (Phase A)", () => {
     expect(broken).toContain('value="#000000"');
   });
 
-  it("EmptyState renders title, hint and gradient blob", () => {
+  it("EmptyState renders title, hint and accent blob", () => {
     const out = renderToStaticMarkup(<EmptyState title="Nothing here yet" hint="Add one" />);
     expect(out).toContain("Nothing here yet");
     expect(out).toContain("Add one");
-    expect(out).toContain("var(--pf-accent-grad)");
+    expect(out).toContain("bg-accent-soft");
   });
 
   it("theme bootstrap script reads storage + media query", () => {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useEditorStore } from "@/lib/store/editor";
 import { flushSave } from "@/lib/autosave";
+import { IconButton } from "@/components/ui/IconButton";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { ExportDialog } from "./ExportDialog";
 
@@ -25,7 +26,7 @@ export function TopBar() {
   const [exportOpen, setExportOpen] = useState(false);
 
   return (
-    <header className="flex items-center gap-3 border-b border-ink-700 bg-ink-900 px-4 py-2.5">
+    <header className="flex h-14 shrink-0 items-center gap-3 border-b border-line bg-panel px-4">
       <Link
         href="/dashboard"
         onClick={(event) => {
@@ -34,9 +35,13 @@ export function TopBar() {
             event.preventDefault();
           }
         }}
-        className="text-sm text-neutral-400 transition hover:text-neutral-200"
+        aria-label="Back to dashboard"
+        title="Back to dashboard"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-fg-muted transition hover:bg-card-hover hover:text-fg"
       >
-        ←
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7" />
+        </svg>
       </Link>
 
       <input
@@ -44,48 +49,41 @@ export function TopBar() {
         onChange={(event) => setTitle(event.target.value)}
         onBlur={() => void flushSave()}
         aria-label="Portfolio name"
-        className="w-56 rounded-md border border-transparent bg-transparent px-2 py-1 text-sm font-medium text-neutral-100 outline-none transition hover:border-ink-700 focus:border-brand-500"
+        className="w-56 rounded-lg border border-transparent bg-transparent px-2 py-1.5 text-sm font-semibold text-fg outline-none transition hover:border-line focus:border-brand-500"
       />
 
       <span
         role="status"
-        className={`rounded-full px-2.5 py-1 text-[11px] ${
+        className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
           saveState === "saved"
             ? "bg-emerald-500/10 text-emerald-400"
             : saveState === "conflict" || saveState === "error"
               ? "bg-red-500/10 text-red-400"
-              : "bg-ink-700 text-neutral-400"
+              : "bg-accent-soft text-fg-muted"
         }`}
       >
         {SAVE_LABELS[saveState] ?? saveState}
       </span>
 
-      <div className="ml-auto flex items-center gap-1">
-        <button
-          type="button"
-          onClick={undo}
-          disabled={history.past.length === 0}
-          title="Undo (Ctrl+Z)"
-          aria-label="Undo"
-          className="h-8 w-8 rounded-md border border-ink-700 text-sm text-neutral-300 transition hover:border-neutral-500 disabled:opacity-30"
-        >
-          ↶
-        </button>
-        <button
-          type="button"
-          onClick={redo}
-          disabled={history.future.length === 0}
-          title="Redo (Ctrl+Shift+Z)"
-          aria-label="Redo"
-          className="h-8 w-8 rounded-md border border-ink-700 text-sm text-neutral-300 transition hover:border-neutral-500 disabled:opacity-30"
-        >
-          ↷
-        </button>
+      <div className="ml-auto flex items-center gap-1.5">
+        <IconButton label="Undo (Ctrl+Z)" onClick={undo} disabled={history.past.length === 0}>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M9 14L4 9l5-5" />
+            <path d="M4 9h10a6 6 0 0 1 0 12h-3" />
+          </svg>
+        </IconButton>
+        <IconButton label="Redo (Ctrl+Shift+Z)" onClick={redo} disabled={history.future.length === 0}>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M15 14l5-5-5-5" />
+            <path d="M20 9H10a6 6 0 0 0 0 12h3" />
+          </svg>
+        </IconButton>
+        <ThemeToggle />
         <button
           type="button"
           onClick={() => void flushSave()}
           title="Save now (Ctrl+S)"
-          className="rounded-md border border-ink-700 px-3.5 py-1.5 text-xs font-medium text-neutral-200 transition hover:border-neutral-500"
+          className="ml-1 h-9 rounded-lg border border-line px-4 text-[13px] font-medium text-fg transition hover:border-line-strong hover:bg-card-hover"
         >
           Save
         </button>
@@ -93,13 +91,10 @@ export function TopBar() {
           type="button"
           onClick={() => setExportOpen(true)}
           title="Export (Ctrl+E)"
-          className="ml-1 rounded-md bg-brand-500 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-brand-600"
+          className="ml-1 h-9 rounded-lg bg-brand-500 px-4 text-[13px] font-semibold text-white shadow-sm transition hover:bg-brand-600"
         >
           Export
         </button>
-        <span className="ml-1">
-          <ThemeToggle />
-        </span>
       </div>
 
       {exportOpen ? <ExportDialog onClose={() => setExportOpen(false)} /> : null}

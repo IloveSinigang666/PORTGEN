@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import { Document, initEffects, initMotion } from "@pf/renderer";
 import { DEVICE_WIDTHS, useEditorStore } from "@/lib/store/editor";
+import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { Switch } from "@/components/ui/Switch";
 
 /**
  * The canvas renders the REAL renderer — there is no editor-side mock (plan
@@ -77,32 +79,32 @@ export function Canvas() {
   const zoom = device === "desktop" ? 0.62 : 1;
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col bg-ink-950">
-      <div className="flex items-center justify-between gap-2 border-b border-ink-700 px-3 py-1.5">
-        <div className="flex gap-1">
-          {(["desktop", "tablet", "mobile"] as const).map((option) => (
-            <button
-              key={option}
-              type="button"
-              onClick={() => useEditorStore.getState().setDevice(option)}
-              className={`rounded-md px-2.5 py-1 text-xs capitalize transition ${
-                device === option
-                  ? "bg-brand-500/15 text-brand-400"
-                  : "text-neutral-500 hover:text-neutral-300"
-              }`}
-            >
-              {option}
-            </button>
-          ))}
+    <div className="flex min-w-0 flex-1 flex-col bg-surface">
+      <div className="flex items-center justify-between gap-2 border-b border-line bg-panel px-3 py-2">
+        <div className="flex items-center gap-2.5">
+          <SegmentedControl
+            ariaLabel="Preview device"
+            value={device}
+            onChange={(next) => useEditorStore.getState().setDevice(next)}
+            options={[
+              { value: "desktop", label: "Desktop", hint: "1440px" },
+              { value: "tablet", label: "Tablet", hint: "834px" },
+              { value: "mobile", label: "Mobile", hint: "390px" },
+            ]}
+          />
+          <span className="rounded-md bg-card px-2 py-1 font-mono text-[11px] text-fg-faint tabular-nums">
+            {width}px
+          </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setCanvasMode(canvasMode === "edit" ? "interact" : "edit")}
-          className="rounded-md border border-ink-700 px-2.5 py-1 text-xs text-neutral-400 transition hover:border-neutral-500 hover:text-neutral-200"
-        >
-          {canvasMode === "edit" ? "Interact (test links & hover)" : "Back to editing"}
-        </button>
+        <label className="flex items-center gap-2 text-xs text-fg-muted">
+          <Switch
+            checked={canvasMode === "interact"}
+            onChange={(checked) => setCanvasMode(checked ? "interact" : "edit")}
+            label="Interact mode (test links and hover)"
+          />
+          Interact
+        </label>
       </div>
 
       <div
@@ -110,14 +112,24 @@ export function Canvas() {
         onClickCapture={handleClickCapture}
         className={`pf-editor-scroll flex flex-1 justify-center overflow-y-auto p-6 ${canvasMode}`}
       >
-        <div
-          className="h-fit overflow-hidden rounded-xl border border-ink-700 bg-black shadow-2xl"
-          style={{
-            width,
-            zoom,
-          }}
-        >
-          <Document key={`preview-${introReplayKey}`} doc={doc} mode="preview" />
+        <div className="h-fit w-fit overflow-hidden rounded-2xl border border-line shadow-2xl">
+          {/* browser-style chrome strip */}
+          <div className="flex items-center gap-2 border-b border-line bg-panel px-3 py-2">
+            <span className="flex gap-1.5" aria-hidden="true">
+              <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+            </span>
+            <span
+              aria-hidden="true"
+              className="ml-1 flex-1 truncate rounded-md bg-card px-2.5 py-1 text-[11px] text-fg-faint"
+            >
+              {useEditorStore.getState().title || "portfolio"} — preview
+            </span>
+          </div>
+          <div className="bg-black" style={{ width, zoom }}>
+            <Document key={`preview-${introReplayKey}`} doc={doc} mode="preview" />
+          </div>
         </div>
       </div>
     </div>
