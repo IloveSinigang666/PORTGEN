@@ -91,8 +91,9 @@ function renderCharSpans(text: string): ReactNode[] {
       nodes.push(" ");
       index += 1;
     }
+    const chars: ReactNode[] = [];
     for (const char of word) {
-      nodes.push(
+      chars.push(
         <span
           key={index}
           data-pf-split-char="char"
@@ -103,6 +104,15 @@ function renderCharSpans(text: string): ReactNode[] {
       );
       index += 1;
     }
+    // Chromium allows line breaks between adjacent inline-blocks, which would
+    // split words mid-way ("tha|t"). The nowrap wrapper keeps breaks at word
+    // boundaries only. Distinct attribute on purpose: [data-pf-split-word]
+    // carries word-stagger's opacity/transform (see styles/motion.ts).
+    nodes.push(
+      <span key={`w-${wordIndex}`} data-pf-split-wordwrap="">
+        {chars}
+      </span>,
+    );
   });
 
   return nodes;

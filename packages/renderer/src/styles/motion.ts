@@ -138,6 +138,11 @@ html:not(.pf-js) [data-pf-motion] [data-pf-split-word] {
   white-space: pre-wrap;
 }
 
+/* Char-split words stay intact on narrow viewports (see motion/text.tsx). */
+[data-pf-split-wordwrap] {
+  white-space: nowrap;
+}
+
 [data-pf-motion~="blur-stagger"] [data-pf-split-char] {
   filter: blur(8px);
 }

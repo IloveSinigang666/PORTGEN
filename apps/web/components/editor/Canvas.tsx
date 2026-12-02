@@ -52,7 +52,10 @@ export function Canvas() {
   }
 
   const width = DEVICE_WIDTHS[device];
-  const scale = device === "desktop" ? 0.62 : 1;
+  // zoom (not transform) so the preview's LAYOUT width/height shrink too —
+  // transform-scaling left the inner element at full layout size, which broke
+  // centering and left dead space inside the frame.
+  const zoom = device === "desktop" ? 0.62 : 1;
 
   return (
     <div className="flex min-w-0 flex-1 flex-col bg-ink-950">
@@ -86,23 +89,16 @@ export function Canvas() {
       <div
         ref={scrollRef}
         onClickCapture={handleClickCapture}
-        className={`pf-editor-scroll flex-1 overflow-y-auto p-6 ${canvasMode}`}
+        className={`pf-editor-scroll flex flex-1 justify-center overflow-y-auto p-6 ${canvasMode}`}
       >
         <div
-          className="mx-auto overflow-hidden rounded-xl border border-ink-700 bg-black shadow-2xl"
+          className="h-fit overflow-hidden rounded-xl border border-ink-700 bg-black shadow-2xl"
           style={{
-            width: width * scale,
+            width,
+            zoom,
           }}
         >
-          <div
-            style={{
-              width,
-              transform: `scale(${scale})`,
-              transformOrigin: "top left",
-            }}
-          >
-            <Document key={`preview-${introReplayKey}`} doc={doc} mode="preview" />
-          </div>
+          <Document key={`preview-${introReplayKey}`} doc={doc} mode="preview" />
         </div>
       </div>
     </div>

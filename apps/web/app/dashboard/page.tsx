@@ -106,17 +106,23 @@ export default async function DashboardPage() {
           {portfolios.map((portfolio) => (
             <li
               key={portfolio.id}
-              className="rounded-xl border border-ink-700 bg-ink-900 p-5 transition hover:border-neutral-600"
+              className="rounded-xl border border-ink-700 bg-ink-900 transition hover:border-neutral-600"
             >
-              <div className="flex items-start justify-between gap-3">
-                <h2 className="font-medium">{portfolio.title}</h2>
-                <span className="rounded-full border border-ink-700 px-2 py-0.5 text-xs text-neutral-400">
-                  {portfolio.visibility}
-                </span>
-              </div>
-              <p className="mt-2 text-xs text-neutral-500">
-                Updated {formatDate(portfolio.updated_at)}
-              </p>
+              <Link
+                href={`/editor/${portfolio.id}`}
+                className="block p-5"
+                aria-label={`Open ${portfolio.title} in the editor`}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <h2 className="font-medium">{portfolio.title}</h2>
+                  <span className="rounded-full border border-ink-700 px-2 py-0.5 text-xs text-neutral-400">
+                    {portfolio.visibility}
+                  </span>
+                </div>
+                <p className="mt-2 text-xs text-neutral-500">
+                  Updated {formatDate(portfolio.updated_at)}
+                </p>
+              </Link>
             </li>
           ))}
         </ul>
