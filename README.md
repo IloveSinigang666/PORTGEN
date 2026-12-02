@@ -1,4 +1,4 @@
-# Portfolio Generator
+﻿# Portfolio Generator
 
 A web app for building, animating and **exporting** a personal portfolio.
 Edit typed sections, pick a theme, attach motion presets and a loading
@@ -11,15 +11,16 @@ The full implementation plan lives in [`PORTFOLIO-GENERATOR-PLAN.md`](./PORTFOLI
 
 **All phases implemented (Phase 0–7).** Monorepo, document schema, Supabase
 migrations + auth, editor shell with autosave/undo/conflict handling, the full
-motion registry (32 presets), intro sequences with a hard safety net, six
-heavy effects with fallbacks, and both export targets (single HTML file and a
-Vite + React project zip).
+motion registry (32 presets), intro sequences — including WebGL shader-reveal and particle-assemble —
+six heavy effects with fallbacks, and both export targets (single HTML file
+and a Vite + React project zip).
 
 Live demos (no auth needed): `/p/demo` (minimal template) and `/p/intro`
-(intro sequence + theme morph + effects).
+(intro sequence + theme morph + effects). The landing hero is a live renderer
+demo too.
 
-What still needs a human: create a Supabase project, run the migrations, and
-add the env vars — accounts, cloud saves and real exports unlock then.
+What still needs a human: deploy the frontend (Vercel) with the Supabase env
+vars — accounts, cloud saves and exports work locally today.
 
 ## Structure
 

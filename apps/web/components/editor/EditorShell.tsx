@@ -38,13 +38,28 @@ export function EditorShell({ portfolioId, title, serverVersion, initialDoc }: E
   const doc = useEditorStore((state) => state.doc);
 
   return (
-    <div className="flex h-dvh flex-col bg-ink-950">
+    <div className="flex h-dvh flex-col bg-surface">
       <TopBar />
 
-      <div className="flex min-h-0 flex-1">
+      {/* The three-pane editor targets desktop; small screens get a pointer
+          to the hosted previews instead of a cramped layout (Phase F). */}
+      <div className="hidden min-h-0 flex-1 lg:flex">
         <SectionList />
         <Canvas />
         <Inspector />
+      </div>
+      <div className="flex flex-1 items-center justify-center p-8 text-center lg:hidden">
+        <div className="max-w-sm">
+          <span
+            aria-hidden="true"
+            className="mx-auto mb-4 block h-14 w-14 rounded-2xl bg-accent-soft"
+          />
+          <p className="text-lg font-medium text-fg">The editor needs more room</p>
+          <p className="mt-2 text-sm text-fg-muted">
+            Open Portfolio Generator on a screen at least 1024px wide to edit.
+            Published portfolios look great on any size.
+          </p>
+        </div>
       </div>
 
       {mirrorAvailable ? (
