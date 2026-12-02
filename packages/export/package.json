@@ -12,7 +12,7 @@
     }
   },
   "scripts": {
-    "build": "esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=dist/index.cjs --external:react --external:react-dom --external:react-dom/server --log-level=silent",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=dist/index.cjs --external:react --external:react-dom --external:react-dom/server --external:esbuild --log-level=silent",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "lint": "eslint ."

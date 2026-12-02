@@ -1,11 +1,11 @@
 import { readdir, readFile, stat } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 import path from "node:path";
 import JSZip from "jszip";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ReactElement } from "react";
 import type { PortfolioDocument } from "@pf/schema";
 import { sizeReport, type SizeReport } from "./size";
+import { PACKAGES_DIR } from "./paths";
 
 /**
  * Vite + React + TS project export (plan §13.2).
@@ -21,9 +21,8 @@ export interface ReactExport {
   report: SizeReport;
 }
 
-const PKG_ROOT = path.resolve(fileURLToPath(import.meta.url), "..", "..", "..");
-const RENDERER_SRC = path.join(PKG_ROOT, "renderer", "src");
-const SCHEMA_SRC = path.join(PKG_ROOT, "schema", "src");
+const RENDERER_SRC = path.join(PACKAGES_DIR, "renderer", "src");
+const SCHEMA_SRC = path.join(PACKAGES_DIR, "schema", "src");
 
 const TS_EXTENSIONS = new Set([".ts", ".tsx"]);
 

@@ -1,5 +1,6 @@
 import { build } from "esbuild";
-import { fileURLToPath } from "node:url";
+import path from "node:path";
+import { SRC_DIR } from "./paths";
 
 /**
  * Bundles the export runtime once per server process and caches the result
@@ -16,7 +17,7 @@ export async function runtimeBundle(): Promise<string> {
 
   pending = (async () => {
     const result = await build({
-      entryPoints: [fileURLToPath(new URL("./runtime-entry.ts", import.meta.url))],
+      entryPoints: [path.join(SRC_DIR, "runtime-entry.ts")],
       bundle: true,
       minify: true,
       format: "iife",

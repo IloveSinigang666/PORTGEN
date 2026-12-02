@@ -30,11 +30,22 @@ export function NewPortfolioButton({ enabled }: { enabled: boolean }) {
     try {
       const template = TEMPLATES.find((entry) => entry.id === templateId)!;
       const supabase = createClient();
+
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) {
+        setError("You must be signed in to create a portfolio.");
+        setCreatingId(null);
+        return;
+      }
+
       const { data, error: insertError } = await supabase
         .from("portfolios")
         .insert({
           title: `${templateName} portfolio`,
           document: template.create(),
+          owner_id: user.id,
         })
         .select("id")
         .single();
