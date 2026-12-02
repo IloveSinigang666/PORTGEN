@@ -2,6 +2,7 @@ import type { ProjectItem, ProjectsSection } from "@pf/schema";
 import { AnimatedText } from "../motion/text";
 import { motionSlotProps, type MotionSlotProps } from "../motion/attrs";
 import type { SectionProps } from "../types";
+import { sectionScaleStyle } from "../sections/scale";
 
 export function Projects({ section, doc }: SectionProps<ProjectsSection>) {
   const { content, layout } = section;
@@ -15,6 +16,7 @@ export function Projects({ section, doc }: SectionProps<ProjectsSection>) {
       data-pf-theme-override={
         section.themeOverride ? JSON.stringify(section.themeOverride) : undefined
       }
+      style={sectionScaleStyle(section)}
     >
       <div className="pf-container">
         <h2 className="pf-heading">

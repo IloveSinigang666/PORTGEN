@@ -12,6 +12,7 @@ import {
   type SkillsSection,
 } from "@pf/schema";
 import { useEditorStore } from "@/lib/store/editor";
+import { Slider } from "@/components/ui/Slider";
 import {
   Field,
   ItemCard,
@@ -33,6 +34,102 @@ function makePatch<T extends Section>(
   section: T,
 ): (mutate: (draft: T) => void, key: string) => void {
   return (mutate, key) => patchSection(section.id, (draft) => mutate(draft as T), key);
+}
+
+const SIZE_MIN = 75;
+const SIZE_MAX = 150;
+
+/**
+ * Per-section text sizing (plan §7.6): multipliers over the theme's type
+ * scale, applied by the renderer as CSS custom properties on the section.
+ * 100% = template default; exact values typable in the numeric inputs.
+ */
+function TextSizeGroup<T extends Section>({
+  section,
+  patch,
+}: {
+  section: T;
+  patch: (mutate: (draft: T) => void, key: string) => void;
+}) {
+  const ts = section.typeScale;
+  const heading = Math.round((ts?.heading ?? 1) * 100);
+  const body = Math.round((ts?.body ?? 1) * 100);
+
+  function set(axis: "heading" | "body", percent: number): void {
+    patch(
+      (draft) => {
+        draft.typeScale = { ...draft.typeScale, [axis]: percent / 100 };
+      },
+      `typescale:${axis}`,
+    );
+  }
+
+  function reset(axis: "heading" | "body"): void {
+    patch(
+      (draft) => {
+        const next = { ...draft.typeScale };
+        delete next[axis];
+        draft.typeScale = next;
+      },
+      `typescale:${axis}:reset`,
+    );
+  }
+
+  return (
+    <div className="rounded-xl border border-line bg-card/40 p-3">
+      <p className="mb-2.5 text-[11px] font-semibold tracking-wide text-fg-faint uppercase">
+        Text size
+      </p>
+      <div className="space-y-3">
+        <div>
+          <span className="mb-1 flex items-center justify-between">
+            <span className="text-[13px] font-medium text-fg">Heading</span>
+            {ts?.heading !== undefined ? (
+              <button
+                type="button"
+                onClick={() => reset("heading")}
+                className="text-[11px] text-fg-faint transition hover:text-fg"
+              >
+                Reset
+              </button>
+            ) : null}
+          </span>
+          <Slider
+            ariaLabel="Heading size"
+            value={heading}
+            min={SIZE_MIN}
+            max={SIZE_MAX}
+            step={5}
+            onChange={(value) => set("heading", value)}
+            format={(value) => `${value}%`}
+          />
+        </div>
+        <div>
+          <span className="mb-1 flex items-center justify-between">
+            <span className="text-[13px] font-medium text-fg">Body</span>
+            {ts?.body !== undefined ? (
+              <button
+                type="button"
+                onClick={() => reset("body")}
+                className="text-[11px] text-fg-faint transition hover:text-fg"
+              >
+                Reset
+              </button>
+            ) : null}
+          </span>
+          <Slider
+            ariaLabel="Body size"
+            value={body}
+            min={SIZE_MIN}
+            max={SIZE_MAX}
+            step={5}
+            onChange={(value) => set("body", value)}
+            format={(value) => `${value}%`}
+          />
+        </div>
+      </div>
+    </div>
+  );
 }
 
 const csv = {
@@ -107,6 +204,7 @@ function HeroEditor({
   const { content } = section;
   return (
     <div className="space-y-3.5">
+      <TextSizeGroup section={section} patch={patch} />
       <Field label="Eyebrow" hint="small line above the headline">
         <TextInput
           value={content.eyebrow}
@@ -209,6 +307,7 @@ function AboutEditor({
   const { content } = section;
   return (
     <div className="space-y-3.5">
+      <TextSizeGroup section={section} patch={patch} />
       <Field label="Heading">
         <TextInput
           value={content.heading}
@@ -273,6 +372,7 @@ function ProjectsEditor({
   const { content } = section;
   return (
     <div className="space-y-3.5">
+      <TextSizeGroup section={section} patch={patch} />
       <Field label="Heading">
         <TextInput
           value={content.heading}
@@ -391,6 +491,7 @@ function SkillsEditor({
   const { content } = section;
   return (
     <div className="space-y-3.5">
+      <TextSizeGroup section={section} patch={patch} />
       <Field label="Heading">
         <TextInput
           value={content.heading}
@@ -446,6 +547,7 @@ function ExperienceEditor({
   const { content } = section;
   return (
     <div className="space-y-3.5">
+      <TextSizeGroup section={section} patch={patch} />
       <Field label="Heading">
         <TextInput
           value={content.heading}
@@ -539,6 +641,7 @@ function ContactEditor({
   const { content } = section;
   return (
     <div className="space-y-3.5">
+      <TextSizeGroup section={section} patch={patch} />
       <Field label="Heading">
         <TextInput
           value={content.heading}

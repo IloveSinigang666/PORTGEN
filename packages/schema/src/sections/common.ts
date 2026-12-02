@@ -63,6 +63,18 @@ export const ThemeOverrideSchema = z.object({
 export type ThemeOverride = z.infer<typeof ThemeOverrideSchema>;
 
 /**
+ * Per-section text sizing (plan §7.6). Multipliers over the theme's type
+ * scale — 1 = template default. Kept optional so pre-existing documents and
+ * templates need no migration.
+ */
+export const TypeScaleSchema = z.object({
+  heading: z.number().min(0.75).max(1.5).optional(),
+  body: z.number().min(0.75).max(1.5).optional(),
+});
+
+export type TypeScale = z.infer<typeof TypeScaleSchema>;
+
+/**
  * Fields shared by every section. Spread into each section's object schema.
  */
 export const SectionBase = {
@@ -70,4 +82,5 @@ export const SectionBase = {
   visible: z.boolean().default(true),
   motions: z.array(MotionRefSchema).max(6).default([]),
   themeOverride: ThemeOverrideSchema.optional(),
+  typeScale: TypeScaleSchema.optional(),
 } as const;

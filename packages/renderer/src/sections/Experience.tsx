@@ -2,6 +2,7 @@ import type { ExperienceSection } from "@pf/schema";
 import { AnimatedText } from "../motion/text";
 import { motionSlotProps } from "../motion/attrs";
 import type { SectionProps } from "../types";
+import { sectionScaleStyle } from "../sections/scale";
 
 function whenLabel(start: string, end: string): string {
   if (start && end) return `${start} — ${end}`;
@@ -19,6 +20,7 @@ export function Experience({ section, doc }: SectionProps<ExperienceSection>) {
       data-pf-theme-override={
         section.themeOverride ? JSON.stringify(section.themeOverride) : undefined
       }
+      style={sectionScaleStyle(section)}
     >
       <div className="pf-container">
         <h2 className="pf-heading">

@@ -2,6 +2,7 @@ import type { ContactSection } from "@pf/schema";
 import { AnimatedText } from "../motion/text";
 import { motionSlotProps } from "../motion/attrs";
 import type { SectionProps } from "../types";
+import { sectionScaleStyle } from "../sections/scale";
 
 export function Contact({ section, doc }: SectionProps<ContactSection>) {
   const { content, layout } = section;
@@ -14,6 +15,7 @@ export function Contact({ section, doc }: SectionProps<ContactSection>) {
       data-pf-theme-override={
         section.themeOverride ? JSON.stringify(section.themeOverride) : undefined
       }
+      style={sectionScaleStyle(section)}
     >
       <div className="pf-container pf-contact__inner">
         <div>

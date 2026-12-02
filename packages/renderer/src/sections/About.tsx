@@ -4,6 +4,7 @@ import { AnimatedText } from "../motion/text";
 import { countAttrs, formatStat } from "../motion/numbers";
 import { motionSlotProps, type MotionSlotProps } from "../motion/attrs";
 import type { SectionProps } from "../types";
+import { sectionScaleStyle } from "../sections/scale";
 
 export function About({ section, doc }: SectionProps<AboutSection>) {
   const { content, layout } = section;
@@ -19,6 +20,7 @@ export function About({ section, doc }: SectionProps<AboutSection>) {
       data-pf-theme-override={
         section.themeOverride ? JSON.stringify(section.themeOverride) : undefined
       }
+      style={sectionScaleStyle(section)}
     >
       <div className="pf-container pf-about__inner">
         {content.image ? (

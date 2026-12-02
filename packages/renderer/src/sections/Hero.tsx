@@ -2,6 +2,7 @@ import type { HeroSection } from "@pf/schema";
 import { AnimatedText } from "../motion/text";
 import { motionSlotProps } from "../motion/attrs";
 import type { SectionProps } from "../types";
+import { sectionScaleStyle } from "../sections/scale";
 
 /** Deterministic initials from the document name (R8: no randomness). */
 function initialsOf(name: string): string {
@@ -35,6 +36,7 @@ export function Hero({ section, doc }: SectionProps<HeroSection>) {
       data-pf-theme-override={
         section.themeOverride ? JSON.stringify(section.themeOverride) : undefined
       }
+      style={sectionScaleStyle(section)}
     >
       {bgClass !== null ? (
         <div

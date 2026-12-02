@@ -2,6 +2,7 @@ import type { SkillsSection } from "@pf/schema";
 import { AnimatedText } from "../motion/text";
 import { motionSlotProps } from "../motion/attrs";
 import type { SectionProps } from "../types";
+import { sectionScaleStyle } from "../sections/scale";
 
 /**
  * The `bars` layout has no numeric data in the document, so bar widths are
@@ -27,6 +28,7 @@ export function Skills({ section, doc }: SectionProps<SkillsSection>) {
       data-pf-theme-override={
         section.themeOverride ? JSON.stringify(section.themeOverride) : undefined
       }
+      style={sectionScaleStyle(section)}
     >
       <div className="pf-container">
         <h2 className="pf-heading">

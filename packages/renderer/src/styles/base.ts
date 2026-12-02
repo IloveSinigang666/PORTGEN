@@ -64,23 +64,30 @@ export const BASE_CSS = /* css */ `
 }
 
 .pf-document h1 {
-  font-size: calc(3.4rem * var(--pf-heading-scale));
+  font-size: calc(3.4rem * var(--pf-heading-scale) * var(--pf-section-heading-scale, 1));
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.025em;
 }
 
 .pf-document h2 {
-  font-size: calc(2.1rem * var(--pf-heading-scale));
+  font-size: calc(2.1rem * var(--pf-heading-scale) * var(--pf-section-heading-scale, 1));
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.018em;
 }
 
 .pf-document h3 {
-  font-size: calc(1.3rem * var(--pf-heading-scale));
+  font-size: calc(1.3rem * var(--pf-heading-scale) * var(--pf-section-heading-scale, 1));
   font-weight: 600;
   line-height: 1.25;
+}
+
+/* Per-section body scale (§7.6): paragraphs and other inherited-size text
+   inside the section follow --pf-section-body-scale; explicit-size elements
+   (chips, buttons, stats) are unaffected. */
+.pf-section {
+  font-size: calc(1.0625rem * var(--pf-section-body-scale, 1));
 }
 
 .pf-document p {
@@ -235,11 +242,11 @@ export const BASE_CSS = /* css */ `
   }
 
   .pf-document h1 {
-    font-size: calc(2.35rem * var(--pf-heading-scale));
+    font-size: calc(2.35rem * var(--pf-heading-scale) * var(--pf-section-heading-scale, 1));
   }
 
   .pf-document h2 {
-    font-size: calc(1.7rem * var(--pf-heading-scale));
+    font-size: calc(1.7rem * var(--pf-heading-scale) * var(--pf-section-heading-scale, 1));
   }
 }
 
