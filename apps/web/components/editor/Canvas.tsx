@@ -6,6 +6,15 @@ import { DEVICE_WIDTHS, useEditorStore } from "@/lib/store/editor";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { Switch } from "@/components/ui/Switch";
 
+interface SlotDragState {
+  slot: string;
+  startX: number;
+  startY: number;
+  baseX: number;
+  baseY: number;
+  em: number;
+}
+
 /**
  * The canvas renders the REAL renderer — there is no editor-side mock (plan
  * §11.1). Selection works off `data-pf-section-id` emitted by the renderer.
@@ -19,8 +28,11 @@ export function Canvas() {
   const setCanvasMode = useEditorStore((state) => state.setCanvasMode);
   const introReplayKey = useEditorStore((state) => state.introReplayKey);
   const presentMode = useEditorStore((state) => state.presentMode);
+  const selectedSlot = useEditorStore((state) => state.selectedSlot);
+  const selectSlot = useEditorStore((state) => state.selectSlot);
 
   const scrollRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<SlotDragState | null>(null);
 
   // Replay entrance motion only when the document's *structure* changes, not
   // on every keystroke (plan §11.6). introReplayKey remounts the preview DOM
@@ -60,17 +72,85 @@ export function Canvas() {
     container.querySelectorAll(".pf-editor-selected").forEach((el) => {
       el.classList.remove("pf-editor-selected");
     });
+    container.querySelectorAll(".pf-editor-slot-selected").forEach((el) => {
+      el.classList.remove("pf-editor-slot-selected");
+    });
     if (!selectedId) return;
     const el = container.querySelector(`[data-pf-section-id="${selectedId}"]`);
     el?.classList.add("pf-editor-selected");
-  }, [selectedId, doc]);
+    if (selectedSlot) {
+      const slotEl = container.querySelector(
+        `[data-pf-section-id="${selectedId}"] [data-pf-slot="${selectedSlot}"], [data-pf-section-id="${selectedId}"][data-pf-slot="${selectedSlot}"]`,
+      );
+      slotEl?.classList.add("pf-editor-slot-selected");
+    }
+  }, [selectedId, selectedSlot, doc]);
+
+  // Slot nudge drag (plan §7.8): pointer-drag the selected slot; deltas are
+  // converted to em against the element's own font size and clamped ±6.
+  function onSlotPointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    if (canvasMode === "interact" || !selectedSlot || !selectedId) return;
+    const target = event.target as HTMLElement;
+    const el = target.closest<HTMLElement>(`[data-pf-slot="${selectedSlot}"]`);
+    if (!el || !el.closest(`[data-pf-section-id="${selectedId}"]`)) return;
+
+    const state = useEditorStore.getState();
+    const section = state.doc.sections.find((entry) => entry.id === selectedId);
+    const offset = section?.slotOffsets?.[selectedSlot];
+    const em = Number.parseFloat(window.getComputedStyle(el).fontSize) || 16;
+
+    dragRef.current = {
+      slot: selectedSlot,
+      startX: event.clientX,
+      startY: event.clientY,
+      baseX: offset?.x ?? 0,
+      baseY: offset?.y ?? 0,
+      em,
+    };
+    target.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  }
+
+  function onSlotPointerMove(event: React.PointerEvent<HTMLDivElement>) {
+    const drag = dragRef.current;
+    if (!drag) return;
+    const clamp = (v: number) => Math.max(-6, Math.min(6, Math.round(v * 100) / 100));
+    const x = clamp(drag.baseX + (event.clientX - drag.startX) / drag.em);
+    const y = clamp(drag.baseY + (event.clientY - drag.startY) / drag.em);
+    useEditorStore.getState().patchSection(
+      selectedId!,
+      (draft) => {
+        draft.slotOffsets = {
+          ...draft.slotOffsets,
+          [drag.slot]: { x, y },
+        };
+      },
+      "slot-nudge",
+    );
+  }
+
+  function onSlotPointerUp() {
+    dragRef.current = null;
+  }
 
   function handleClickCapture(event: React.MouseEvent<HTMLDivElement>) {
     if (canvasMode === "interact") return;
     const target = event.target as HTMLElement;
     if (target.closest("a, button")) event.preventDefault();
     const sectionEl = target.closest("[data-pf-section-id]");
-    selectSection(sectionEl?.getAttribute("data-pf-section-id") ?? null);
+    const sectionId = sectionEl?.getAttribute("data-pf-section-id") ?? null;
+
+    // Element-level selection (plan §7.8): a second click inside the already
+    // selected section grabs the slot under the cursor for nudging.
+    if (sectionId && sectionId === selectedId) {
+      const slotEl = target.closest("[data-pf-slot]");
+      const slot = slotEl?.getAttribute("data-pf-slot") ?? null;
+      selectSlot(slot);
+      if (slot) selectSection(sectionId);
+      return;
+    }
+
+    selectSection(sectionId);
   }
 
   const width = DEVICE_WIDTHS[device];
@@ -124,6 +204,9 @@ export function Canvas() {
       <div
         ref={scrollRef}
         onClickCapture={handleClickCapture}
+        onPointerDown={onSlotPointerDown}
+        onPointerMove={onSlotPointerMove}
+        onPointerUp={onSlotPointerUp}
         className={`pf-editor-scroll flex flex-1 justify-center overflow-y-auto p-6 ${canvasMode}`}
       >
         <div className="h-fit w-fit overflow-hidden rounded-2xl border border-line shadow-2xl">

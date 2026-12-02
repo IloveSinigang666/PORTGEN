@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   createEmptyDocument,
@@ -45,6 +45,7 @@ interface EditorState {
   title_touched: boolean;
 
   selectedSectionId: string | null;
+  selectedSlot: string | null;
   device: Device;
   canvasMode: CanvasMode;
   activeTab: "content" | "style" | "motion" | "intro" | "effects";
@@ -64,6 +65,7 @@ interface EditorState {
   setTitle: (title: string) => void;
 
   selectSection: (id: string | null) => void;
+  selectSlot: (slot: string | null) => void;
   setDevice: (device: Device) => void;
   setCanvasMode: (mode: CanvasMode) => void;
   setActiveTab: (tab: "content" | "style" | "motion" | "intro" | "effects") => void;
@@ -103,6 +105,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   title_touched: false,
 
   selectedSectionId: null,
+  selectedSlot: null,
   device: "desktop",
   canvasMode: "edit",
   activeTab: "content",
@@ -125,6 +128,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
       serverVersion,
       title_touched: false,
       selectedSectionId: null,
+      selectedSlot: null,
       saveState: "idle",
       dirty: false,
       history: { past: [], future: [] },
@@ -134,9 +138,12 @@ export const useEditorStore = create<EditorState>((set, get) => ({
 
   setTitle: (title) => set({ title, title_touched: true, dirty: true, saveState: "idle" }),
 
+  selectSlot: (slot: string | null) => set({ selectedSlot: slot }),
+
   selectSection: (id) =>
     set((state) => ({
       selectedSectionId: id,
+      selectedSlot: null,
       activeTab: id ? (state.activeTab === "intro" ? "content" : state.activeTab) : state.activeTab,
     })),
   setDevice: (device) => set({ device }),

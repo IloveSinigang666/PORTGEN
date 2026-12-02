@@ -124,6 +124,14 @@ export const BASE_CSS = /* css */ `
   color: var(--pf-color-fg);
 }
 
+/* Per-slot nudges (§7.8): relative offsets compose with motion transforms
+   (which animate the transform property) instead of fighting them. */
+.pf-document [data-pf-slot] {
+  position: relative;
+  left: var(--pf-slot-x, 0em);
+  top: var(--pf-slot-y, 0em);
+}
+
 .pf-muted {
   color: var(--pf-color-muted);
 }

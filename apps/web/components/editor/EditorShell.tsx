@@ -191,7 +191,39 @@ function useKeyboardShortcuts() {
           store.setPresentMode(false);
           return;
         }
+        if (store.selectedSlot) {
+          store.selectSlot(null);
+          return;
+        }
         store.selectSection(null);
+        return;
+      }
+
+      // Slot nudging (plan §7.8): arrows move the selected element in em.
+      if (store.selectedSlot && !typing && event.key.startsWith("Arrow")) {
+        const step = event.shiftKey ? 1 : 0.25;
+        const dx = event.key === "ArrowLeft" ? -step : event.key === "ArrowRight" ? step : 0;
+        const dy = event.key === "ArrowUp" ? -step : event.key === "ArrowDown" ? step : 0;
+        if (dx === 0 && dy === 0) return;
+        event.preventDefault();
+        const section = store.doc.sections.find((entry) => entry.id === store.selectedSectionId);
+        if (!section) return;
+        const slot = store.selectedSlot;
+        const current = section.slotOffsets?.[slot];
+        const clamp = (v: number) => Math.max(-6, Math.min(6, Math.round(v * 100) / 100));
+        store.patchSection(
+          section.id,
+          (draft) => {
+            draft.slotOffsets = {
+              ...draft.slotOffsets,
+              [slot]: {
+                x: clamp((current?.x ?? 0) + dx),
+                y: clamp((current?.y ?? 0) + dy),
+              },
+            };
+          },
+          "slot-nudge",
+        );
         return;
       }
       if (!typing && event.key === "Delete" && store.selectedSectionId) {

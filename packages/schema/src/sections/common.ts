@@ -75,6 +75,15 @@ export const TypeScaleSchema = z.object({
 export type TypeScale = z.infer<typeof TypeScaleSchema>;
 
 /**
+ * Level-2 placement (plan §7.8): per-slot positional nudges in em — relative
+ * offsets that compose with motion transforms and scale with the text.
+ */
+export const SlotOffsetSchema = z.object({
+  x: z.number().min(-6).max(6).optional(),
+  y: z.number().min(-6).max(6).optional(),
+});
+
+/**
  * Fields shared by every section. Spread into each section's object schema.
  */
 export const SectionBase = {
@@ -88,4 +97,5 @@ export const SectionBase = {
   imagePosition: z.enum(["left", "right", "top"]).optional(),
   width: z.number().min(720).max(1440).optional(),
   density: z.enum(["compact", "normal", "airy"]).optional(),
+  slotOffsets: z.record(z.string(), SlotOffsetSchema.optional()).optional(),
 } as const;

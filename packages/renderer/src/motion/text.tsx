@@ -34,6 +34,14 @@ export function AnimatedText({ text, section, slot, doc, className }: AnimatedTe
   const props = motionSlotProps(section, slot, doc);
 
   if (!ref) {
+    // No motion: still carry the slot identity + positional nudge when set.
+    if (props.style) {
+      return (
+        <span className={className} {...props}>
+          {text}
+        </span>
+      );
+    }
     return className ? <span className={className}>{text}</span> : <>{text}</>;
   }
 

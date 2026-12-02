@@ -262,6 +262,8 @@ const lines = {
 export function ContentTab() {
   const doc = useEditorStore((state) => state.doc);
   const selectedId = useEditorStore((state) => state.selectedSectionId);
+  const selectedSlot = useEditorStore((state) => state.selectedSlot);
+  const selectSlot = useEditorStore((state) => state.selectSlot);
   const patchSection = useEditorStore((state) => state.patchSection);
 
   const section = doc.sections.find((entry) => entry.id === selectedId) ?? null;
@@ -274,25 +276,94 @@ export function ContentTab() {
     );
   }
 
+  const nudgeBar = selectedSlot ? (
+    <div className="flex items-center justify-between gap-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-2 text-xs">
+      <span className="text-fg">
+        Nudging <span className="font-mono">{selectedSlot}</span>
+        {section.slotOffsets?.[selectedSlot] ? "" : " — drag it in the canvas or use arrow keys"}
+      </span>
+      {section.slotOffsets?.[selectedSlot] ? (
+        <button
+          type="button"
+          onClick={() =>
+            patchSection(
+              section.id,
+              (draft) => {
+                const next = { ...draft.slotOffsets };
+                delete next[selectedSlot];
+                draft.slotOffsets = next;
+              },
+              `slot-offset-reset:${selectedSlot}`,
+            )
+          }
+          className="shrink-0 text-[11px] text-fg-muted underline-offset-2 transition hover:text-fg hover:underline"
+        >
+          Reset position
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => selectSlot(null)}
+          className="shrink-0 text-[11px] text-fg-muted underline-offset-2 transition hover:text-fg hover:underline"
+        >
+          Done
+        </button>
+      )}
+    </div>
+  ) : null;
+
   switch (section.type) {
     case "hero":
-      return <HeroEditor section={section} patch={makePatch(patchSection, section)} doc={doc} />;
+      return (
+        <ContentStack nudgeBar={nudgeBar}>
+          <HeroEditor section={section} patch={makePatch(patchSection, section)} doc={doc} />
+        </ContentStack>
+      );
     case "about":
-      return <AboutEditor section={section} patch={makePatch(patchSection, section)} />;
+      return (
+        <ContentStack nudgeBar={nudgeBar}>
+          <AboutEditor section={section} patch={makePatch(patchSection, section)} />
+        </ContentStack>
+      );
     case "projects":
-      return <ProjectsEditor section={section} patch={makePatch(patchSection, section)} />;
+      return (
+        <ContentStack nudgeBar={nudgeBar}>
+          <ProjectsEditor section={section} patch={makePatch(patchSection, section)} />
+        </ContentStack>
+      );
     case "skills":
-      return <SkillsEditor section={section} patch={makePatch(patchSection, section)} />;
+      return (
+        <ContentStack nudgeBar={nudgeBar}>
+          <SkillsEditor section={section} patch={makePatch(patchSection, section)} />
+        </ContentStack>
+      );
     case "experience":
-      return <ExperienceEditor section={section} patch={makePatch(patchSection, section)} />;
+      return (
+        <ContentStack nudgeBar={nudgeBar}>
+          <ExperienceEditor section={section} patch={makePatch(patchSection, section)} />
+        </ContentStack>
+      );
     case "contact":
-      return <ContactEditor section={section} patch={makePatch(patchSection, section)} />;
+      return (
+        <ContentStack nudgeBar={nudgeBar}>
+          <ContactEditor section={section} patch={makePatch(patchSection, section)} />
+        </ContentStack>
+      );
     default: {
       const exhaustive: never = section;
       void exhaustive;
       return null;
     }
   }
+}
+
+function ContentStack({ nudgeBar, children }: { nudgeBar: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <div className="space-y-3">
+      {nudgeBar}
+      {children}
+    </div>
+  );
 }
 
 /* ---------------------------------- hero ---------------------------------- */
