@@ -83,4 +83,9 @@ export const SectionBase = {
   motions: z.array(MotionRefSchema).max(6).default([]),
   themeOverride: ThemeOverrideSchema.optional(),
   typeScale: TypeScaleSchema.optional(),
+  /** Level-1 placement (plan §7.7): optional per-section overrides. */
+  align: z.enum(["left", "center", "right"]).optional(),
+  imagePosition: z.enum(["left", "right", "top"]).optional(),
+  width: z.number().min(720).max(1440).optional(),
+  density: z.enum(["compact", "normal", "airy"]).optional(),
 } as const;

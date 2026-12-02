@@ -39,6 +39,119 @@ function makePatch<T extends Section>(
 const SIZE_MIN = 75;
 const SIZE_MAX = 150;
 
+const ALIGN_OPTIONS = [
+  { value: "left", label: "Left" },
+  { value: "center", label: "Center" },
+  { value: "right", label: "Right" },
+] as const;
+
+const DENSITY_OPTIONS = [
+  { value: "compact", label: "Compact" },
+  { value: "normal", label: "Normal" },
+  { value: "airy", label: "Airy" },
+] as const;
+
+const IMAGE_POSITION_OPTIONS = [
+  { value: "left", label: "Left" },
+  { value: "right", label: "Right" },
+  { value: "top", label: "Above" },
+] as const;
+
+/**
+ * Level-1 placement (plan §7.7): alignment, density, content width and —
+ * where a section has one image — its position. All optional; unset values
+ * inherit the theme.
+ */
+function PlacementGroup<T extends Section>({
+  section,
+  patch,
+}: {
+  section: T;
+  patch: (mutate: (draft: T) => void, key: string) => void;
+}) {
+  const theme = useEditorStore((state) => state.doc.theme);
+
+  return (
+    <div className="rounded-xl border border-line bg-card/40 p-3">
+      <p className="mb-2.5 text-[11px] font-semibold tracking-wide text-fg-faint uppercase">
+        Placement
+      </p>
+      <div className="space-y-3">
+        <div className="grid grid-cols-2 gap-2">
+          <Field label="Align">
+            <Select
+              value={section.align ?? "left"}
+              options={ALIGN_OPTIONS}
+              onChange={(value) =>
+                patch((draft) => {
+                  draft.align = value === "left" ? undefined : value;
+                }, "placement:align")
+              }
+            />
+          </Field>
+          <Field label="Spacing">
+            <Select
+              value={section.density ?? "normal"}
+              options={DENSITY_OPTIONS}
+              onChange={(value) =>
+                patch((draft) => {
+                  draft.density = value === "normal" ? undefined : value;
+                }, "placement:density")
+              }
+            />
+          </Field>
+        </div>
+
+        {section.type === "about" ? (
+          <Field label="Image position">
+            <Select
+              value={section.imagePosition ?? "left"}
+              options={IMAGE_POSITION_OPTIONS}
+              onChange={(value) =>
+                patch((draft) => {
+                  draft.imagePosition = value === "left" ? undefined : value;
+                }, "placement:image-position")
+              }
+            />
+          </Field>
+        ) : null}
+
+        <div>
+          <span className="mb-1 flex items-center justify-between">
+            <span className="text-[13px] font-medium text-fg">Content width</span>
+            {section.width !== undefined ? (
+              <button
+                type="button"
+                onClick={() =>
+                  patch((draft) => {
+                    draft.width = undefined;
+                  }, "placement:width:reset")
+                }
+                className="text-[11px] text-fg-faint transition hover:text-fg"
+              >
+                Reset
+              </button>
+            ) : null}
+          </span>
+          <Slider
+            ariaLabel="Content width"
+            value={section.width ?? theme.maxWidth}
+            min={720}
+            max={1440}
+            step={20}
+            onChange={(value) =>
+              patch((draft) => {
+                draft.width = value;
+              }, "placement:width")
+            }
+            format={(value) => `${value}px`}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /**
  * Per-section text sizing (plan §7.6): multipliers over the theme's type
  * scale, applied by the renderer as CSS custom properties on the section.
@@ -205,6 +318,7 @@ function HeroEditor({
   return (
     <div className="space-y-3.5">
       <TextSizeGroup section={section} patch={patch} />
+        <PlacementGroup section={section} patch={patch} />
       <Field label="Eyebrow" hint="small line above the headline">
         <TextInput
           value={content.eyebrow}
@@ -308,6 +422,7 @@ function AboutEditor({
   return (
     <div className="space-y-3.5">
       <TextSizeGroup section={section} patch={patch} />
+        <PlacementGroup section={section} patch={patch} />
       <Field label="Heading">
         <TextInput
           value={content.heading}
@@ -373,6 +488,7 @@ function ProjectsEditor({
   return (
     <div className="space-y-3.5">
       <TextSizeGroup section={section} patch={patch} />
+        <PlacementGroup section={section} patch={patch} />
       <Field label="Heading">
         <TextInput
           value={content.heading}
@@ -492,6 +608,7 @@ function SkillsEditor({
   return (
     <div className="space-y-3.5">
       <TextSizeGroup section={section} patch={patch} />
+        <PlacementGroup section={section} patch={patch} />
       <Field label="Heading">
         <TextInput
           value={content.heading}
@@ -548,6 +665,7 @@ function ExperienceEditor({
   return (
     <div className="space-y-3.5">
       <TextSizeGroup section={section} patch={patch} />
+        <PlacementGroup section={section} patch={patch} />
       <Field label="Heading">
         <TextInput
           value={content.heading}
@@ -642,6 +760,7 @@ function ContactEditor({
   return (
     <div className="space-y-3.5">
       <TextSizeGroup section={section} patch={patch} />
+        <PlacementGroup section={section} patch={patch} />
       <Field label="Heading">
         <TextInput
           value={content.heading}

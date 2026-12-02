@@ -1,4 +1,4 @@
-import type { ContactSection } from "@pf/schema";
+﻿import type { ContactSection } from "@pf/schema";
 import { AnimatedText } from "../motion/text";
 import { motionSlotProps } from "../motion/attrs";
 import type { SectionProps } from "../types";
@@ -16,6 +16,8 @@ export function Contact({ section, doc }: SectionProps<ContactSection>) {
         section.themeOverride ? JSON.stringify(section.themeOverride) : undefined
       }
       style={sectionScaleStyle(section)}
+      data-pf-align={section.align}
+      data-pf-image-position={section.imagePosition}
     >
       <div className="pf-container pf-contact__inner">
         <div>

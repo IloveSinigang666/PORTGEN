@@ -1,4 +1,4 @@
-import type { ProjectItem, ProjectsSection } from "@pf/schema";
+﻿import type { ProjectItem, ProjectsSection } from "@pf/schema";
 import { AnimatedText } from "../motion/text";
 import { motionSlotProps, type MotionSlotProps } from "../motion/attrs";
 import type { SectionProps } from "../types";
@@ -17,6 +17,8 @@ export function Projects({ section, doc }: SectionProps<ProjectsSection>) {
         section.themeOverride ? JSON.stringify(section.themeOverride) : undefined
       }
       style={sectionScaleStyle(section)}
+      data-pf-align={section.align}
+      data-pf-image-position={section.imagePosition}
     >
       <div className="pf-container">
         <h2 className="pf-heading">

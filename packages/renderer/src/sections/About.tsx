@@ -1,4 +1,4 @@
-import type { AboutSection } from "@pf/schema";
+﻿import type { AboutSection } from "@pf/schema";
 import { renderMarkdown } from "../markdown";
 import { AnimatedText } from "../motion/text";
 import { countAttrs, formatStat } from "../motion/numbers";
@@ -21,6 +21,8 @@ export function About({ section, doc }: SectionProps<AboutSection>) {
         section.themeOverride ? JSON.stringify(section.themeOverride) : undefined
       }
       style={sectionScaleStyle(section)}
+      data-pf-align={section.align}
+      data-pf-image-position={section.imagePosition}
     >
       <div className="pf-container pf-about__inner">
         {content.image ? (

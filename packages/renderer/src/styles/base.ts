@@ -90,6 +90,36 @@ export const BASE_CSS = /* css */ `
   font-size: calc(1.0625rem * var(--pf-body-scale, 1) * var(--pf-section-body-scale, 1));
 }
 
+/* Per-section placement (§7.7): content width override + text alignment. */
+.pf-section .pf-container {
+  max-width: var(--pf-section-max-width, var(--pf-max-width));
+}
+
+.pf-section[data-pf-align="center"] {
+  text-align: center;
+}
+
+.pf-section[data-pf-align="center"] .pf-heading {
+  justify-content: center;
+}
+
+.pf-section[data-pf-align="right"] {
+  text-align: right;
+}
+
+.pf-section[data-pf-align="right"] .pf-heading {
+  flex-direction: row-reverse;
+}
+
+/* About image placement: DOM order is image-first, so left is the default. */
+.pf-section[data-pf-image-position="right"] .pf-about__inner {
+  flex-direction: row-reverse;
+}
+
+.pf-section[data-pf-image-position="top"] .pf-about__inner {
+  flex-direction: column;
+}
+
 .pf-document p {
   color: var(--pf-color-fg);
 }
