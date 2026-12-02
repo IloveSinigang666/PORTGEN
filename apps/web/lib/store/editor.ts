@@ -55,6 +55,7 @@ interface EditorState {
   conflictBackup: PortfolioDocument | null;
   /** Bumped to force the canvas preview (and its intro) to remount. */
   introReplayKey: number;
+  presentMode: boolean;
 
   history: HistoryState;
   lastEdit: EditTag | null;
@@ -87,6 +88,7 @@ interface EditorState {
   setConflict: (backup: PortfolioDocument) => void;
   clearConflict: () => void;
   bumpIntroReplay: () => void;
+  setPresentMode: (present: boolean) => void;
 }
 
 /**
@@ -110,6 +112,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   lastSavedAt: null,
   conflictBackup: null,
   introReplayKey: 0,
+  presentMode: false,
 
   history: { past: [], future: [] },
   lastEdit: null,
@@ -139,6 +142,8 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   setDevice: (device) => set({ device }),
   setCanvasMode: (canvasMode) => set({ canvasMode }),
   setActiveTab: (activeTab) => set({ activeTab }),
+
+  setPresentMode: (present) => set({ presentMode: present, selectedSectionId: null }),
 
   addSection: (type) => {
     const { doc } = get();

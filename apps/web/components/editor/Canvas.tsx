@@ -18,6 +18,7 @@ export function Canvas() {
   const selectSection = useEditorStore((state) => state.selectSection);
   const setCanvasMode = useEditorStore((state) => state.setCanvasMode);
   const introReplayKey = useEditorStore((state) => state.introReplayKey);
+  const presentMode = useEditorStore((state) => state.presentMode);
 
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -77,6 +78,19 @@ export function Canvas() {
   // transform-scaling left the inner element at full layout size, which broke
   // centering and left dead space inside the frame.
   const zoom = device === "desktop" ? 0.62 : 1;
+
+  if (presentMode) {
+    return (
+      <div className="flex min-w-0 flex-1 flex-col bg-surface">
+        <div
+          ref={scrollRef}
+          className="pf-editor-scroll flex-1 overflow-y-auto"
+        >
+          <Document key={`preview-${introReplayKey}`} doc={doc} mode="preview" />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-w-0 flex-1 flex-col bg-surface">

@@ -36,6 +36,27 @@ export function EditorShell({ portfolioId, title, serverVersion, initialDoc }: E
 
   const saveState = useEditorStore((state) => state.saveState);
   const doc = useEditorStore((state) => state.doc);
+  const presentMode = useEditorStore((state) => state.presentMode);
+
+  if (presentMode) {
+    return (
+      <div className="relative flex h-dvh flex-col overflow-hidden bg-surface">
+        <Canvas />
+        <button
+          type="button"
+          onClick={() => useEditorStore.getState().setPresentMode(false)}
+          title="Exit present mode (Esc)"
+          className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full border border-line bg-panel/90 px-4 py-2 text-xs font-medium text-fg shadow-lg backdrop-blur transition hover:bg-card-hover"
+        >
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+          Exit — Esc
+        </button>
+        {saveState === "conflict" ? <ConflictModal key={doc.sections.length} /> : null}
+      </div>
+    );
+  }
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-surface">
@@ -166,6 +187,10 @@ function useKeyboardShortcuts() {
         return;
       }
       if (event.key === "Escape") {
+        if (store.presentMode) {
+          store.setPresentMode(false);
+          return;
+        }
         store.selectSection(null);
         return;
       }

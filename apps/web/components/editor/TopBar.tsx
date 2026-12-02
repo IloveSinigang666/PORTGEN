@@ -23,6 +23,8 @@ export function TopBar() {
   const undo = useEditorStore((state) => state.undo);
   const redo = useEditorStore((state) => state.redo);
   const history = useEditorStore((state) => state.history);
+  const portfolioId = useEditorStore((state) => state.portfolioId);
+  const setPresentMode = useEditorStore((state) => state.setPresentMode);
   const [exportOpen, setExportOpen] = useState(false);
 
   return (
@@ -79,6 +81,24 @@ export function TopBar() {
           </svg>
         </IconButton>
         <ThemeToggle />
+        <IconButton label="Present full screen (preview fills the window)" onClick={() => setPresentMode(true)}>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="13" rx="2" />
+            <path d="M8 21h8M12 17v4" />
+          </svg>
+        </IconButton>
+        <a
+          href={`/preview/${portfolioId}`}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Open preview in a new tab"
+          title="Open preview in a new tab"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-fg-muted transition hover:border-line-strong hover:bg-card-hover hover:text-fg"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+          </svg>
+        </a>
         <button
           type="button"
           onClick={() => void flushSave()}
