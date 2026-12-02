@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/auth/login-form";
 import { getSessionUser } from "@/lib/supabase/auth";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata = { title: "Sign in" };
 
 export default async function LoginPage() {
   if (isSupabaseConfigured()) {
@@ -16,12 +16,20 @@ export default async function LoginPage() {
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-6">
-      <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
-      <p className="mt-2 text-sm text-neutral-400">
-        Use a magic link or a connected account. Your portfolios are saved to your
-        account.
-      </p>
-      <LoginForm />
+      <div className="rounded-2xl border border-line bg-panel p-8 shadow-sm">
+        <Link
+          href="/"
+          className="mb-6 inline-flex items-center gap-2 text-xs text-fg-faint transition hover:text-fg"
+        >
+          ← Back to home
+        </Link>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">Welcome back</h1>
+        <p className="mt-2 text-sm text-fg-muted">
+          Use a magic link or a connected account. Your portfolios are saved to
+          your account.
+        </p>
+        <LoginForm />
+      </div>
     </main>
   );
 }
