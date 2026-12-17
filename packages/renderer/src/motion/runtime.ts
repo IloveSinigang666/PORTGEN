@@ -326,6 +326,17 @@ export function initMotion(
   root: ParentNode = document,
   options: { ignoreIntroSession?: boolean } = {},
 ): () => void {
+  // Claim pf-js here, not only via the bootstrap <script>: React 19 never
+  // executes script tags rendered inside client components, so editor canvas,
+  // preview and hero demo mounts never ran the markup path — leaving the
+  // CSS no-JS gates engaged (intro overlay display:none, entrance motions
+  // pinned to final state). initMotion is the single imperative entry every
+  // surface calls; the claim is idempotent and exported pages still claim
+  // via the inline script before first paint.
+  if (typeof document !== "undefined") {
+    document.documentElement.classList.add("pf-js");
+  }
+
   const elements = Array.from(
     root.querySelectorAll<HTMLElement>("[data-pf-motion]"),
   ).filter((el) => el.dataset.pfInit !== "1");
