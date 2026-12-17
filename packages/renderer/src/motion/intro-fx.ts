@@ -42,7 +42,7 @@ export function mountIntroFx(
 }
 
 function accentColor(host: HTMLElement): string {
-  return getComputedStyle(host).getPropertyValue("--pf-color-accent").trim() || "#7c5cff";
+  return getComputedStyle(host).getPropertyValue("--pf-color-accent").trim() || "#3b82f6";
 }
 
 function hexToRgb(hex: string, fallback: [number, number, number]): [number, number, number] {

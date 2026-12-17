@@ -53,7 +53,7 @@ export const confetti: EffectModule = {
 
     const styles = getComputedStyle(document.documentElement);
     const palette = [
-      styles.getPropertyValue("--pf-color-accent").trim() || "#7c5cff",
+      styles.getPropertyValue("--pf-color-accent").trim() || "#3b82f6",
       styles.getPropertyValue("--pf-color-accent-2").trim() || "#22d3ee",
       "#fbbf24",
       "#f87171",

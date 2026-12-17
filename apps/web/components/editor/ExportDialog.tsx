@@ -85,7 +85,7 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
           <div>
             <h2 className="text-lg font-semibold">Get your code</h2>
             <p className="mt-1 text-sm text-fg-muted">
-              Everything is inlined — download, upload anywhere, done.
+              Everything is inlined. Download, upload anywhere, done.
             </p>
           </div>
           <button
@@ -118,7 +118,7 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
 
         <p className="mt-3 text-xs leading-relaxed text-fg-faint">
           {target === "html"
-            ? "One self-contained index.html with the stylesheet, theme tokens and runtime inlined. Host it anywhere — Netlify drop, GitHub Pages, a USB stick."
+            ? "One self-contained index.html with the stylesheet, theme tokens and runtime inlined. Host it anywhere: Netlify drop, GitHub Pages, a USB stick."
             : "A full Vite + React + TypeScript project with the renderer source and your document as JSON. Edit it in code; deploy the build output."}
         </p>
 

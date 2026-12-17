@@ -40,7 +40,7 @@ export const particleConstellation: EffectModule = {
     let height = 0;
     let particles: Particle[] = [];
 
-    const accent = getComputedStyle(ctx.host).getPropertyValue("--pf-color-accent").trim() || "#7c5cff";
+    const accent = getComputedStyle(ctx.host).getPropertyValue("--pf-color-accent").trim() || "#3b82f6";
 
     const seed = () => {
       width = Math.max(1, ctx.host.clientWidth);

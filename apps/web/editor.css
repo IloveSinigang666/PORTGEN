@@ -10,11 +10,11 @@
 }
 
 .pf-editor-canvas.edit [data-pf-section-id]:hover {
-  outline-color: color-mix(in oklab, #7c5cff 55%, transparent);
+  outline-color: color-mix(in oklab, var(--pf-accent) 55%, transparent);
 }
 
 .pf-editor-canvas [data-pf-section-id].pf-editor-selected {
-  outline: 2px solid #7c5cff !important;
+  outline: 2px solid var(--pf-accent) !important;
   outline-offset: -2px;
 }
 

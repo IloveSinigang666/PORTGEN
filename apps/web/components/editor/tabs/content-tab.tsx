@@ -283,7 +283,7 @@ export function ContentTab() {
     <div className="flex items-center justify-between gap-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-2 text-xs">
       <span className="text-fg">
         Nudging <span className="font-mono">{selectedSlot}</span>
-        {section.slotOffsets?.[selectedSlot] ? "" : " — drag it in the canvas or use arrow keys"}
+        {section.slotOffsets?.[selectedSlot] ? "" : ": drag it in the canvas or use arrow keys"}
       </span>
       {section.slotOffsets?.[selectedSlot] ? (
         <button
@@ -625,7 +625,7 @@ function ProjectsEditor({
                 onChange={(event) => patch((draft) => void (draft.content.items[index]!.tags = csv.split(event.target.value)), `projects:p${index}:tags`)}
               />
             </Field>
-            <Field label="Image URL" hint="optional — gradient placeholder otherwise">
+            <Field label="Image URL" hint="optional, gradient placeholder otherwise">
               <TextInput
                 value={item.image ?? ""}
                 placeholder="https://…"
@@ -872,7 +872,7 @@ function PosterEditor({
         text: { text: "New text", w: 50, h: 14, fontSize: 3, y: 10 },
         image: { src: "https://picsum.photos/seed/poster/900/600", w: 42, h: 46, y: 30 },
         button: { text: "Click me", href: "#projects", w: 22, h: 12, y: 70 },
-        shape: { background: "#7c5cff", radius: 12, w: 26, h: 26, y: 45 },
+        shape: { background: "#3b82f6", radius: 12, w: 26, h: 26, y: 45 },
       };
       draft.content.elements.push({ ...base, ...defaults[kind] } as PosterElement);
     }, `poster:add:${kind}`);
@@ -989,7 +989,7 @@ function PosterEditor({
             {el.kind === "shape" || el.kind === "button" ? (
               <SwatchField
                 label="Fill"
-                value={el.background ?? "#7c5cff"}
+                value={el.background ?? "#3b82f6"}
                 onChange={(value) => updateElement(el.id, (draft) => void (draft.background = value), `poster:${el.id}:bg`)}
               />
             ) : null}

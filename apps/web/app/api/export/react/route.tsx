@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
   const user = await getSessionUser(supabase);
   if (!user) return NextResponse.json({ error: "Unauthenticated" }, { status: 401 });
   if (rateLimited(user.id)) {
-    return NextResponse.json({ error: "Too many exports — try again in a minute" }, { status: 429 });
+    return NextResponse.json({ error: "Too many exports, try again in a minute" }, { status: 429 });
   }
 
   let body: unknown;

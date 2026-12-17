@@ -108,7 +108,7 @@ export function TemplateGallery({
           <div>
             <h2 className="text-lg font-semibold text-fg">Start a new portfolio</h2>
             <p className="mt-0.5 text-[13px] text-fg-muted">
-              Pick a starting point — everything stays editable.
+              Pick a starting point. Everything stays editable.
             </p>
           </div>
           <button

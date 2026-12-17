@@ -99,7 +99,7 @@ export function HeroDemo() {
           aria-hidden="true"
           className="ml-1 flex-1 truncate rounded-md bg-card px-2.5 py-1 text-[11px] text-fg-faint"
         >
-          yourname.com — built with Portfolio Generator
+          yourname.com: built with Portfolio Generator
         </span>
       </div>
       <div

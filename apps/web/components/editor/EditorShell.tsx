@@ -51,7 +51,7 @@ export function EditorShell({ portfolioId, title, serverVersion, initialDoc }: E
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
-          Exit — Esc
+          Exit (Esc)
         </button>
         {saveState === "conflict" ? <ConflictModal key={doc.sections.length} /> : null}
       </div>
@@ -133,7 +133,7 @@ function ConflictModal() {
         <h2 className="text-lg font-semibold">Changed in another tab</h2>
         <p className="mt-2 text-sm text-fg-muted">
           This portfolio was saved elsewhere before your latest change could be
-          written. Choose which version to keep — the losing version can still be
+          written. Choose which version to keep. The losing version can still be
           recovered via undo in its tab.
         </p>
         <div className="mt-5 flex flex-col gap-2">

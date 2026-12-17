@@ -27,7 +27,7 @@ export function SwatchField({
         <span className="block text-[13px] text-fg">{label}</span>
         <input
           type="text"
-          aria-label={`${label} — hex value`}
+          aria-label={`${label} hex value`}
           value={value}
           spellCheck={false}
           onChange={(event) => onChange(event.target.value)}

@@ -25,7 +25,7 @@ const EFFECT_META: Record<EffectId, { label: string; hint: string; target: Effec
   },
   "cursor-trail": {
     label: "Cursor trail",
-    hint: "Glow trail — desktop only",
+    hint: "Glow trail (desktop only)",
     target: "viewport",
   },
   "tilt-cards": {
@@ -35,7 +35,7 @@ const EFFECT_META: Record<EffectId, { label: string; hint: string; target: Effec
   },
   "image-displacement": {
     label: "Image displacement",
-    hint: "Warp on hover — needs CORS images",
+    hint: "Warp on hover (needs CORS images)",
     target: "images",
   },
   spotlight: {
@@ -258,7 +258,7 @@ export function EffectsTab() {
 
       {overBudget ? (
         <p role="alert" className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-300">
-          {heavy.length} heavy effects on one page — only the first{" "}
+          {heavy.length} heavy effects on one page. Only the first{" "}
           {doc.effects.maxConcurrent} will mount; the rest fall back to CSS.
         </p>
       ) : null}

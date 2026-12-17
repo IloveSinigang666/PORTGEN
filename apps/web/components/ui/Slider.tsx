@@ -50,7 +50,7 @@ export function Slider({
       />
       <input
         type="number"
-        aria-label={`${ariaLabel} — exact value`}
+        aria-label={`${ariaLabel} exact value`}
         min={min}
         max={max}
         step={step}

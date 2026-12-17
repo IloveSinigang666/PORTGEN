@@ -12,7 +12,7 @@ const SAVE_LABELS: Record<string, string> = {
   idle: "Unsaved changes",
   saving: "Saving…",
   saved: "Saved",
-  error: "Save failed — retrying on next edit",
+  error: "Save failed, retrying on next edit",
   conflict: "Changed elsewhere",
 };
 

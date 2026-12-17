@@ -15,7 +15,7 @@ export const DEMO_DOCS: Record<string, PortfolioDocument> = {
       ...minimalTemplate.meta,
       name: "Ada Okafor",
       seo: {
-        title: "Intro demo — Ada Okafor",
+        title: "Intro demo: Ada Okafor",
         description: "Demonstrates the portfolio intro sequence and scroll theme morph.",
       },
     },

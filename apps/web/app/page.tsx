@@ -4,19 +4,19 @@ import { HeroDemo } from "@/components/landing/hero-demo";
 const FEATURES = [
   {
     title: "Edit, don't code",
-    body: "Typed sections — hero, about, projects, skills, experience, contact — with layout presets you can reorder by dragging.",
+    body: "Typed sections for hero, about, projects, skills, experience and contact, with layout presets you can reorder by dragging.",
   },
   {
     title: "Motion built in",
-    body: "32 presets: typewriter, split letters, wave, count-up, odometer, scroll-driven theme morphs — each one previews itself on hover.",
+    body: "32 presets: typewriter, split letters, wave, count-up, odometer, scroll-driven theme morphs. Each one previews itself on hover.",
   },
   {
     title: "Cinematic intro",
-    body: "Nine preloader sequences — shader dissolves, particle assemblies, curtain wipes — always skippable, never trapping a visitor.",
+    body: "Nine preloader sequences: shader dissolves, particle assemblies and curtain wipes. Always skippable, never trapping a visitor.",
   },
   {
     title: "Take the code with you",
-    body: "Export one self-contained HTML file or a full Vite + React project. The preview is exactly what you export — byte for byte.",
+    body: "Export one self-contained HTML file or a full Vite + React project. The preview is exactly what you export, byte for byte.",
   },
 ];
 
@@ -61,9 +61,9 @@ export default function HomePage() {
             Build a portfolio that moves.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-fg-muted">
-            An editor for your own portfolio — content, themes, layout, text and
-            number animations, a loading sequence — that hands you the finished
-            code when you are done.
+            An editor for your own portfolio: edit the content, themes, layout,
+            text and number animations and the loading sequence, and it hands
+            you the finished code when you are done.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -104,7 +104,7 @@ export default function HomePage() {
           <h2 className="text-xl font-medium text-fg">Ready in an afternoon.</h2>
           <p className="mx-auto mt-2 max-w-lg text-sm text-fg-muted">
             Pick a template, make it yours, export the code. No build config, no
-            framework lock-in — the output is plain HTML or a Vite + React
+            framework lock-in. The output is plain HTML or a Vite + React
             project you own.
           </p>
           <Link
@@ -117,7 +117,7 @@ export default function HomePage() {
       </section>
 
       <footer className="border-t border-line py-8 text-center text-xs text-fg-faint">
-        Portfolio Generator — edit, animate, export.
+        Portfolio Generator. Edit, animate, export.
       </footer>
     </main>
   );

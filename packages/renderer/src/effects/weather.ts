@@ -45,7 +45,7 @@ function makeWeather(kind: "rain" | "snow"): EffectModule {
       const accent = getComputedStyle(document.documentElement).getPropertyValue("--pf-color-accent").trim();
       const color = snow
         ? getComputedStyle(document.documentElement).getPropertyValue("--pf-color-fg").trim() || "#ffffff"
-        : accent || "#7c5cff";
+        : accent || "#3b82f6";
 
       let width = 1;
       let height = 1;

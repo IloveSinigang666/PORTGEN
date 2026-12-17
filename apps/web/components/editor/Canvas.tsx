@@ -333,7 +333,7 @@ export function Canvas() {
               aria-hidden="true"
               className="ml-1 flex-1 truncate rounded-md bg-card px-2.5 py-1 text-[11px] text-fg-faint"
             >
-              {useEditorStore.getState().title || "portfolio"} — preview
+              {useEditorStore.getState().title || "portfolio"} (preview)
             </span>
           </div>
           <div className="bg-black" style={{ width, zoom }}>

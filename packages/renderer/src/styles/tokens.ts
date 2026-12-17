@@ -15,7 +15,7 @@ export const TOKEN_PROPERTIES_CSS = /* css */ `
 @property --pf-color-muted   { syntax: "<color>"; inherits: true; initial-value: #9b9ba8; }
 @property --pf-color-surface { syntax: "<color>"; inherits: true; initial-value: #15151d; }
 @property --pf-color-border  { syntax: "<color>"; inherits: true; initial-value: #26262f; }
-@property --pf-color-accent  { syntax: "<color>"; inherits: true; initial-value: #7c5cff; }
+@property --pf-color-accent  { syntax: "<color>"; inherits: true; initial-value: #3b82f6; }
 @property --pf-color-accent-2 { syntax: "<color>"; inherits: true; initial-value: #22d3ee; }
 
 @property --pf-radius        { syntax: "<length>"; inherits: true; initial-value: 12px; }
@@ -34,7 +34,7 @@ export const TOKEN_DEFAULTS_CSS = /* css */ `
   --pf-color-muted: #9b9ba8;
   --pf-color-surface: #15151d;
   --pf-color-border: #26262f;
-  --pf-color-accent: #7c5cff;
+  --pf-color-accent: #3b82f6;
   --pf-color-accent-2: #22d3ee;
 
   --pf-font-display: ui-sans-serif, system-ui, sans-serif;

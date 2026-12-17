@@ -101,7 +101,7 @@ export default async function DashboardPage() {
             <p className="text-lg font-medium text-fg">No portfolios yet</p>
             <p className="mx-auto mt-2 max-w-sm text-sm text-fg-muted">
               Create your first one from a starter template, then edit sections, theme and
-              animation — and export a finished site.
+              animation, and export a finished site.
             </p>
           </div>
         </div>

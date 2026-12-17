@@ -33,7 +33,7 @@ const TYPE_LABELS: Record<SectionType, string> = {
 /** Per-type accent + tiny geometric icon (dependency-free). */
 const TYPE_STYLE: Record<SectionType, { color: string; icon: ReactElement }> = {
   hero: {
-    color: "#7c5cff",
+    color: "#3b82f6",
     icon: <path d="M3 13h18M6 13V7h5v6M13 13V9h5v4" strokeLinecap="round" strokeLinejoin="round" />,
   },
   about: {

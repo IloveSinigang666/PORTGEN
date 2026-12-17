@@ -52,7 +52,7 @@ export const cursorTrail: EffectModule = {
 
     const accent =
       getComputedStyle(document.documentElement).getPropertyValue("--pf-color-accent").trim() ||
-      "#7c5cff";
+      "#3b82f6";
 
     const onMove = (event: PointerEvent) => {
       pointer = { x: event.clientX, y: event.clientY };

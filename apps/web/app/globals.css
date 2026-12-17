@@ -21,9 +21,9 @@
   --pf-fg: #f4f4f6;
   --pf-fg-muted: #a1a1ad;
   --pf-fg-faint: #6f6f7d;
-  --pf-accent: #7c5cff;
-  --pf-accent-hover: #8d72ff;
-  --pf-accent-soft: rgb(124 92 255 / 0.14);
+  --pf-accent: #3b82f6;
+  --pf-accent-hover: #60a5fa;
+  --pf-accent-soft: rgb(59 130 246 / 0.14);
   --pf-accent-2: #22d3ee;
   --pf-danger: #f87171;
   --pf-warn: #fbbf24;
@@ -40,9 +40,9 @@
   --pf-fg: #191922;
   --pf-fg-muted: #5b5b68;
   --pf-fg-faint: #8f8f9d;
-  --pf-accent: #6b4aff;
-  --pf-accent-hover: #5c3bf2;
-  --pf-accent-soft: rgb(107 74 255 / 0.1);
+  --pf-accent: #2563eb;
+  --pf-accent-hover: #1d4ed8;
+  --pf-accent-soft: rgb(37 99 235 / 0.1);
   --pf-accent-2: #0891b2;
   --pf-danger: #dc2626;
   --pf-warn: #d97706;
@@ -51,9 +51,9 @@
 
 @theme inline {
   /* brand + ink stay for existing classes during the migration */
-  --color-brand-400: #a78bfa;
-  --color-brand-500: #7c5cff;
-  --color-brand-600: #6d28d9;
+  --color-brand-400: #93c5fd;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
   --color-ink-950: #0a0a0f;
   --color-ink-900: #121218;
   --color-ink-800: #1c1c26;
