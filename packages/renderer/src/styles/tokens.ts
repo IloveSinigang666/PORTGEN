@@ -52,5 +52,14 @@ export const TOKEN_DEFAULTS_CSS = /* css */ `
   --pf-section-gap: calc(var(--pf-space-scale) * 7rem);
   --pf-gap: calc(var(--pf-space-scale) * 1.25rem);
   --pf-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Buttons (theme.button remaps these via themeToCss). */
+  --pf-btn-scale: 1;
+  --pf-btn-primary-bg: var(--pf-color-accent);
+  --pf-btn-primary-fg: #ffffff;
+  --pf-btn-primary-border: transparent;
+  --pf-btn-hover-transform: translateY(-1px);
+  --pf-btn-hover-shadow: 0 8px 24px -8px var(--pf-color-accent);
+  --pf-btn-hover-overlay: 0;
 }
 `;

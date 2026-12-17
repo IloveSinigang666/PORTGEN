@@ -12,6 +12,12 @@ export const EFFECT_IDS = [
   "confetti",
   "rain",
   "snow",
+  "aurora",
+  "floating-orbs",
+  "grid-drift",
+  "twinkle",
+  "fluid-flow",
+  "starfield-3d",
 ] as const;
 
 export type EffectId = (typeof EFFECT_IDS)[number];

@@ -21,6 +21,10 @@ export const MOTION_PRESET_IDS = [
   "elastic-pop",
   "diagonal-slide",
   "mask-wipe",
+  "bounce-in",
+  "swing-in",
+  "tilt-in",
+  "slide-rotate",
 
   // text
   "typewriter",
@@ -47,6 +51,10 @@ export const MOTION_PRESET_IDS = [
   "wiggle",
   "pulse-ring",
   "glow-border",
+  "glow-sweep",
+  "border-pulse",
+  "float",
+  "shake",
 
   // numbers
   "count-up",

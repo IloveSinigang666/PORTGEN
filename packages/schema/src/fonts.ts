@@ -9,15 +9,23 @@
 export const FONT_KEYS = [
   "system",
   "inter",
+  "outfit",
+  "lexend",
+  "archivo",
   "manrope",
   "jakarta",
   "sora",
   "dm",
   "space",
+  "bebas",
+  "anton",
   "lora",
   "fraunces",
   "playfair",
+  "instrument",
+  "caveat",
   "jetbrains",
+  "plex-mono",
 ] as const;
 
 export type FontKey = (typeof FONT_KEYS)[number];
@@ -40,6 +48,31 @@ export const FONTS: Record<FontKey, FontDefinition> = {
     label: "Inter",
     stack: '"Inter", ui-sans-serif, system-ui, sans-serif',
     google: "Inter:wght@400;500;600;700",
+  },
+  outfit: {
+    label: "Outfit",
+    stack: '"Outfit", ui-sans-serif, system-ui, sans-serif',
+    google: "Outfit:wght@400;500;600;700",
+  },
+  lexend: {
+    label: "Lexend",
+    stack: '"Lexend", ui-sans-serif, system-ui, sans-serif',
+    google: "Lexend:wght@400;500;600;700",
+  },
+  archivo: {
+    label: "Archivo",
+    stack: '"Archivo", ui-sans-serif, system-ui, sans-serif',
+    google: "Archivo:wght@400;500;600;700",
+  },
+  bebas: {
+    label: "Bebas Neue",
+    stack: '"Bebas Neue", Impact, ui-sans-serif, sans-serif',
+    google: "Bebas+Neue",
+  },
+  anton: {
+    label: "Anton",
+    stack: '"Anton", Impact, ui-sans-serif, sans-serif',
+    google: "Anton",
   },
   manrope: {
     label: "Manrope",
@@ -81,10 +114,25 @@ export const FONTS: Record<FontKey, FontDefinition> = {
     stack: '"Playfair Display", ui-serif, Georgia, serif',
     google: "Playfair+Display:wght@400;600;700",
   },
+  instrument: {
+    label: "Instrument Serif",
+    stack: '"Instrument Serif", ui-serif, Georgia, serif',
+    google: "Instrument+Serif",
+  },
+  caveat: {
+    label: "Caveat",
+    stack: '"Caveat", "Segoe Script", cursive',
+    google: "Caveat:wght@400;600;700",
+  },
   jetbrains: {
     label: "JetBrains Mono",
     stack: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
     google: "JetBrains+Mono:wght@400;500;700",
+  },
+  "plex-mono": {
+    label: "IBM Plex Mono",
+    stack: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+    google: "IBM+Plex+Mono:wght@400;500;600",
   },
 };
 

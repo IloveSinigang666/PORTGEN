@@ -36,6 +36,25 @@ const COLOR_FIELDS = [
   { key: "accent2", label: "Accent 2" },
 ] as const satisfies readonly { key: keyof Theme["colors"]; label: string }[];
 
+const BUTTON_STYLE_OPTIONS = [
+  { value: "solid", label: "Solid" },
+  { value: "outline", label: "Outline" },
+  { value: "soft", label: "Soft" },
+] as const;
+
+const BUTTON_SIZE_OPTIONS = [
+  { value: "sm", label: "Small" },
+  { value: "md", label: "Medium" },
+  { value: "lg", label: "Large" },
+] as const;
+
+const BUTTON_HOVER_OPTIONS = [
+  { value: "lift", label: "Lift" },
+  { value: "glow", label: "Glow" },
+  { value: "fill", label: "Fill sweep" },
+  { value: "none", label: "None" },
+] as const;
+
 export function StyleTab() {
   const doc = useEditorStore((state) => state.doc);
   const selectedId = useEditorStore((state) => state.selectedSectionId);
@@ -140,6 +159,39 @@ export function StyleTab() {
           value={theme.fonts.mono}
           onChange={(value) => patchTheme((draft) => void (draft.fonts.mono = value), "theme:font-mono")}
         />
+      </div>
+
+      <div className="space-y-3 border-t border-line pt-4">
+        <h3 className="text-[11px] font-semibold tracking-wide text-fg-faint uppercase">
+          Buttons
+        </h3>
+        <Field label="Button style">
+          <Select
+            value={theme.button.style}
+            options={BUTTON_STYLE_OPTIONS}
+            onChange={(value) =>
+              patchTheme((draft) => void (draft.button.style = value), "theme:button-style")
+            }
+          />
+        </Field>
+        <Field label="Button size" hint="scales every button on the site">
+          <Select
+            value={theme.button.size}
+            options={BUTTON_SIZE_OPTIONS}
+            onChange={(value) =>
+              patchTheme((draft) => void (draft.button.size = value), "theme:button-size")
+            }
+          />
+        </Field>
+        <Field label="Hover effect">
+          <Select
+            value={theme.button.hover}
+            options={BUTTON_HOVER_OPTIONS}
+            onChange={(value) =>
+              patchTheme((draft) => void (draft.button.hover = value), "theme:button-hover")
+            }
+          />
+        </Field>
       </div>
 
       <div className="space-y-3 border-t border-line pt-4">

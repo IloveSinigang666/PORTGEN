@@ -34,9 +34,20 @@ export const ThemeSchema = z.object({
   maxWidth: z.number().min(720).max(1440).default(1120),
   headingScale: z.number().min(0.9).max(1.4).default(1),
   bodyScale: z.number().min(0.9).max(1.3).default(1),
+  button: z
+    .object({
+      style: z.enum(["solid", "outline", "soft"]).default("solid"),
+      size: z.enum(["sm", "md", "lg"]).default("md"),
+      hover: z.enum(["lift", "glow", "fill", "none"]).default("lift"),
+    })
+    .default({ style: "solid", size: "md", hover: "lift" }),
 });
 
 export type Theme = z.infer<typeof ThemeSchema>;
+
+export type ButtonStyle = Theme["button"]["style"];
+export type ButtonSize = Theme["button"]["size"];
+export type ButtonHover = Theme["button"]["hover"];
 
 export const SPACE_SCALE = {
   compact: 0.85,
@@ -284,6 +295,33 @@ export const PALETTES: readonly PalettePreset[] = [
  * exported HTML all consume these exact keys.
  */
 export function themeToCssVars(theme: Theme): Record<string, string> {
+  // Button tokens: the variant remaps the primary button's colours, the size
+  // scales its padding/font, and the hover picks its transform/shadow/sweep.
+  const BUTTON_SCALES: Record<ButtonSize, number> = { sm: 0.85, md: 1, lg: 1.2 };
+  const accent = theme.colors.accent;
+  const primary =
+    theme.button.style === "outline"
+      ? { bg: "transparent", fg: accent, border: accent }
+      : theme.button.style === "soft"
+        ? {
+            bg: `color-mix(in oklab, ${accent} 16%, transparent)`,
+            fg: accent,
+            border: "transparent",
+          }
+        : { bg: accent, fg: "#ffffff", border: accent };
+  const hover =
+    theme.button.hover === "lift"
+      ? { transform: "translateY(-2px)", shadow: `0 10px 24px -12px ${accent}`, overlay: "0" }
+      : theme.button.hover === "glow"
+        ? {
+            transform: "none",
+            shadow: `0 0 0 1px ${accent}, 0 8px 28px -8px ${accent}`,
+            overlay: "0",
+          }
+        : theme.button.hover === "fill"
+          ? { transform: "none", shadow: "none", overlay: "1" }
+          : { transform: "none", shadow: "none", overlay: "0" };
+
   return {
     "--pf-color-bg": theme.colors.bg,
     "--pf-color-fg": theme.colors.fg,
@@ -304,6 +342,14 @@ export function themeToCssVars(theme: Theme): Record<string, string> {
     "--pf-max-width": `${theme.maxWidth}px`,
     "--pf-heading-scale": String(theme.headingScale),
     "--pf-body-scale": String(theme.bodyScale),
+
+    "--pf-btn-scale": String(BUTTON_SCALES[theme.button.size]),
+    "--pf-btn-primary-bg": primary.bg,
+    "--pf-btn-primary-fg": primary.fg,
+    "--pf-btn-primary-border": primary.border,
+    "--pf-btn-hover-transform": hover.transform,
+    "--pf-btn-hover-shadow": hover.shadow,
+    "--pf-btn-hover-overlay": hover.overlay,
   };
 }
 

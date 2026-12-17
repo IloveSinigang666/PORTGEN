@@ -1,13 +1,19 @@
 import type { Effects } from "@pf/schema";
+import { aurora } from "./aurora";
 import { confetti } from "./confetti";
 import { cursorTrail } from "./cursor-trail";
+import { floatingOrbs } from "./floating-orbs";
+import { fluidFlow } from "./fluid-flow";
 import { grain } from "./grain";
+import { gridDrift } from "./grid-drift";
 import { imageDisplacement } from "./image-displacement";
 import { noiseDissolve } from "./noise-dissolve";
 import { particleConstellation } from "./particle-constellation";
 import { shaderGradient } from "./shader-gradient";
 import { spotlight } from "./spotlight";
+import { starfield3d } from "./starfield-3d";
 import { tiltCards } from "./tilt-cards";
+import { twinkle } from "./twinkle";
 import type { EffectContext, EffectModule } from "./types";
 import { rain, snow } from "./weather";
 
@@ -23,7 +29,23 @@ export const EFFECT_MODULES: readonly EffectModule[] = [
   confetti,
   rain,
   snow,
+  aurora,
+  floatingOrbs,
+  gridDrift,
+  twinkle,
+  fluidFlow,
+  starfield3d,
 ];
+
+/**
+ * Effects that cost a real per-frame budget even though they don't need the
+ * WebGL slot (canvas 2D with many draw calls). They count against
+ * `maxConcurrent` exactly like the WebGL ones.
+ */
+const HEAVY_CANVAS_EFFECTS: ReadonlySet<string> = new Set([
+  "particle-constellation",
+  "starfield-3d",
+]);
 
 export function moduleFor(effectId: string): EffectModule | undefined {
   return EFFECT_MODULES.find((module) => module.id === effectId);
@@ -76,7 +98,11 @@ export function initEffects(root: ParentNode, effects: Effects): () => void {
     const module = moduleFor(item.effect);
     if (!module) continue;
 
-    if (module.needsWebGL || module.targets.has("viewport") === false) {
+    if (
+      module.needsWebGL ||
+      module.targets.has("viewport") === false ||
+      HEAVY_CANVAS_EFFECTS.has(module.id)
+    ) {
       if (heavyMounted >= effects.maxConcurrent) continue;
     }
 
@@ -113,7 +139,7 @@ export function initEffects(root: ParentNode, effects: Effects): () => void {
     try {
       const handle = module.mount(ctx);
       if (handle) {
-        if (module.needsWebGL || module.id === "particle-constellation") heavyMounted += 1;
+        if (module.needsWebGL || HEAVY_CANVAS_EFFECTS.has(module.id)) heavyMounted += 1;
         destroys.push(() => {
           visibilityObserver.disconnect();
           handle.destroy();

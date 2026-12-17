@@ -127,6 +127,40 @@ html:not(.pf-js) [data-pf-motion~="outline-fill"] {
     transform var(--pf-duration, 800ms) var(--pf-ease);
 }
 
+[data-pf-motion~="bounce-in"] {
+  opacity: 0;
+  transform: translateY(26px) scale(0.92);
+  transition:
+    opacity var(--pf-duration, 600ms) var(--pf-ease),
+    transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-pf-motion~="swing-in"] {
+  opacity: 0;
+  transform: rotate(7deg) translateY(-16px);
+  transform-origin: top center;
+  transition:
+    opacity var(--pf-duration, 700ms) var(--pf-ease),
+    transform var(--pf-duration, 700ms) var(--pf-ease);
+}
+
+[data-pf-motion~="tilt-in"] {
+  opacity: 0;
+  transform: perspective(700px) rotateX(16deg) translateY(18px);
+  transform-origin: center bottom;
+  transition:
+    opacity var(--pf-duration, 700ms) var(--pf-ease),
+    transform var(--pf-duration, 700ms) var(--pf-ease);
+}
+
+[data-pf-motion~="slide-rotate"] {
+  opacity: 0;
+  transform: translateX(-28px) rotate(-3deg);
+  transition:
+    opacity var(--pf-duration, 700ms) var(--pf-ease),
+    transform var(--pf-duration, 700ms) var(--pf-ease);
+}
+
 [data-pf-motion].pf-in {
   opacity: 1;
   transform: none;
@@ -749,5 +783,61 @@ html:not(.pf-js) [data-pf-motion~="outline-fill"] {
 @keyframes pf-glow-border {
   0%, 100% { box-shadow: 0 0 0 0 transparent; }
   50% { box-shadow: 0 0 1.2em 0 color-mix(in oklab, var(--pf-color-accent) 60%, transparent); }
+}
+
+[data-pf-motion~="glow-sweep"] {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-pf-motion~="glow-sweep"].pf-in::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    color-mix(in oklab, var(--pf-color-accent) 45%, transparent) 50%,
+    transparent 62%
+  );
+  animation: pf-glow-sweep 2.6s var(--pf-ease) infinite;
+}
+
+@keyframes pf-glow-sweep {
+  0%, 55% { transform: translateX(-130%); }
+  85%, 100% { transform: translateX(130%); }
+}
+
+[data-pf-motion~="border-pulse"].pf-in {
+  border-radius: var(--pf-radius, 12px);
+  animation: pf-border-pulse 2s ease-out infinite;
+}
+
+@keyframes pf-border-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--pf-color-accent) 55%, transparent); }
+  100% { box-shadow: 0 0 0 0.9em transparent; }
+}
+
+[data-pf-motion~="float"].pf-in {
+  animation: pf-float 4.2s ease-in-out infinite;
+}
+
+@keyframes pf-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Attention getter: shakes a few times on activation, then settles. */
+[data-pf-motion~="shake"].pf-in {
+  animation: pf-shake 0.6s ease-in-out 3;
+}
+
+@keyframes pf-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px) rotate(-0.6deg); }
+  40% { transform: translateX(3px) rotate(0.6deg); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
 }
 `;

@@ -70,6 +70,10 @@ export const MOTION_PRESETS: readonly MotionPresetMeta[] = [
   { id: "elastic-pop", label: "Elastic pop", category: "entrance", kinds: [...ANY], requiresJs: false },
   { id: "diagonal-slide", label: "Diagonal slide", category: "entrance", kinds: [...ANY], requiresJs: false },
   { id: "mask-wipe", label: "Mask wipe", category: "entrance", kinds: [...ANY], requiresJs: false },
+  { id: "bounce-in", label: "Bounce in", category: "entrance", kinds: [...ANY], requiresJs: false },
+  { id: "swing-in", label: "Swing in", category: "entrance", kinds: [...ANY], requiresJs: false },
+  { id: "tilt-in", label: "Tilt in", category: "entrance", kinds: [...ANY], requiresJs: false },
+  { id: "slide-rotate", label: "Slide rotate", category: "entrance", kinds: [...ANY], requiresJs: false },
 
   // text
   { id: "typewriter", label: "Typewriter", category: "text", kinds: [...TEXT], requiresJs: true },
@@ -96,6 +100,10 @@ export const MOTION_PRESETS: readonly MotionPresetMeta[] = [
   { id: "wiggle", label: "Wiggle", category: "emphasis", kinds: [...TEXT, ...BLOCK], requiresJs: false },
   { id: "pulse-ring", label: "Pulse ring", category: "emphasis", kinds: [...BLOCK], requiresJs: false },
   { id: "glow-border", label: "Glow border", category: "emphasis", kinds: [...BLOCK], requiresJs: false },
+  { id: "glow-sweep", label: "Glow sweep", category: "emphasis", kinds: [...TEXT, ...BLOCK], requiresJs: false },
+  { id: "border-pulse", label: "Border pulse", category: "emphasis", kinds: [...BLOCK], requiresJs: false },
+  { id: "float", label: "Float", category: "emphasis", kinds: [...TEXT, ...BLOCK], requiresJs: false },
+  { id: "shake", label: "Shake", category: "emphasis", kinds: [...TEXT, ...BLOCK], requiresJs: false },
 
   // numbers
   { id: "count-up", label: "Count up", category: "number", kinds: [...NUMBER], requiresJs: true },

@@ -63,6 +63,36 @@ const EFFECT_META: Record<EffectId, { label: string; hint: string; target: Effec
     hint: "Slow drifting flakes",
     target: "viewport",
   },
+  aurora: {
+    label: "Aurora",
+    hint: "Soft gradient blobs drift behind the page",
+    target: "viewport",
+  },
+  "floating-orbs": {
+    label: "Floating orbs",
+    hint: "Gentle circles rise up the page",
+    target: "viewport",
+  },
+  "grid-drift": {
+    label: "Grid drift",
+    hint: "Subtle grid slowly panning, faded at the edges",
+    target: "viewport",
+  },
+  twinkle: {
+    label: "Twinkle",
+    hint: "Tiny stars pulsing across the page",
+    target: "viewport",
+  },
+  "fluid-flow": {
+    label: "Fluid flow",
+    hint: "WebGL liquid gradient (heavy)",
+    target: "viewport",
+  },
+  "starfield-3d": {
+    label: "3D starfield",
+    hint: "Depth particles flying toward you (heavy)",
+    target: "viewport",
+  },
 };
 
 const QUALITY_OPTIONS = [
@@ -81,12 +111,18 @@ const SECTION_EFFECTS: readonly EffectId[] = [
 
 /** Page-wide (viewport) effects, shown as individual slot rows. */
 const VIEWPORT_EFFECTS: readonly EffectId[] = [
+  "aurora",
+  "floating-orbs",
+  "grid-drift",
+  "twinkle",
   "cursor-trail",
   "spotlight",
   "grain",
   "confetti",
   "rain",
   "snow",
+  "fluid-flow",
+  "starfield-3d",
 ];
 
 /** Cheap overlays that never count against the heavy budget. */
@@ -95,6 +131,10 @@ const LIGHT_EFFECTS: ReadonlySet<string> = new Set([
   "cursor-trail",
   "spotlight",
   "grain",
+  "aurora",
+  "floating-orbs",
+  "grid-drift",
+  "twinkle",
 ]);
 
 export function EffectsTab() {

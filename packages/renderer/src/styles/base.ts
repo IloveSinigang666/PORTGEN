@@ -176,30 +176,53 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.72rem 1.35rem;
+  position: relative;
+  overflow: hidden;
+  padding: calc(0.72rem * var(--pf-btn-scale, 1)) calc(1.35rem * var(--pf-btn-scale, 1));
   border-radius: calc(var(--pf-radius) * 0.9);
   font-weight: 550;
-  font-size: 0.95rem;
+  font-size: calc(0.95rem * var(--pf-btn-scale, 1));
   text-decoration: none;
   border: 1px solid transparent;
   transition:
     transform 180ms var(--pf-ease),
     background-color 180ms var(--pf-ease),
     border-color 180ms var(--pf-ease),
+    color 180ms var(--pf-ease),
     box-shadow 180ms var(--pf-ease);
 }
 
 .pf-btn:hover {
-  transform: translateY(-1px);
+  transform: var(--pf-btn-hover-transform, translateY(-1px));
+  box-shadow: var(--pf-btn-hover-shadow, none);
+}
+
+/* Fill-sweep hover: a shine pass across the button, enabled per theme via
+   --pf-btn-hover-overlay (0 keeps the layer invisible). */
+.pf-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.28) 50%,
+    transparent 65%
+  );
+  transform: translateX(-130%);
+  transition: transform 650ms var(--pf-ease);
+  opacity: var(--pf-btn-hover-overlay, 0);
+}
+
+.pf-btn:hover::after {
+  transform: translateX(130%);
 }
 
 .pf-btn--primary {
-  background: var(--pf-color-accent);
-  color: #fff;
-}
-
-.pf-btn--primary:hover {
-  box-shadow: 0 8px 24px -8px var(--pf-color-accent);
+  background: var(--pf-btn-primary-bg, var(--pf-color-accent));
+  color: var(--pf-btn-primary-fg, #fff);
+  border-color: var(--pf-btn-primary-border, transparent);
 }
 
 .pf-btn--ghost {
