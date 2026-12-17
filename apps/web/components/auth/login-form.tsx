@@ -52,7 +52,13 @@ export function LoginForm({
 
     if (error) {
       setStatus("error");
-      setMessage(error.message);
+      // Supabase's built-in test email service allows ~2 emails per hour, so
+      // rate-limit errors are common while testing. Translate the raw 429.
+      setMessage(
+        /rate limit|too many/i.test(error.message)
+          ? "Too many sign-in emails requested. The test email service allows about 2 per hour — wait a while and try again, or configure custom SMTP in Supabase to lift the cap."
+          : error.message,
+      );
       return;
     }
     setStatus("sent");
