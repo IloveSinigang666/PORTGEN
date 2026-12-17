@@ -161,4 +161,54 @@ describe("intro runtime", () => {
       document.body.innerHTML = "";
     }
   });
+
+  it("builder replay: ignoreIntroSession replays a session-scoped intro", async () => {
+    vi.useFakeTimers();
+    try {
+      sessionStorage.clear();
+      const mount = (): { host: HTMLDivElement; overlay: HTMLDivElement } => {
+        const host = document.createElement("div");
+        const overlay = document.createElement("div");
+        overlay.id = "pf-intro";
+        overlay.setAttribute(
+          "data-pf-intro",
+          JSON.stringify({
+            enabled: true,
+            preset: "minimal-fade",
+            minDuration: 50,
+            maxDuration: 400,
+            waitForAssets: false,
+            show: "session",
+            skippable: false,
+          }),
+        );
+        host.appendChild(overlay);
+        document.body.appendChild(host);
+        return { host, overlay };
+      };
+
+      // First visit in the session: plays and plants the flag.
+      const first = mount();
+      initIntro(first.host, []);
+      expect(first.overlay.classList.contains("pf-intro--hidden")).toBe(false);
+      await vi.advanceTimersByTimeAsync(900);
+      expect(first.overlay.classList.contains("pf-intro--hidden")).toBe(true);
+
+      // Second visit, same session: skipped instantly.
+      const second = mount();
+      initIntro(second.host, []);
+      expect(second.overlay.classList.contains("pf-intro--hidden")).toBe(true);
+
+      // Builder replay: ignoreIntroSession plays despite the flag.
+      const third = mount();
+      initIntro(third.host, [], { ignoreIntroSession: true });
+      expect(third.overlay.classList.contains("pf-intro--hidden")).toBe(false);
+      await vi.advanceTimersByTimeAsync(900);
+      expect(third.overlay.classList.contains("pf-intro--hidden")).toBe(true);
+    } finally {
+      vi.useRealTimers();
+      sessionStorage.clear();
+      document.body.innerHTML = "";
+    }
+  });
 });

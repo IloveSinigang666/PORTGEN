@@ -72,10 +72,19 @@ function bootstrapScript(forceHideAfterMs: number): string {
   if (forceHideAfterMs <= 0) return claim;
   return (
     `${claim}` +
-    `setTimeout(function(){var i=document.getElementById("pf-intro");` +
+    // The force-hide backstop must scope itself to ITS OWN document instance.
+    // Stale timers from a previous mount (the editor replay remounts the
+    // whole tree, and timers cannot be cancelled) would otherwise hide the
+    // fresh overlay mid-play through the shared #pf-intro id. The IIFE keeps
+    // `d` per script; the captured subtree is detached after unmount, so a
+    // stale timer ends up querying a dead tree — harmless.
+    `(function(){var d=document.currentScript&&document.currentScript.closest(".pf-document");` +
+    `setTimeout(function(){` +
+    `var i=d?d.querySelector("#pf-intro"):null;` +
     `if(i){i.classList.add("pf-intro--hidden");i.classList.remove("pf-intro--revealing");}` +
-    `document.querySelector("main")&&document.querySelector("main").removeAttribute("inert");` +
-    `}, ${Math.round(forceHideAfterMs)});`
+    `var m=d?d.querySelector("main"):null;` +
+    `if(m){m.removeAttribute("inert");}` +
+    `}, ${Math.round(forceHideAfterMs)});})();`
   );
 }
 

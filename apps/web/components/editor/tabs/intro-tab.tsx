@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { INTRO_PRESET_IDS, type Intro } from "@pf/schema";
+import { resetIntroSession } from "@pf/renderer";
 import { useEditorStore } from "@/lib/store/editor";
 import { PresetCard } from "@/components/ui/PresetCard";
 import { Field, Select, Slider, TextInput, Toggle } from "../fields";
@@ -36,10 +37,13 @@ export function IntroTab() {
 
   function patch(patch: Partial<Intro>, key: string): void {
     patchIntro((draft) => Object.assign(draft, patch), key);
+    // Live preview: remount the canvas intro with the new config so changes
+    // are visible immediately instead of only after pressing Replay.
+    bumpIntroReplay();
   }
 
   function replay(): void {
-    window.__pf?.resetIntro?.();
+    resetIntroSession();
     bumpIntroReplay();
   }
 
