@@ -1,12 +1,26 @@
 /** Reset, typography, layout primitives. Class names are `pf-` prefixed (R4). */
 export const BASE_CSS = /* css */ `
-*,
-*::before,
-*::after {
+/* The reset is scoped to the document root, NOT universal: this stylesheet is
+   injected unlayered into whatever page mounts <Document> (editor canvas,
+   landing hero demo, exported file), and unlayered CSS beats every layered
+   Tailwind utility — a bare universal margin: 0 reset once killed mx-auto and
+   mt-* on the whole landing page the moment the hero demo hydrated. */
+.pf-document,
+.pf-document *,
+.pf-document *::before,
+.pf-document *::after {
   box-sizing: border-box;
 }
 
-* {
+.pf-document,
+.pf-document * {
+  margin: 0;
+}
+
+/* Export shells mount the document straight in <body> with no reset of their
+   own, so the body margin is zeroed here to keep exported pages flush. Host
+   pages already do this (Tailwind preflight), making it a no-op there. */
+body {
   margin: 0;
 }
 
