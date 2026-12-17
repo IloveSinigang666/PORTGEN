@@ -12,7 +12,9 @@ import { initEffects, initMotion } from "@pf/renderer";
  */
 export function MotionRuntime({ doc }: { doc: PortfolioDocument }) {
   useEffect(() => {
-    const cleanupMotion = initMotion();
+    // Builder preview: play the intro on every load, ignoring the
+    // once-per-session flag (that behaviour is for visitors, not the editor).
+    const cleanupMotion = initMotion(document, { ignoreIntroSession: true });
     const cleanupEffects = initEffects(document, doc.effects);
     return () => {
       cleanupMotion();

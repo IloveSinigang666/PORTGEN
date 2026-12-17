@@ -28,6 +28,16 @@ interface IntroConfig {
 const SESSION_KEY = "pf-intro-seen";
 const ASSET_TIMEOUT_MS = 2000;
 
+export interface IntroInitOptions {
+  /**
+   * Builder surfaces (editor canvas, preview) ignore the once-per-session
+   * flag: the person building must see the intro on every load, or the intro
+   * reads as broken after its first play. Visitor surfaces (hosted pages,
+   * exports) keep the configured behaviour.
+   */
+  ignoreIntroSession?: boolean;
+}
+
 function configOf(overlay: HTMLElement): IntroConfig | null {
   const raw = overlay.dataset.pfIntro;
   if (!raw) return null;
@@ -61,7 +71,11 @@ function wait(ms: number): Promise<void> {
   return new Promise((resolve) => window.setTimeout(resolve, ms));
 }
 
-export function initIntro(root: ParentNode, cleanups: Array<() => void>): void {
+export function initIntro(
+  root: ParentNode,
+  cleanups: Array<() => void>,
+  options: IntroInitOptions = {},
+): void {
   const overlay = root.querySelector<HTMLElement>("#pf-intro");
   if (!overlay || overlay.dataset.pfIntroInit === "1") return;
   const config = configOf(overlay);
@@ -79,7 +93,7 @@ export function initIntro(root: ParentNode, cleanups: Array<() => void>): void {
   }
 
   // "session" shows the intro once per browser session.
-  if (config.show === "session") {
+  if (config.show === "session" && !options.ignoreIntroSession) {
     try {
       if (sessionStorage.getItem(SESSION_KEY)) {
         overlay.classList.add("pf-intro--hidden");

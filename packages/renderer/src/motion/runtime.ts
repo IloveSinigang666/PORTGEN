@@ -322,13 +322,16 @@ function finishElement(el: HTMLElement): void {
   });
 }
 
-export function initMotion(root: ParentNode = document): () => void {
+export function initMotion(
+  root: ParentNode = document,
+  options: { ignoreIntroSession?: boolean } = {},
+): () => void {
   const elements = Array.from(
     root.querySelectorAll<HTMLElement>("[data-pf-motion]"),
   ).filter((el) => el.dataset.pfInit !== "1");
 
   const cleanups: Array<() => void> = [];
-  initIntro(root, cleanups);
+  initIntro(root, cleanups, options);
   const reduced = isReduced();
   const scrollTargets: HTMLElement[] = [];
 

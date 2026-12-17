@@ -65,7 +65,7 @@ export function Canvas() {
       .forEach((el) => {
         if (el.dataset.pfActive !== "1") delete el.dataset.pfInit;
       });
-    return initMotion(container);
+    return initMotion(container, { ignoreIntroSession: true });
   }, [structure, introReplayKey]);
 
   // Effects bind separately: re-running initMotion on an FX tweak would skip
