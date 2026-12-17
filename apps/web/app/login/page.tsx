@@ -7,7 +7,13 @@ import { createClient } from "@/lib/supabase/server";
 
 export const metadata = { title: "Sign in" };
 
-export default async function LoginPage() {
+interface PageProps {
+  searchParams: Promise<{ error?: string }>;
+}
+
+export default async function LoginPage({ searchParams }: PageProps) {
+  const { error } = await searchParams;
+
   if (isSupabaseConfigured()) {
     const supabase = await createClient();
     const user = await getSessionUser(supabase);
@@ -28,7 +34,13 @@ export default async function LoginPage() {
           Use a magic link or a connected account. Your portfolios are saved to
           your account.
         </p>
-        <LoginForm />
+        <LoginForm
+          initialError={
+            error === "auth"
+              ? "That sign-in link was invalid or has expired. Send yourself a new one."
+              : null
+          }
+        />
       </div>
     </main>
   );

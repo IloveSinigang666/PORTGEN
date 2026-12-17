@@ -9,10 +9,17 @@ const OAUTH_PROVIDERS = [
   { id: "google", label: "Continue with Google" },
 ] as const;
 
-export function LoginForm() {
+export function LoginForm({
+  initialError = null,
+}: {
+  /** Shown when the auth callback bounced here with ?error=auth. */
+  initialError?: string | null;
+}) {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [message, setMessage] = useState<string | null>(null);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    initialError ? "error" : "idle",
+  );
+  const [message, setMessage] = useState<string | null>(initialError);
 
   if (!isSupabaseConfigured()) {
     return (
