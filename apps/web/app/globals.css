@@ -114,3 +114,34 @@ body {
   outline: 2px solid var(--pf-accent);
   outline-offset: 1px;
 }
+
+/* ---------------------------------------------------------------------------
+   Landing hero demo: slow pan through the embedded portfolio. The frame
+   measures the zoomed content height at runtime and exposes it as
+   --pf-demo-scroll; play state is set inline (paused on hover / offscreen).
+--------------------------------------------------------------------------- */
+@keyframes pf-demo-pan {
+  0%,
+  8% {
+    transform: translateY(0);
+  }
+  48%,
+  58% {
+    transform: translateY(calc(-1 * var(--pf-demo-scroll, 0px)));
+  }
+  98%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.pf-demo-pan {
+  animation: pf-demo-pan 48s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-demo-pan {
+    animation: none;
+  }
+}

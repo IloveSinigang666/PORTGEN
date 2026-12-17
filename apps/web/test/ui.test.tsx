@@ -7,6 +7,7 @@ import { PresetCard } from "@/components/ui/PresetCard";
 import { IconButton } from "@/components/ui/IconButton";
 import { SwatchField } from "@/components/ui/SwatchField";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { HeroDemo } from "@/components/landing/hero-demo";
 import { THEME_BOOTSTRAP, currentTheme } from "@/lib/theme";
 
 describe("ui primitives (Phase A)", () => {
@@ -101,5 +102,17 @@ describe("ui primitives (Phase A)", () => {
 
   it("currentTheme defaults to dark outside the browser", () => {
     expect(currentTheme()).toBe("dark");
+  });
+});
+
+describe("landing hero demo", () => {
+  it("SSR renders only the frame chrome — demo content mounts client-side", () => {
+    // The demo document bakes module-scope section UUIDs into its markup, so
+    // any SSR'd copy would mismatch the client render on every load. The
+    // frame chrome is server-rendered; the Document mounts after hydration.
+    const out = renderToStaticMarkup(<HeroDemo />);
+    expect(out).toContain("yourname.com");
+    expect(out).not.toContain("pf-document");
+    expect(out).not.toContain("data-pf-section-id");
   });
 });

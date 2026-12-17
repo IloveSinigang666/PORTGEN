@@ -56,7 +56,7 @@ function FeatureIcon({ children }: { children: ReactElement }) {
 export default function HomePage() {
   return (
     <main className="min-h-dvh">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+      <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
         <span className="flex items-center gap-2 text-sm font-semibold text-fg">
           <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true">
             <rect width="32" height="32" rx="7" fill="#0b0b0f" />
@@ -82,12 +82,12 @@ export default function HomePage() {
       </header>
 
       {/* ---- hero ---- */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-10 pb-16 lg:grid-cols-2">
+      <section className="mx-auto grid max-w-7xl items-center gap-10 px-6 pt-10 pb-16 lg:grid-cols-[2fr_3fr]">
         <div>
           <p className="text-sm font-medium tracking-wide text-brand-500 uppercase">
             Your work, animated
           </p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance text-fg sm:text-5xl">
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance text-fg sm:text-5xl xl:text-6xl">
             Build a portfolio that moves.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-fg-muted">
@@ -124,7 +124,7 @@ export default function HomePage() {
       </section>
 
       {/* ---- features ---- */}
-      <section className="mx-auto max-w-6xl px-6 pb-24">
+      <section className="mx-auto max-w-7xl px-6 pb-24">
         <dl className="grid gap-4 sm:grid-cols-2">
           {FEATURES.map((feature) => (
             <div
