@@ -1,8 +1,8 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
-import { migrateDocument, type PortfolioDocument } from "@pf/schema";
-import { flushSave, forceSave, mirrorDiffers, readMirror, reloadServerVersion, clearMirror, useAutosave } from "@/lib/autosave";
+import { useEffect } from "react";
+import type { PortfolioDocument } from "@pf/schema";
+import { flushSave, forceSave, reloadServerVersion, useAutosave } from "@/lib/autosave";
 import { useEditorStore } from "@/lib/store/editor";
 import { Canvas } from "./Canvas";
 import { Inspector } from "./Inspector";
@@ -25,10 +25,6 @@ export function EditorShell({ portfolioId, title, serverVersion, initialDoc }: E
     useEditorStore.getState().init({ portfolioId, title, doc: initialDoc, serverVersion });
     initializedFor = portfolioId;
   }
-
-  const [mirrorAvailable, setMirrorAvailable] = useState(() =>
-    mirrorDiffers(portfolioId, initialDoc),
-  );
 
   useAutosave(portfolioId);
   useKeyboardShortcuts();
@@ -82,37 +78,6 @@ export function EditorShell({ portfolioId, title, serverVersion, initialDoc }: E
           </p>
         </div>
       </div>
-
-      {mirrorAvailable ? (
-        <div className="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-xl border border-line bg-panel px-4 py-2.5 shadow-2xl">
-          <span className="text-xs text-fg-muted">
-            A newer local draft from a previous session was found.
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              const mirror = readMirror(portfolioId);
-              if (mirror) {
-                useEditorStore.getState().replaceDocument(migrateDocument(mirror.doc));
-              }
-              setMirrorAvailable(false);
-            }}
-            className="rounded-md bg-brand-500 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-brand-600"
-          >
-            Restore draft
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              clearMirror(portfolioId);
-              setMirrorAvailable(false);
-            }}
-            className="rounded-md border border-line px-3 py-1.5 text-xs text-fg-muted transition hover:border-line-strong"
-          >
-            Discard
-          </button>
-        </div>
-      ) : null}
 
       {saveState === "conflict" ? (
         <ConflictModal key={doc.sections.length} />

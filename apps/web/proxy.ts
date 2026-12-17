@@ -6,13 +6,14 @@ import {
   isSupabaseConfigured,
 } from "@/lib/supabase/env";
 
-const PROTECTED_PREFIXES = ["/dashboard", "/editor"];
-
 /**
  * Next.js 16 proxy (formerly middleware).
  *
- * 1. Refreshes the Supabase auth cookie on every request.
- * 2. Redirects unauthenticated visitors away from protected routes.
+ * Guest-first: /dashboard and /editor are public — portfolios live in the
+ * browser's own storage, so there is nothing to authorize server-side. The
+ * proxy only keeps the Supabase session cookie fresh (for the future
+ * "sign in to save online" upgrade) and bounces signed-in users away from
+ * /login.
  *
  * When Supabase is not configured yet (fresh clone, no .env.local) this
  * passes through untouched so the app still boots for development.
@@ -49,18 +50,6 @@ export async function proxy(request: NextRequest) {
   const hasSession = Boolean(data?.claims?.sub);
 
   const { pathname } = request.nextUrl;
-  const isProtected = PROTECTED_PREFIXES.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-  );
-
-  if (isProtected && !hasSession) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/login";
-    url.search = "";
-    url.searchParams.set("next", pathname);
-    return NextResponse.redirect(url);
-  }
-
   if (pathname === "/login" && hasSession) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";

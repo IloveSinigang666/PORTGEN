@@ -3,38 +3,32 @@ import { NextResponse } from "next/server";
 import { PortfolioDocument } from "@pf/schema";
 import { Document } from "@pf/renderer";
 import { exportModule } from "@/lib/export-bridge";
-import { getSessionUser } from "@/lib/supabase/auth";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { createClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 
-/** Per-user rate limit (plan §12.4): 10 exports per minute. */
+/** Per-IP rate limit (plan §12.4, guest-first): 10 exports per minute. */
 const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 10;
 const hits = new Map<string, number[]>();
 
-function rateLimited(userId: string): boolean {
+function rateLimited(key: string): boolean {
   const now = Date.now();
-  const recent = (hits.get(userId) ?? []).filter((time) => now - time < WINDOW_MS);
+  const recent = (hits.get(key) ?? []).filter((time) => now - time < WINDOW_MS);
   if (recent.length >= MAX_PER_WINDOW) {
-    hits.set(userId, recent);
+    hits.set(key, recent);
     return true;
   }
   recent.push(now);
-  hits.set(userId, recent);
+  hits.set(key, recent);
   return false;
 }
 
-export async function POST(request: NextRequest) {
-  if (!isSupabaseConfigured()) {
-    return NextResponse.json({ error: "Supabase is not configured" }, { status: 503 });
-  }
+function clientKey(request: NextRequest): string {
+  return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+}
 
-  const supabase = await createClient();
-  const user = await getSessionUser(supabase);
-  if (!user) return NextResponse.json({ error: "Unauthenticated" }, { status: 401 });
-  if (rateLimited(user.id)) {
+export async function POST(request: NextRequest) {
+  if (rateLimited(clientKey(request))) {
     return NextResponse.json({ error: "Too many exports, try again in a minute" }, { status: 429 });
   }
 
